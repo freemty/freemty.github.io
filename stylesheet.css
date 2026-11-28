@@ -814,3 +814,8 @@ section {
 
 /* font picker hidden; default face only */
 .font-picker { display: none; }
+
+/* ===== TALKS ===== */
+#talks .news-text { font-size: 15px; }
+#talks .news-text a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+#talks .news-text a:hover { text-decoration-color: var(--accent); }
