@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
@@ -10,11 +10,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <script>(function(){var t="dark";try{var q=localStorage.getItem("theme");if(q==="light"||q==="dark")t=q}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="stylesheet.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2210%22 y=%2272%22 font-family=%22Georgia,serif%22 font-size=%2280%22 font-weight=%22400%22 fill=%22%23000%22>Y</text><circle cx=%2278%22 cy=%2278%22 r=%228%22 fill=%22%2317888C%22/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2210%22 y=%2272%22 font-family=%22Georgia,serif%22 font-size=%2280%22 font-weight=%22400%22 fill=%22%23000%22>Y</text><circle cx=%2278%22 cy=%2278%22 r=%228%22 fill=%22%23C6011F%22/></svg>">
 </head>
 
 <body>
@@ -22,18 +21,33 @@
   <!-- NAV -->
   <nav class="nav" id="nav">
     <div class="nav-inner">
-      <a class="nav-logo" href="#">Yuanbo Yang</a>
+      <a class="nav-logo" href="#">
+        <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="72" font-family="Georgia,serif" font-size="80" font-weight="400" fill="currentColor">Y</text>
+          <circle cx="78" cy="78" r="10" fill="var(--accent)"/>
+        </svg>
+      </a>
       <div class="nav-links">
         <a href="#research">Research</a>
-        <a href="#talks">Talks</a>
-        <a href="#experience" class="nav-hide">Experience</a>
+        <a href="#experience">Experience</a>
         <a href="ora/">ORA</a>
         <a href="notes/">Notes</a>
-        <a href="mailto:yuy123@ucsd.edu" class="nav-hide">Contact</a>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Switch between bright and dark">
+        <a href="mailto:yuy123@ucsd.edu">Contact</a>
+        <div class="font-picker" id="fontPicker">
+          <button class="font-picker-btn" id="fontBtn" aria-label="Switch font">Ag</button>
+          <div class="font-picker-dropdown" id="fontDropdown">
+            <div class="font-picker-group">Serif</div>
+            <button data-font="garamond" style="font-family:'EB Garamond',serif">EB Garamond</button>
+            <button data-font="crimson" style="font-family:'Crimson Pro',serif">Crimson Pro</button>
+            <button data-font="newsreader" style="font-family:'Newsreader',serif">Newsreader</button>
+            <div class="font-picker-group">Sans</div>
+            <button data-font="inter" style="font-family:'Inter',sans-serif">Inter</button>
+            <button data-font="dm" style="font-family:'DM Sans',sans-serif">DM Sans</button>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span></span>
         </button>
       </div>
     </div>
@@ -121,13 +135,13 @@
       </div>
 
       <div class="papers-toggle">
-        <button id="toggle-papers" onclick="document.querySelector('.papers').classList.toggle('expanded'); this.textContent = this.textContent === 'Earlier work: 3D and video generation' ? 'Hide earlier work' : 'Earlier work: 3D and video generation';">Earlier work: 3D and video generation</button>
+        <button id="toggle-papers" onclick="document.querySelector('.papers').classList.toggle('expanded'); this.textContent = this.textContent === 'Earlier work: 3D and video generation' ? 'Hide earlier work' : 'Earlier work: 3D and video generation'; document.querySelectorAll('.paper-card.fade-in:not(.visible)').forEach(el => observer.observe(el));">Earlier work: 3D and video generation</button>
       </div>
 
       <div class="papers">
 
         <!-- ORA -->
-        <article class="paper-card highlight wide-teaser">
+        <article class="paper-card highlight wide-teaser fade-in">
           <div class="paper-media">
             <img src="data/ora.jpg" alt="ORA: an open-weight LLM operating a dual-arm robot">
             <video muted autoplay loop playsinline>
@@ -157,7 +171,7 @@
         </article>
 
         <!-- ReRoPE -->
-        <article class="paper-card wide-teaser">
+        <article class="paper-card wide-teaser fade-in">
           <div class="paper-media">
             <img src="data/rerope.png" alt="ReRoPE">
             <video muted autoplay loop playsinline>
@@ -188,7 +202,7 @@
         </article>
 
         <!-- Gen3R -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/gen3r.png" alt="Gen3R">
           </div>
@@ -216,7 +230,7 @@
         </article>
 
         <!-- Prometheus -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/prometheus.png" alt="Prometheus">
             <video muted autoplay loop playsinline>
@@ -248,7 +262,7 @@
         </article>
 
         <!-- UrbanGen -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/urbangen.jpg" alt="UrbanGen">
             <video muted autoplay loop playsinline>
@@ -278,7 +292,7 @@
         </article>
 
         <!-- ChronoDepth -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/chronodepth.jpg" alt="ChronoDepth">
             <video muted autoplay loop playsinline>
@@ -313,7 +327,7 @@
         </article>
 
         <!-- Orientation Matters -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-info">
             <a class="paper-title" href="https://xdimlab.github.io/Orientation_Matters/">
               Orientation Matters: Making 3D Generative Models Orientation-Aligned
@@ -341,7 +355,7 @@
         </article>
 
         <!-- HeFT -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-info">
             <a class="paper-title" href="https://yuantianyu177.github.io/heft_page/">
               HeFT: Harnessing Video Diffusion Priors for Robust Correspondence
@@ -365,7 +379,7 @@
         </article>
 
         <!-- The Constant Eye -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-info">
             <a class="paper-title" href="https://arxiv.org/abs/2602.12563">
               The Constant Eye: Benchmarking and Bridging Appearance Robustness in Autonomous Driving
@@ -388,7 +402,7 @@
         </article>
 
         <!-- TeFF -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/teff.gif" alt="TeFF">
           </div>
@@ -420,7 +434,7 @@
         </article>
 
         <!-- MaPa -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/mapa.jpg" alt="MaPa">
           </div>
@@ -452,7 +466,7 @@
         </article>
 
         <!-- UrbanGIRAFFE -->
-        <article class="paper-card">
+        <article class="paper-card fade-in">
           <div class="paper-media">
             <img src="data/urbangiraffe.gif" alt="UrbanGIRAFFE">
           </div>
@@ -483,25 +497,6 @@
     </div>
   </section>
 
-  <!-- TALKS -->
-  <section id="talks">
-    <div class="container">
-      <div class="section-header">
-        <h2>Talks</h2>
-      </div>
-      <ul class="talks">
-        <li>
-          <span class="talk-date">2026.11.28</span>
-          <span class="talk-body"><span class="talk-where">NICE</span> &middot; <span class="talk-title">FastRUA: Toward Open and Real-Time Robot-Use Agents</span><a class="slides" href="https://fastrua.ai/talk/nice/ora/">Slides</a></span>
-        </li>
-        <li>
-          <span class="talk-date">2026.11.17</span>
-          <span class="talk-body"><span class="talk-where">NYU, <a href="https://ai4ce.github.io/">AI4CE Lab</a></span> &middot; <span class="talk-title">ORA: Open Robot-Use Agents Zero-Shot Solve Robot Tasks</span><a class="slides" href="https://fastrua.ai/talk/nyu/ora/">Slides</a></span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="container">
@@ -511,21 +506,21 @@
 
       <div class="exp-grid">
         <div class="exp-col">
-          <div class="timeline-item">
+          <div class="timeline-item fade-in">
             <img class="timeline-logo" src="data/logo/padded_ucsd.png" alt="UC San Diego">
             <div class="timeline-info">
               <h3>UC San Diego</h3>
               <div class="timeline-period">2026 &mdash;</div>
             </div>
           </div>
-          <div class="timeline-item">
+          <div class="timeline-item fade-in">
             <img class="timeline-logo" src="data/logo/padded_zju.png" alt="Zhejiang University">
             <div class="timeline-info">
               <h3>Zhejiang University</h3>
               <div class="timeline-period">2022 &mdash; 2025</div>
             </div>
           </div>
-          <div class="timeline-item">
+          <div class="timeline-item fade-in">
             <img class="timeline-logo" src="data/logo/padded_hdu.png" alt="Hangzhou Dianzi University">
             <div class="timeline-info">
               <h3>Hangzhou Dianzi University</h3>
@@ -534,21 +529,21 @@
           </div>
         </div>
         <div class="exp-col">
-          <div class="timeline-item">
+          <div class="timeline-item fade-in">
             <img class="timeline-logo" src="data/logo/padded_analemma.png" alt="Analemma AI">
             <div class="timeline-info">
               <h3><a href="https://analemma.ai/">Analemma AI</a></h3>
               <div class="timeline-period">Mar &mdash; Jul 2026</div>
             </div>
           </div>
-          <div class="timeline-item">
+          <div class="timeline-item fade-in">
             <img class="timeline-logo" src="data/logo/padded_umich.png" alt="University of Michigan">
             <div class="timeline-info">
               <h3>University of Michigan</h3>
               <div class="timeline-period">2025</div>
             </div>
           </div>
-          <div class="timeline-item">
+          <div class="timeline-item fade-in">
             <img class="timeline-logo" src="data/logo/padded_ant.png" alt="Ant Group">
             <div class="timeline-info">
               <h3>Ant Group</h3>
@@ -563,17 +558,82 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p>Yuanbo Yang &middot; last updated Nov. 2026</p>
+      <p>Last updated Oct. 2026</p>
     </div>
   </footer>
 
   <script>
-    var root = document.documentElement;
-    document.getElementById('theme-toggle').addEventListener('click', function () {
-      var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', t);
-      try { localStorage.setItem('theme', t); } catch (e) {}
+    // Theme toggle
+    const toggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    }
+
+    toggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
     });
+
+    // Font picker
+    var fonts = {
+      garamond:   "'EB Garamond', 'Noto Serif SC', Georgia, serif",
+      crimson:    "'Crimson Pro', 'Noto Serif SC', Georgia, serif",
+      newsreader: "'Newsreader', 'Noto Serif SC', Georgia, serif",
+      inter:      "'Inter', system-ui, sans-serif",
+      dm:         "'DM Sans', system-ui, sans-serif"
+    };
+    var fontBtn = document.getElementById('fontBtn');
+    var fontDropdown = document.getElementById('fontDropdown');
+    var fontItems = fontDropdown.querySelectorAll('button[data-font]');
+    var savedFont = localStorage.getItem('font') || 'garamond';
+
+    function setFont(key) {
+      root.style.setProperty('--font-display', fonts[key]);
+      fontBtn.style.fontFamily = fonts[key];
+      fontItems.forEach(function(b) { b.classList.toggle('active', b.dataset.font === key); });
+      localStorage.setItem('font', key);
+    }
+    setFont(savedFont);
+
+    fontBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      fontDropdown.classList.toggle('open');
+    });
+    fontItems.forEach(function(b) {
+      b.addEventListener('click', function(e) {
+        e.stopPropagation();
+        setFont(b.dataset.font);
+        fontDropdown.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', function() { fontDropdown.classList.remove('open'); });
+
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Fade-in on scroll
+    var observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.02, rootMargin: '0px 0px 50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
   </script>
 
 </body>
