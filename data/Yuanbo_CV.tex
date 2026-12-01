@@ -6,10 +6,10 @@
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{xcolor}
 \usepackage{enumitem}
-\usepackage[colorlinks=true,urlcolor=black,linkcolor=black]{hyperref}
-
-% Swiss Knife Red — accent only on rules/lines
+% Swiss Knife Red — accent on rules/lines; LinkBlue — clickable links
 \definecolor{SwissRed}{HTML}{C6011F}
+\definecolor{LinkBlue}{HTML}{1B4F72}
+\usepackage[colorlinks=true,urlcolor=LinkBlue,linkcolor=LinkBlue]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -71,56 +71,54 @@
   \href{https://scholar.google.com/citations?user=aVOAL6cAAAAJ}{\faGoogle\ Google Scholar}
 \end{center}
 
-%----------RESEARCH OVERVIEW----------
-\section{Research Overview}
-
-I work on bringing LLMs into the physical world. Two directions:
-\begin{itemize}[leftmargin=0.2in]
-  \item \textbf{Real-time robot agents:} LLM-centric robot agents that run in real time and that people can talk to, interrupt and play with.
-  \item \textbf{Self-improving robot-use agents:} agents that pick up new skills on their own and keep improving in the physical world.
-\end{itemize}
-
 %----------EDUCATION----------
 \section{Education}
 \cvListStart
   \cvSubheading
     {University of California San Diego}{Fall 2026 -- Present}
-    {Ph.D. Student}{Advisor: \href{https://cseweb.ucsd.edu/~haozhang/}{Hao Zhang}}
+    {Ph.D. Student}{Advisor: \href{https://cseweb.ucsd.edu/~haozhang/}{Prof. Hao Zhang}}
   \cvSubheading
     {Zhejiang University}{2022 -- 2025}
-    {Master of Artificial Intelligence}{Advisor: \href{https://yiyiliao.github.io/}{Yiyi Liao}}
+    {Master of Artificial Intelligence}{Advisor: \href{https://yiyiliao.github.io/}{Prof. Yiyi Liao}}
   \cvSubheading
     {Hangzhou Dianzi University}{2018 -- 2022}
     {Bachelor of Electronics Engineering}{}
 \cvListEnd
 
-%----------EXPERIENCE----------
-\section{Research Experience}
-\cvListStart
-  \cvSubheading
-    {Analemma AI}{Mar 2026 -- Jul 2026}
-    {Research Intern}{}
-  \cvSubheading
-    {University of Michigan}{2025}
-    {Research Intern}{Mentor: \href{https://www.cs.toronto.edu/~jungao/}{Jun Gao}}
-  \cvSubheading
-    {Ant Group}{2023 -- 2025}
-    {Research Intern}{Mentor: \href{https://shenyujun.github.io/}{Yujun Shen} and \href{https://xuenan.net/}{Nan Xue}}
-\cvListEnd
+%----------RESEARCH INTERESTS----------
+\section{Research Interests}
 
-%----------PROJECTS----------
-\section{Research Projects}
-\begin{itemize}[leftmargin=0.15in]
-  \item \textbf{Yuanbo Yang}, Siyi Chen, Jun Gao, Hao Zhang.
-  \href{https://haoailab.com/blogs/ora/}{ORA: Open Robot-Use Agents.}
-  Open-source release (\href{https://github.com/hao-ai-lab/ORA}{github.com/hao-ai-lab/ORA}), 2026.
+I work on getting LLMs to act in the physical world. With the \href{https://fastrua.ai/}{\textbf{FastRUA}} team, we build open, LLM-centric robot-use agents that are:
+\begin{itemize}[leftmargin=0.2in, itemsep=2pt]
+  \item \textbf{General-purpose:} Open harnesses that let language models zero-shot control robots across embodiments and unscripted tasks [\href{https://fastrua.ai/ora/}{ORA}].
+  \item \textbf{Fast:} Real-time robot agents you can talk to, interrupt, and interact with [\href{https://fastrua.ai/blog/2026-11-realtime-rua/}{FastRUA}].
+  \item \textbf{Continually learning:} Agents that learn new skills on their own and use real-world experience to improve LLM post-training.
 \end{itemize}
+
+%----------OPEN-SOURCE PROJECTS----------
+\section{Open-Source Projects}
+\cvListStart
+  \cvSubheadingSimple
+    {FastRUA \normalfont\small(\href{https://fastrua.ai/}{fastrua.ai}, \href{https://github.com/fast-rua}{github.com/fast-rua})}{Oct 2026 -- Present}
+  \item\begin{itemize}[leftmargin=0.2in, itemsep=3pt]\small
+    \item \textbf{ORA: Open Robot-Use Agents} (\href{https://fastrua.ai/ora/}{Page}, \href{https://github.com/fast-rua/ORA}{GitHub}, 250+ \faStar): An open harness for zero-shot robot control with language models. \\
+      \textit{Blog:} \href{https://fastrua.ai/blog/2026-11-code-mode/}{ORA v0.1: Robot-Use Agents Now Write Code, Move Smoothly, and Reach 40\% on RoboDojo} (Nov 2026). \\
+      \textit{Blog:} \href{https://fastrua.ai/blog/2026-10-ora/}{Introducing ORA: Open Robot-Use Agents Zero-Shot Solve Robot Tasks} (Oct 2026). \\
+      \textit{Data:} \href{https://huggingface.co/datasets/FastRUA/ora-traces}{ORA Traces} (3,557 episodes across 7 models and 5 benchmarks).
+    \item \textbf{Toward Real-Time Robot-Use Agents} (\href{https://github.com/fast-rua/making-rua-fast}{GitHub}): System-level harness optimizations for real-time dual-arm robot execution. \\
+      \textit{Blog:} \href{https://fastrua.ai/blog/2026-11-realtime-rua/}{Getting Robot-Use Agents to Run in Real Time} (Nov 2026).
+  \end{itemize}
+\cvListEnd
 
 %----------PUBLICATIONS----------
 \section{Selected Publications}
 \small The $*$ sign denotes equal contribution. \href{https://scholar.google.com/citations?user=aVOAL6cAAAAJ}{\faGoogle\ Google Scholar}
 
 \begin{itemize}[leftmargin=0.15in]
+
+  \item \textbf{Yuanbo Yang}, Siyi Chen, Zhaoning Wang, Jun Gao, Hao Zhang.
+  \href{https://openreview.net/forum?id=Z3d0gg7uU0}{ORA: Open Robot-Use Agents Zero-Shot Solve Robot Tasks for \$0.35.}
+  In \textit{CoRL Late-Breaking Results} (Agentic Robotics session, non-archival poster), 2026.
 
   \item Chunyang Li$^*$, \textbf{Yuanbo Yang}$^*$, Jiahao Shao$^*$, Hongyu Zhou, Katja Schwarz, Yiyi Liao.
   \href{https://sisyphe-lee.github.io/ReRoPE/}{ReRoPE: Repurposing RoPE for Relative Camera Control.}
@@ -138,7 +136,7 @@ I work on bringing LLMs into the physical world. Two directions:
   \href{https://xdimlab.github.io/UrbanGen/}{UrbanGen: Urban Generation with Compositional and Controllable Neural Fields.}
   In \textit{T-PAMI}, 2025.
 
-  \item Jiahao Shao$^*$, \textbf{Yuanbo Yang}$^*$, Hongyu Zhou, Youmin Zhang, Yujun Shen, Matteo Poggi, Yiyi Liao.
+  \item Jiahao Shao$^*$, \textbf{Yuanbo Yang}$^*$, Hongyu Zhou, Youmin Zhang, Yujun Shen, Vitor Guizilini, Yue Wang, Matteo Poggi, Yiyi Liao.
   \href{https://xdimlab.github.io/ChronoDepth/}{ChronoDepth: Learning Temporally Consistent Video Depth from Video Diffusion Priors.}
   In \textit{CVPR}, 2025.
 
@@ -150,10 +148,6 @@ I work on bringing LLMs into the physical world. Two directions:
   \href{https://yuantianyu177.github.io/heft_page/}{HeFT: Harnessing Video Diffusion Priors for Robust Correspondence.}
   \textit{arXiv:2512.04619}, 2025.
 
-  \item \textbf{Yuanbo Yang}, Yifei Yang, Hanlei Guo, Rong Xiong, Yue Wang, Yiyi Liao.
-  \href{https://lv3d.github.io/urbanGIRAFFE/}{UrbanGIRAFFE: Representing Urban Scenes as Compositional Generative Neural Feature Fields.}
-  In \textit{ICCV}, 2023.
-
   \item Xinya Chen, Hanlei Guo, Yanrui Bin, Shangzhan Zhang, \textbf{Yuanbo Yang}, Hongyu Zhou, Youmin Zhang, Yujun Shen, Yiyi Liao.
   \href{https://xdimlab.github.io/TeFF/}{TeFF: Learning 3D-Aware GANs from Unposed Images with Template Feature Field.}
   In \textit{ECCV} \textbf{(Oral)}, 2024.
@@ -162,6 +156,31 @@ I work on bringing LLMs into the physical world. Two directions:
   \href{https://zhanghe3z.github.io/MaPa/}{MaPa: Text-driven Photorealistic Material Painting for 3D Shapes.}
   In \textit{SIGGRAPH}, 2024.
 
+  \item \textbf{Yuanbo Yang}, Yifei Yang, Hanlei Guo, Rong Xiong, Yue Wang, Yiyi Liao.
+  \href{https://lv3d.github.io/urbanGIRAFFE/}{UrbanGIRAFFE: Representing Urban Scenes as Compositional Generative Neural Feature Fields.}
+  In \textit{ICCV}, 2023.
+
+\end{itemize}
+
+%----------EXPERIENCE----------
+\section{Research Experience}
+\cvListStart
+  \cvSubheading
+    {Analemma AI}{Mar 2026 -- Jul 2026}
+    {Research Intern}{}
+  \cvSubheading
+    {University of Michigan}{2025}
+    {Research Intern}{Mentor: \href{https://www.cs.toronto.edu/~jungao/}{Jun Gao}}
+  \cvSubheading
+    {Ant Group}{2023 -- 2025}
+    {Research Intern}{Mentor: \href{https://shenyujun.github.io/}{Yujun Shen} and \href{https://xuenan.net/}{Nan Xue}}
+\cvListEnd
+
+%----------TALKS----------
+\section{Invited Talks}
+\begin{itemize}[leftmargin=0.15in]
+  \item \href{https://fastrua.ai/talk/nice/ora/}{FastRUA: Toward Open and Real-Time Robot-Use Agents.} \href{https://nice-intl.github.io/}{NICE}, Nov 2026. [\href{https://fastrua.ai/talk/nice/ora/}{Slides}]
+  \item \href{https://fastrua.ai/talk/nyu/ora/}{ORA: Open Robot-Use Agents Zero-Shot Solve Robot Tasks.} NYU AI4CE Lab, Nov 2026. [\href{https://fastrua.ai/talk/nyu/ora/}{Slides}]
 \end{itemize}
 
 %----------TECHNICAL SKILLS----------
