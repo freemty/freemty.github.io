@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post Title — Yuanbo Yang</title>
+  <meta name="description" content="One-line summary of the blog post for SEO and social cards.">
+  <meta property="og:title" content="Blog Post Title">
+  <meta property="og:description" content="One-line summary of the blog post.">
+  <meta property="og:image" content="assets/hero.png">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2210%22 y=%2272%22 font-family=%22Georgia,serif%22 font-size=%2280%22 font-weight=%22400%22 fill=%22%23000%22>Y</text><circle cx=%2278%22 cy=%2278%22 r=%228%22 fill=%22%23C6011F%22/></svg>">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../">
+        <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="72" font-family="Georgia,serif" font-size="80" font-weight="400" fill="currentColor">Y</text>
+          <circle cx="78" cy="78" r="10" fill="var(--accent)"/>
+        </svg>
+      </a>
+      <div class="nav-links">
+        <a href="../#research">Research</a>
+        <a href="../#experience">Experience</a>
+        <a href="./">Blog</a>
+        <a href="mailto:yangyuanbo04@gmail.com">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ARTICLE -->
+  <article class="post">
+
+    <!-- Breadcrumb -->
+    <div class="post-breadcrumb">
+      <a href="./">Blog</a> / <span>Research</span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="post-title">Going Beyond World Models & VLAs</h1>
+
+    <!-- Hero Image -->
+    <figure class="post-hero">
+      <img src="assets/hero.png" alt="Going Beyond World Models & VLAs">
+    </figure>
+
+    <!-- Meta -->
+    <div class="post-meta">
+      <span class="post-author">Pete Florence and the Generalist AI Team</span>
+      <time class="post-date" datetime="2026-04-07">April 7, 2026</time>
+    </div>
+
+    <!-- References -->
+    <aside class="post-references">
+      <ol>
+        <li><a href="#">Paper Title One (Author et al., 2025)</a></li>
+        <li><a href="#">Paper Title Two (Author et al., 2026)</a></li>
+        <li><a href="#">Paper Title Three (Author et al., 2026)</a></li>
+      </ol>
+    </aside>
+
+    <!-- Content -->
+    <div class="post-content">
+      <p class="lead"><strong>An estimated 99% of the parameters</strong> in today's leading robotics foundation models are dedicated to visual reasoning — yet less than 1% of the compute directly produces actions. This asymmetry reveals a fundamental question about the field's direction.</p>
+
+      <hr>
+
+      <h2>Section Heading One</h2>
+      <p>Body text goes here. This template uses a comfortable reading width with generous line-height. Links look <a href="#">like this</a> and maintain readability without being distracting.</p>
+      <p>Multiple paragraphs are separated with comfortable spacing. The design prioritizes long-form reading with minimal visual noise.</p>
+
+      <hr>
+
+      <h2>Section Heading Two</h2>
+      <p>Continue writing here. Use <strong>bold</strong> for emphasis on key concepts and <em>italics</em> for introducing new terms or subtle emphasis.</p>
+      <p>For inline citations, reference numbered sources like this<sup><a href="#ref-1">[1]</a></sup> — they link back to the reference list.</p>
+
+      <blockquote>
+        <p>Blockquotes can be used for key insights or quotations that deserve visual separation from the main text.</p>
+      </blockquote>
+
+      <hr>
+
+      <h2>Section Heading Three</h2>
+      <p>The template supports all standard Markdown-rendered elements while maintaining the clean, editorial aesthetic.</p>
+      <ul>
+        <li>Bullet points for short lists</li>
+        <li>Keep lists concise</li>
+        <li>Each item is a single thought</li>
+      </ul>
+
+      <figure class="post-figure">
+        <img src="assets/figure-1.png" alt="Description of figure">
+        <figcaption>Figure 1: Optional caption for inline figures.</figcaption>
+      </figure>
+
+      <p>More body text after the figure. The content flows naturally around visual elements.</p>
+    </div>
+  </article>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>Last updated Apr. 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const toggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    }
+
+    toggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+  </script>
+
+</body>
+</html>
