@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy2Agent — 实验视频与演示资料</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #e5e5e5;
+      --accent: #c6011f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 15px; margin-top: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: var(--card);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body { padding: 16px 18px 18px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h2 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    video {
+      width: 100%;
+      display: block;
+      background: #111;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+    .links {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .links a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Policy2Agent 实验视频与演示资料</h1>
+        <p class="sub">把老师策略逆向学成可读代码，在没见过的新物体、新位置和真机灵巧手上直接复用。</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="../">打开 18 页在线 Slides</a>
+        <a class="btn" href="policy2agent_distserve_slides.pptx" download>下载 PPTX 原文件</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="practice_climb_track1_B_vs_A1_poster.png">
+          <source src="practice_climb_track1_B_vs_A1.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">单物体练习爬坡对比 · MuJoCo 实录</span>
+          <h2>跟老师学（R0→R3） vs 瞎摸索（R0→R5）</h2>
+          <p>同一场景（train_L0 seed=3）：跟老师看示范练了 3 轮就从偏差 47 cm 一路追到 2.34 cm 稳稳抓起；不看老师纯靠自己试错 5 轮依然滑脱。</p>
+          <div class="links">
+            <a href="practice_climb_track1_B_vs_A1.mp4" download>下载 MP4</a>
+            <a href="practice_climb_track1_B_vs_A1_poster.png" target="_blank">查看对比图</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="practice_climb_5obj_library_poster.png">
+          <source src="practice_climb_5obj_library.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">5 物体技能库爬坡 · MuJoCo 实录</span>
+          <h2>学会捏细杆，也补齐包裹手电筒的新招式</h2>
+          <p>同一批技能库连续练 4 轮：第 0 轮小圆柱 11.34 cm 到第 3 轮精确捏住（1.00 cm），手电筒也靠新长出的包裹抓法从失败变成 2.59 cm 稳抓。</p>
+          <div class="links">
+            <a href="practice_climb_5obj_library.mp4" download>下载 MP4</a>
+            <a href="practice_climb_5obj_library_poster.png" target="_blank">查看对比图</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="teacher_leap_inhand_3modes_strip.png">
+          <source src="teacher_leap_inhand_3modes.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">真机灵巧手验证 · LEAP Hand (16 自由度)</span>
+          <h2>掌内三模态连续转物体（平面 / 三维翻转 / 倒扣指尖转）</h2>
+          <p>基于已验证 Sim-to-Real 的真实手模型，包含平面旋转、SO(3) 任意姿态翻转，以及 22 种物体的手心朝下指尖搓转（方块 +237.6° 不掉落）。</p>
+          <div class="links">
+            <a href="teacher_leap_inhand_3modes.mp4" download>下载 MP4</a>
+            <a href="teacher_leap_inhand_3modes_strip.png" target="_blank">查看关键帧长图</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="teacher_wuji_penspin_reorient_strip.png">
+          <source src="teacher_wuji_penspin_reorient.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">高动态真机灵巧手 · WUJI Hand 2 (20 自由度)</span>
+          <h2>真手级连续转笔 & 手内重定位</h2>
+          <p>官方 Sim-to-Real 策略实录：五指连续绕指旋转转笔（Pen Spin）与掌内多轴方块重定位。</p>
+          <div class="links">
+            <a href="teacher_wuji_penspin_reorient.mp4" download>下载 MP4</a>
+            <a href="teacher_wuji_penspin_reorient_strip.png" target="_blank">查看关键帧长图</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      后续新增实验（DeepSeek-V4.1 在线 1 秒写码实测、宇树 G1 人形动作练习与 4 维泛化）完成后会直接补充到此页面。
+    </footer>
+  </div>
+</body>
+</html>
