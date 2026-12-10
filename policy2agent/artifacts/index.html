@@ -180,9 +180,9 @@
           <source src="deepseek_online_cube_vs_hammer.mp4" type="video/mp4">
         </video>
         <div class="card-body">
-          <span class="tag">DeepSeek-V4.1 在线 1Hz 闭环实测 · 继承 5 物体库</span>
-          <h2>在线每秒看图写码：未见方块 vs 未见铁锤</h2>
-          <p>本地 4×B200 FastRUA 部署实录：继承 5 物体技能库后，方块 6/6 全中（1.86 cm，视频展示 0.84 cm），未见铁锤抓起率翻 3 倍（42.9%，视频展示 1.40 cm 稳稳送达）。</p>
+          <span class="tag">DeepSeek-V4.1 在线 1Hz 闭环实测 · 继承 Hydrogen 5 物体库</span>
+          <h2>在线每秒看图写码：未见方块 vs 未见铁锤（含攻略对比）</h2>
+          <p>视频展示加了铁锤改写攻略后的 0.84 cm 方块与 1.40 cm 铁锤（42.9% 抓起）。补充严格去攻略的干净对照（仅给 <code>gemini-4-hydrogen-tiered-xhigh</code> 5 物体源码）：未见方块仍达 66.7% 送达 / 100% 抓起（开思考 100% 送达），未见铁锤则回落到 0% 送达 / 14.3% 抓起。</p>
           <div class="links">
             <a href="deepseek_online_cube_vs_hammer.mp4" download>下载 MP4</a>
             <a href="deepseek_online_cube_vs_hammer_poster.png" target="_blank">查看对比海报</a>
@@ -195,12 +195,27 @@
           <source src="deepseek_offline_vs_neon_climb.mp4" type="video/mp4">
         </video>
         <div class="card-body">
-          <span class="tag">离线学习瓶颈验证 · 同条件 5 轮 PK</span>
-          <h2>Neon 离线 5 轮 (100%) vs DeepSeek 离线 5 轮 (16.7%)</h2>
-          <p>完全同一套零起点设置：Neon 到 R2/R3 就冲上 100%（1.56 cm）并全迁移到新布局；DeepSeek-V4.1 开完整思考仍耗尽 28.2 万思考 token，5 轮仅达 16.7%（关思考 0%）。</p>
+          <span class="tag">离线学习对照（无工具裸 API） · 同条件 5 轮 PK</span>
+          <h2>Hydrogen+Antigravity (100%) vs DeepSeek 裸 5-Shot API (16.7%)</h2>
+          <p><code>gemini-4-hydrogen-tiered-xhigh</code> 在 Antigravity 里用 65 步工具交互到 R2/R3 冲上 100%（1.56 cm）；而 DeepSeek-V4.1 在无工具、单轮吐全量 JSON 的裸 API 下烧掉 28.2 万思考 token，5 轮仅达 16.7%。</p>
           <div class="links">
             <a href="deepseek_offline_vs_neon_climb.mp4" download>下载 MP4</a>
             <a href="deepseek_offline_vs_neon_climb_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="deepseek_miniswe_vs_bare_vs_hydrogen_poster.png">
+          <source src="deepseek_miniswe_vs_bare_vs_hydrogen.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">三方公平对照 · 极简 2 工具 Mini-SWE Harness</span>
+          <h2>同一模型+同一隔离条件，加上 <code>bash + view_image</code> 直接逆袭</h2>
+          <p>仅给 <code>bash</code> 与 <code>view_image</code> 两个极简工具（严格零泄题审计通过）：DeepSeek-V4.1 只用 25 轮、5.47 万思考 token（仅为裸 API 的 1/5），<code>train_L0</code> 冲上 83.3%，零样本新场景 <code>L1</code> 达 100%（2.87 cm），视频为 seed=3 实录。</p>
+          <div class="links">
+            <a href="deepseek_miniswe_vs_bare_vs_hydrogen.mp4" download>下载 MP4</a>
+            <a href="deepseek_miniswe_vs_bare_vs_hydrogen_poster.png" target="_blank">查看三方对比海报</a>
           </div>
         </div>
       </article>
@@ -237,7 +252,7 @@
     </div>
 
     <footer>
-      全部 8 组实测视频（灵巧手练习爬坡、真机三模态/转笔、DeepSeek 在线 1s & 离线 5 轮 PK、宇树 G1 人形 5 动作与 4 维泛化）已同步归档。
+      全部 9 组实测视频（灵巧手练习爬坡、真机三模态/转笔、DeepSeek 在线 1s、裸 API 离线 PK、极简 2 工具 Mini-SWE 三方对照、宇树 G1 人形 5 动作与 4 维泛化）已同步归档。
     </footer>
   </div>
 </body>
