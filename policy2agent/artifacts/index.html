@@ -174,10 +174,70 @@
           </div>
         </div>
       </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="deepseek_online_cube_vs_hammer_poster.png">
+          <source src="deepseek_online_cube_vs_hammer.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">DeepSeek-V4.1 在线 1Hz 闭环实测 · 继承 5 物体库</span>
+          <h2>在线每秒看图写码：未见方块 vs 未见铁锤</h2>
+          <p>本地 4×B200 FastRUA 部署实录：继承 5 物体技能库后，方块 6/6 全中（1.86 cm，视频展示 0.84 cm），未见铁锤抓起率翻 3 倍（42.9%，视频展示 1.40 cm 稳稳送达）。</p>
+          <div class="links">
+            <a href="deepseek_online_cube_vs_hammer.mp4" download>下载 MP4</a>
+            <a href="deepseek_online_cube_vs_hammer_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="deepseek_offline_vs_neon_climb_poster.png">
+          <source src="deepseek_offline_vs_neon_climb.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">离线学习瓶颈验证 · 同条件 5 轮 PK</span>
+          <h2>Neon 离线 5 轮 (100%) vs DeepSeek 离线 5 轮 (16.7%)</h2>
+          <p>完全同一套零起点设置：Neon 到 R2/R3 就冲上 100%（1.56 cm）并全迁移到新布局；DeepSeek-V4.1 开完整思考仍耗尽 28.2 万思考 token，5 轮仅达 16.7%（关思考 0%）。</p>
+          <div class="links">
+            <a href="deepseek_offline_vs_neon_climb.mp4" download>下载 MP4</a>
+            <a href="deepseek_offline_vs_neon_climb_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="motion_recipe_climb_a0_vs_b5_poster.png">
+          <source src="motion_recipe_climb_a0_vs_b5.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">人形全身控制 · 宇树 Unitree G1 (29 自由度)</span>
+          <h2>5 动作技能库练习爬坡（走 / 跑 / 跳 / 舞 / 瞄准）</h2>
+          <p>同一套练习配方直接迁移到 29 自由度宇树 G1：死板跟踪全倒地（生存率 0.231），学成 5 动作技能库后 R0→R5 一路爬到 0.645（走/舞/瞄准多条打满 200 步）。</p>
+          <div class="links">
+            <a href="motion_recipe_climb_a0_vs_b5.mp4" download>下载 MP4</a>
+            <a href="motion_recipe_climb_a0_vs_b5_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="motion_4axis_generalization_poster.png">
+          <source src="motion_4axis_generalization.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">人形四维泛化测试 · 宇树 G1</span>
+          <h2>1.25×变速 / 动作切换 / 未见动作 / 90N 侧推抗干扰</h2>
+          <p>严格零动作名硬编码的 5 动作库，在 4 个全新难度维度均大幅超越基线与 1 动作库（4 维均分 0.529 vs 基线 0.264、无老师 0.320、单老师 0.389）。</p>
+          <div class="links">
+            <a href="motion_4axis_generalization.mp4" download>下载 MP4</a>
+            <a href="motion_4axis_generalization_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <footer>
-      后续新增实验（DeepSeek-V4.1 在线 1 秒写码实测、宇树 G1 人形动作练习与 4 维泛化）完成后会直接补充到此页面。
+      全部 8 组实测视频（灵巧手练习爬坡、真机三模态/转笔、DeepSeek 在线 1s & 离线 5 轮 PK、宇树 G1 人形 5 动作与 4 维泛化）已同步归档。
     </footer>
   </div>
 </body>
