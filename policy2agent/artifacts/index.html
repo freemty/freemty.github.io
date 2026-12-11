@@ -249,10 +249,40 @@
           </div>
         </div>
       </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="hand_v2_90pct_stability_poster.png">
+          <source src="hand_v2_90pct_stability.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">灵巧手 V2→V3 闭环稳定性 · 零泄题继承</span>
+          <h2>强模型技能库升级：90%→100% 训练，DeepSeek 零泄题继承翻倍（41.7%→83.3%）</h2>
+          <p>Pro 强模型 5 物体技能库升级至 V2（90%，盲测 72.2%）与 V3（100% / 1.84cm，盲测 83.3%）；配合严格零泄题 Mini-SWE 加固底座（97.2% 首遍 AST / 0% 回退），DeepSeek 在未见物体上达到 83.3% / 5.85cm，V3 上未见铁锤更达 66.7%。</p>
+          <div class="links">
+            <a href="hand_v2_90pct_stability.mp4" download>下载 MP4</a>
+            <a href="hand_v2_90pct_stability_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="motion_g1_v4_generalization_poster.png">
+          <source src="motion_g1_v4_generalization.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">宇树 G1 V4 域随机化 · 三方闭环对照</span>
+          <h2>V4 冻结库 vs DeepSeek 零泄题 Mini-SWE vs Pro 1Hz 残差救回</h2>
+          <p>G1 V4 训练 5 动作达 0.993（全程 90%），4 维泛化均分升至 0.5423（90N 侧推 0.7413）；DeepSeek 零泄题实现 100% 终版 AST / 0% 回退并局部反超；Pro 1Hz 包裹 WBC 残差（<=0.15 rad）4 局净救回 +41 步（动作衔接 +29 步、抗侧推 +11 步）。</p>
+          <div class="links">
+            <a href="motion_g1_v4_generalization.mp4" download>下载 MP4</a>
+            <a href="motion_g1_v4_generalization_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <footer>
-      全部 9 组实测视频（灵巧手练习爬坡、真机三模态/转笔、DeepSeek 在线 1s、裸 API 离线 PK、极简 2 工具 Mini-SWE 三方对照、宇树 G1 人形 5 动作与 4 维泛化）已同步归档。
+      全部 11 组实测视频（灵巧手练习爬坡、真机三模态/转笔、DeepSeek 在线 1s、裸 API 离线 PK、极简 2 工具 Mini-SWE 三方对照、宇树 G1 人形 5 动作与 4 维泛化、灵巧手 V2→V3 零泄题继承、G1 V4 三方闭环）已同步归档。
     </footer>
   </div>
 </body>
