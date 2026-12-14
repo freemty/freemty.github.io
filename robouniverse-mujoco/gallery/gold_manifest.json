@@ -4532,6 +4532,22 @@
     "idx": 295
   },
   {
+    "case": "000363_stir_mix",
+    "category": "stir_mix",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/000363_stir_mix.mp4",
+    "poster": "gold_videos/000363_stir_mix.jpg",
+    "mp4_kb": 244.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured stirring, retained contents, and supported release established"
+    ],
+    "instr": "Use the metal spoon resting across the white bowl beside the wooden box to stir the dark contents around inside the bowl. Leave the contents in the bowl and set the spoon back so it rests safely in or across the bowl, then move the hand clear.",
+    "idx": 296
+  },
+  {
     "case": "000098_sweep",
     "category": "sweep",
     "robot": "franka",
@@ -4543,7 +4559,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the hand brush to sweep the scattered white paper scraps a little closer to the edge of the round table on the orange-chair side. Leave the scraps on the tabletop, then put the brush down safely on the table and let go.",
-    "idx": 296
+    "idx": 297
   },
   {
     "case": "000307_sweep",
@@ -4557,7 +4573,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the metal squeegee to sweep the scattered brown pieces together into a pile on the white tray. Keep the pieces in the tray, and move the squeegee clear of the gathered pile when you finish.",
-    "idx": 297
+    "idx": 298
   },
   {
     "case": "003154_wipe_clean",
@@ -4571,7 +4587,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the white sponge with the dark blue scrubbing face beside the orange bowl to wipe across the wooden tabletop. Slide the sponge along the table while keeping it in contact with the surface.",
-    "idx": 298
+    "idx": 299
   },
   {
     "case": "003284_wipe_clean",
@@ -4587,7 +4603,7 @@
       "Measured towel rubbing across the inner bowl with table support"
     ],
     "instr": "Use the white towel beside the grape bunch to wipe the inside of the larger red bowl near the front of the table. Rub the towel across the bowl's inner surface, keeping the bowl supported on the table.",
-    "idx": 299
+    "idx": 300
   },
   {
     "case": "003459_wipe_clean",
@@ -4601,7 +4617,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the tan eraser lying near the front-right edge of the table to wipe the inside bottom of the green tray. Rub it across the tray surface so that a meaningful part of the tray is wiped, keeping the tray on the table.",
-    "idx": 300
+    "idx": 301
   },
   {
     "case": "003911_wipe_clean",
@@ -4617,7 +4633,7 @@
       "Sponge was lifted with finger contact and wiped across the pot under measured contact; pot remains on counter"
     ],
     "instr": "Pick up the upright yellow sponge beside the upside-down steel pot and use it to wipe the pot's exposed outer surface. Move the sponge across the metal while keeping it in contact, leaving the pot supported on the wooden counter.",
-    "idx": 301
+    "idx": 302
   },
   {
     "case": "003938_wipe_clean",
@@ -4633,7 +4649,7 @@
       "Measured pickup and grasped wiping across the eating surface, with plate supported at the end"
     ],
     "instr": "Pick up the yellow sponge beside the gray plate and use it to wipe across the plate's eating surface. Keep the sponge in the gripper as you wipe, and leave the plate resting on the counter.",
-    "idx": 302
+    "idx": 303
   },
   {
     "case": "004091_wipe_clean",
@@ -4649,7 +4665,7 @@
       "Measured sponge rubbing satisfies the wiping goal"
     ],
     "instr": "Use the white rectangular sponge in front of the green bowl to wipe the wooden tabletop. Rub the sponge across the surface with its broad face against the table.",
-    "idx": 303
+    "idx": 304
   },
   {
     "case": "004253_wipe_clean",
@@ -4665,7 +4681,7 @@
       "Measured pickup and meaningful eraser rubbing inside the red bowl; bowl finishes supported"
     ],
     "instr": "Pick up the black eraser from the dark bowl beside the orange fruit. Use it to wipe the inside of the red bowl in front of the green tray, rubbing the eraser along the bowl's inner surface. Keep the red bowl supported on the table.",
-    "idx": 304
+    "idx": 305
   },
   {
     "case": "004394_wipe_clean",
@@ -4681,6 +4697,6 @@
       "Measured bristles scrubbed the purple bowl while held; the bowl remains upright on the board"
     ],
     "instr": "Use the long white brush to wipe the inside of the small purple bowl beside the green tray. Work the bristles across the bowl's inner surface in a scrubbing motion. Leave the bowl upright on the wooden board when you finish.",
-    "idx": 305
+    "idx": 306
   }
 ]
