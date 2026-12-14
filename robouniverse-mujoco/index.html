@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MuJoCo Dynamic Rollout Showcase & verify.py Audit (RoboUniverse-10K)</title>
+  <title>MuJoCo Dynamic Rollout Showcase &amp; verify.py Audit (RoboUniverse-10K)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -52,155 +52,255 @@
         <a href="./gallery/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">10 Embodiments × 100 Tasks Gallery</a>
         <a href="./slides.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">B200 Scaling Slides</a>
       </div>
-      <a href="../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">← Homepage</a>
+      <a href="../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">&larr; Homepage</a>
     </nav>
 
     <!-- Header -->
     <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--muted-foreground)] border border-[var(--border)]">
-          MuJoCo 4.1.0 + NVIDIA B200 Hardware EGL · Unmodified Official verify.py
+          MuJoCo + NVIDIA B200 Hardware EGL · Native scene.xml + Official verify.py
         </span>
         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)]">
-          2 / 4 Official Pass · 4 / 4 Full Trajectory Rendered
+          5 / 7 Official PASS · 7 / 7 Full Trajectory Rendered · Bug-Hunt Sprint #2
         </span>
       </div>
       <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
-        RoboUniverse-10K Dynamic Rollout & Official Verifier Audit in MuJoCo
+        RoboUniverse-10K Dynamic Rollout &amp; Official Verifier Audit in MuJoCo
       </h1>
       <p class="text-sm text-[var(--muted-foreground)] max-w-4xl">
-        Each scene runs the task's native <code>reference_controller.py</code> through real MuJoCo rigid-body physics (<code>MjData</code> + world-frame <code>mj_contactForce</code>), renders 640×480 external + 200×150 wrist PiP video on B200 EGL, and evaluates trajectories against the unmodified upstream <code>verify.py</code> without state teleporting or threshold relaxation.
+        Each task runs its native <code>reference_controller.py</code> from scratch on freshly converted <code>mujoco_envs/&lt;case&gt;/scene.xml</code> (with zero runtime hacks), records full physics traces and world-frame <code>mj_contactForce</code> tensors, renders 640×480 external + 200×150 wrist PiP video via EGL, and evaluates against the unmodified upstream <code>verify.py</code>.
       </p>
     </header>
 
     <!-- KPI Row -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Tasks Rolled Out</div>
-        <div class="mt-1 text-2xl font-semibold">4 / 4 Rendered</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">3 Single-Arm Franka · 1 Dual-Arm Piper</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Tasks Audited</div>
+        <div class="mt-1 text-2xl font-semibold">7 / 7 Rendered</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">6 Single-Arm Franka · 1 Dual-Arm Piper</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
         <div class="text-xs font-medium text-[var(--muted-foreground)]">Unmodified verify.py</div>
-        <div class="mt-1 text-2xl font-semibold">2 / 4 PASS</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">002760 Drawer & 003881 Carton passed</div>
+        <div class="mt-1 text-2xl font-semibold">5 / 7 PASS</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Drawer, Dual-Piper, Door, Can, Switch</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Dual-Arm Alignment</div>
-        <div class="mt-1 text-2xl font-semibold">1.2 mm / 6.6 mm</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">agx gap & transverse pass; ~17° yaw miss</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Converter Bugs Squashed</div>
+        <div class="mt-1 text-2xl font-semibold">7 Systemic Fixes</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">CoM, Articulation, Spring &amp; IK Alignment</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Visual Output</div>
-        <div class="mt-1 text-2xl font-semibold">MP4 + GIF + 2×3</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">External EGL + Live Wrist PiP HUD</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Open Honest Gaps</div>
+        <div class="mt-1 text-2xl font-semibold">2 Grasp Tasks</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">003881 Carton &amp; 001808 Knob open-loop slip</div>
       </div>
     </section>
 
-    <!-- Task Cards Grid -->
-    <section id="cards-container" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></section>
-
-    <!-- Honest Engineering Findings -->
+    <!-- Bug-Hunt Log -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
-      <h2 class="text-base font-semibold">Objective Sim-to-Sim Findings Uncovered by Dynamic Rollouts</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[var(--muted-foreground)]">
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
-          <div class="font-semibold text-[var(--foreground)]">1. Converter &lt;inertial&gt; Mass Loss (Critical Bug Caught)</div>
-          <p><code>MjSpec.to_xml()</code> with <code>inertiafromgeom="auto"</code> omitted <code>&lt;inertial&gt;</code> tags when serializing <code>scene.xml</code>. Reloading defaulted to <code>1000 kg/m³</code> mesh density (turning a 45 g carton into <strong>17.81 kg</strong>). Injecting USD <code>UsdPhysics.MassAPI</code> weights before compilation immediately unlocked carton lifting (<code>0.4414 N</code> table weight).</p>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
-          <div class="font-semibold text-[var(--foreground)]">2. Prismatic Joint Body-Offset Convention</div>
-          <p>PhysX encodes initial drawer opening in body translation <code>y=-0.34</code> with <code>upperLimit=0</code>, whereas MuJoCo slide joints measure displacement relative to the authored body pose. Moving the offset into initial <code>qpos=-0.34</code> allowed clean closure to <code>0.0013 m</code>.</p>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
-          <div class="font-semibold text-[var(--foreground)]">3. Gripper PD Stiffness & Torsional Friction (condim=4)</div>
-          <p>Menagerie Franka's default tendon gripper gain (<code>kp=100</code>) exerted &lt;1 N pinch vs. Isaac's <code>kp=2500</code>, and <code>condim=3</code> allowed objects to pivot freely. Scaling gripper gain and enabling <code>condim=4</code> soft pads stabilized pick-and-place, though rounded beveled meshes (<code>001808</code> lid knob) still slipped during joint-space swing.</p>
-        </div>
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
-          <div class="font-semibold text-[var(--foreground)]">4. Dual-Arm Yaw Tolerance Sensitivity</div>
-          <p>In <code>agx8000__ep_41685791e35cf3a88779</code>, both AgileX Piper arms moved both blocks within <strong>1.2 mm gap</strong>, <strong>6.6 mm transverse offset</strong>, and <strong>0.7599 m table height</strong> (all passing), failing only the <code>cos(θ) &gt; 0.97</code> (~14°) orientation check from a slight finger twist on release.</p>
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-semibold">Video Bug-Hunt Log (Sprint #1 &rarr; Sprint #2)</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Every bug below was surfaced by inspecting rendered videos, storyboards, and trajectories</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-medium">Symptom Observed in Video / Rollout</th>
+              <th class="py-2 pr-3 font-medium">Root Cause</th>
+              <th class="py-2 font-medium">Systemic Fix &amp; Verified Outcome</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-3 font-medium">Objects behaved like ~1–34 kg bricks; 001808 lid later flew off table (z 0.75 &rarr; 0.99 &rarr; floor)</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> ignored USD <code>MassAPI</code> (1000 kg/m³ default), and an initial <code>explicitinertial</code> write injected world CoM into body-local <code>&lt;inertial pos&gt;</code>.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Compile geometry inertia first, then inject scaled local <code>ipos</code>/<code>iquat</code>/<code>diaginertia</code> + exact USD mass into <code>scene.xml</code>.</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">002760 drawer locked closed; 004425 microwave door hit joint upper stop (0°)</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Prismatic/revolute bodies emitted authored open pose as joint <code>q=0</code> origin, blocking movement across <code>range=[-0.35, 0]</code> / <code>[-105°, 0°]</code>.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Calibrate zero-pose frame by subtracting initial joint travel/angle and save <code>init_joint_qpos</code> into <code>init_qpos.npy</code>. Both pass!</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">003323 toaster levers detached or ignored spring stiffness</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> dropped joints whose <code>body0</code> was another dynamic root and skipped <code>PhysicsDriveAPI</code> stiffness/damping.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Topological parent-child body creation + <code>PhysicsDriveAPI</code> spring stiffness/damping (110 N/m). 003323 passes (0.0721 m stroke).</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">agx8000 right Piper gripper approached along X, collided with Block0, tipped Block1 90°</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">MuJoCo Menagerie Piper <code>link6</code> is rotated −90° around local Z vs Isaac <code>kinematics.py</code>, and 180° yaw fallback overrode requested yaw.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Apply <code>@ Rz(-pi/2)</code> to <code>link6</code> IK target and prioritize exact yaw before 180° fallback. agx8000 now PASSES (gap 4.8 mm).</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-medium">003881 45 g carton &amp; 001808 0.32 kg lid slipped during open-loop transport</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>noslip_iterations=0</code> allowed viscous shear slip; Menagerie Franka flat pad recessed behind 4 corner nubs behaves differently across thin shells vs tapered knobs.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Enabled <code>noslip_iterations=6, impratio=20</code> (eliminated 003881 impact jump); flush pad change kept 003881/001808 slip failures visible for future closed-loop work.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
+
+    <!-- Cards Grid -->
+    <section id="cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></section>
   </div>
 
   <script>
     const TASKS = [
       {
-        case: "002760_drawer_slide",
-        title: "Drawer Slide Close (Franka Panda)",
-        embodiment: "Franka Emika Panda (7-DoF)",
-        verdict: "success",
-        frames: 221,
-        duration_s: "14.7s",
-        summary: "The initially open top drawer was physically pushed closed from 0.340 m to 0.0013 m and remains closed with 45.8 mm hand clearance.",
-        conditions: [
-          { name: "initial_open >= 0.12 m", pass: true, val: "0.340 m" },
-          { name: "final_open <= 0.018 m", pass: true, val: "0.0013 m" },
-          { name: "meaningful_closure >= 0.08 m", pass: true, val: "0.3387 m" },
-          { name: "interaction_impulse >= 0.008 Ns", pass: true, val: "0.4794 Ns (16 samples)" },
-          { name: "settled_speed <= 0.03 m/s", pass: true, val: "0.00013 m/s" },
-          { name: "front_clearance >= 0.008 m", pass: true, val: "0.0458 m" },
-          { name: "stage_source_audit", pass: true, val: "6 hashes + USDA verified" }
-        ],
-        metrics: {
-          "Initial Opening": "0.3400 m",
-          "Final Opening": "0.0013 m",
-          "Closure": "0.3387 m",
-          "Impulse": "0.4794 Ns",
-          "End Speed": "0.0001 m/s",
-          "Clearance": "0.0458 m"
-        }
-      },
-      {
-        case: "003881_pick_place",
-        title: "Carton Pick & Place out of Bin (Franka Panda)",
-        embodiment: "Franka Emika Panda (7-DoF)",
-        verdict: "success",
-        frames: 282,
-        duration_s: "18.8s",
-        summary: "Lifted 45 g carton vertically out of black landfill bin (peak Z = 1.018 m, peak F = 38.0 N), placed onto tabletop outside bin, released & settled.",
-        conditions: [
-          { name: "starts_inside_landfill_bin", pass: true, val: "true" },
-          { name: "physical_robot_interaction", pass: true, val: "robot-carton (38.0 N peak)" },
-          { name: "on_tabletop", pass: true, val: "table force 0.4414 N" },
-          { name: "outside_bin", pass: true, val: "x=0.454, y=0.038" },
-          { name: "released", pass: true, val: "0.000 N finger tail" },
-          { name: "settled", pass: true, val: "true" },
-          { name: "no_unexplained_target_jumps", pass: true, val: "true" }
-        ],
-        metrics: {
-          "Max Box Z": "1.0184 m",
-          "Peak Contact": "38.03 N",
-          "Table Force": "0.4414 N (45 g)",
-          "Final Bottom Z": "0.7398 m",
-          "Final XY": "(0.454, 0.038)",
-          "Chain": "robot-carton"
-        }
-      },
-      {
         case: "agx8000__ep_41685791e35cf3a88779",
-        title: "Dual-Arm Block Alignment (Dual AgileX Piper)",
-        embodiment: "Dual AgileX Piper (2× 6-DoF)",
-        verdict: "failure",
+        title: "Dual-Arm Block Alignment (Agilex Piper)",
+        embodiment: "Dual AgileX Piper (2x 6-DoF)",
+        verdict: "success",
         frames: 403,
         duration_s: "26.9s",
-        summary: "Both arms picked & placed both 44 mm blocks cleanly beside each other (1.2 mm gap, 6.6 mm transverse, 0.7599 m height); missed only the 14° yaw alignment check.",
+        summary: "Fixed link6 -90 deg local Z frame alignment vs kinematics.py; left and right Piper arms now pick both 44 mm blocks cleanly with Y-aligned fingers and zero collision, placing them within 4.8 mm.",
         conditions: [
           { name: "not_presolved", pass: true, val: "true" },
-          { name: "assembly_changed", pass: true, val: "0.229 m / 0.239 m" },
-          { name: "physical_hand_contact_observed", pass: true, val: "both blocks" },
-          { name: "final_arrangement", pass: false, val: "gap/trans OK; yaw > 14°" },
+          { name: "assembly_changed", pass: true, val: "motion >= 0.229 m" },
+          { name: "physical_hand_contact_observed", pass: true, val: "both arms" },
+          { name: "final_arrangement", pass: true, val: "gap 4.8 mm / trans 3.9 mm" },
           { name: "released", pass: true, val: "true" },
           { name: "settled", pass: true, val: "z = 0.7599 m" }
         ],
         metrics: {
-          "Final Gap": "0.0012 m (pass)",
-          "Transverse Err": "0.0066 m (pass)",
-          "Bottom Z": "0.7599 m (pass)",
+          "Final Gap": "0.0048 m (pass)",
+          "Transverse Err": "0.0039 m (pass)",
+          "Bottom Z": "0.7599 m",
           "Motion (L/R)": "0.229 / 0.239 m",
           "Tail Window": "0.600 s",
-          "Failing Check": "cube yaw <= 14°"
+          "Contacts": "L & R observed"
+        }
+      },
+      {
+        case: "002760_drawer_slide",
+        title: "Prismatic Drawer Slide Push (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        frames: 221,
+        duration_s: "14.7s",
+        summary: "Native converted scene.xml calibrates prismatic zero-pose at q0=-0.34 m and range=[-0.35, 0.0]; Franka pushes the 2.8 kg drawer completely shut to 0.02 mm with zero transverse drift.",
+        conditions: [
+          { name: "initial_open_min_m >= 0.12", pass: true, val: "0.3400 m" },
+          { name: "closed_max_gap_m <= 0.018", pass: true, val: "0.000024 m" },
+          { name: "meaningful_closure_min_m >= 0.08", pass: true, val: "0.3400 m" },
+          { name: "interaction_impulse_min_Ns >= 0.008", pass: true, val: "0.4844 N*s" },
+          { name: "terminal_max_speed_m_s <= 0.03", pass: true, val: "0.000016 m/s" },
+          { name: "released_clearance >= 0.008", pass: true, val: "0.0458 m" },
+          { name: "passive_target_joint & source_audit", pass: true, val: "verified" }
+        ],
+        metrics: {
+          "Closure": "0.3400 m",
+          "Final Opening": "0.02 mm",
+          "Contact Imp.": "0.484 N*s",
+          "Contact Samples": "18 steps",
+          "Transverse Err": "0.0000 m",
+          "Hand Clear": "0.0458 m"
+        }
+      },
+      {
+        case: "004425_door_hinge_or_open_close",
+        title: "Hinged Microwave Door Close (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        frames: 293,
+        duration_s: "19.5s",
+        summary: "Converted hinge zero-pose calibration sets range=[-105 deg, 0 deg] and init_q=-88.0 deg; Franka pushes the 0.85 kg hinged door closed to -0.35 deg and withdraws cleanly.",
+        conditions: [
+          { name: "initially_open (>= 20 deg)", pass: true, val: "-88.0 deg" },
+          { name: "meaningful_closing (>= 20 deg)", pass: true, val: "87.65 deg" },
+          { name: "closed_at_frame (<= 3.0 deg)", pass: true, val: "-0.35 deg" },
+          { name: "hand_withdrawn (>= 0.005 m)", pass: true, val: "0.0717 m" },
+          { name: "physical_interaction (>= 0.1 N)", pass: true, val: "222.5 N peak" },
+          { name: "hinge_anchor_intact (<= 0.015 m)", pass: true, val: "0.0000 m" }
+        ],
+        metrics: {
+          "Init Angle": "-88.0 deg",
+          "Final Angle": "-0.35 deg",
+          "Peak Contact": "222.5 N",
+          "Pivot Error": "0.0000 m",
+          "Hand Clear": "0.0717 m",
+          "Tail Window": "0.500 s"
+        }
+      },
+      {
+        case: "003613_push_topple",
+        title: "Rigid Cylinder Can Topple (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        frames: 149,
+        duration_s: "9.9s",
+        summary: "Franka approaches the upright 0.12 kg aluminum can, knocks it onto its side on the tabletop (axis Z 1.000 -> 0.0001) with 380.3 N impulse, and retracts cleanly.",
+        conditions: [
+          { name: "initially_upright (axis_z >= 0.94)", pass: true, val: "1.0000" },
+          { name: "on_side (axis_z <= 0.40)", pass: true, val: "0.0001" },
+          { name: "on_table (surface_z ~ 0.75 m)", pass: true, val: "0.7499 m" },
+          { name: "resting (lin <= 0.12 m/s)", pass: true, val: "0.0003 m/s" },
+          { name: "not_supported_by_hand", pass: true, val: "0.00 N" },
+          { name: "physical_contact_chain_to_target", pass: true, val: "380.3 N peak" },
+          { name: "motion_continuity (res <= 0.015 m)", pass: true, val: "0.0007 m" }
+        ],
+        metrics: {
+          "Init Axis Z": "1.0000",
+          "Final Axis Z": "0.0001",
+          "Peak Contact": "380.3 N",
+          "Bottom Z": "0.7499 m",
+          "Lin / Ang Vel": "0.0003 / 0.009",
+          "Motion Res": "0.0007 m"
+        }
+      },
+      {
+        case: "003323_press_switch",
+        title: "Toaster Spring-Loaded Switch Press (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        frames: 129,
+        duration_s: "8.6s",
+        summary: "Two-pass parent-child USD joint conversion preserves Toaster -> RightLever prismatic joint (stroke -73 mm, spring k=110 N/m, c=1.3); Franka depresses RightLever 72.1 mm while leaving LeftLever untouched.",
+        conditions: [
+          { name: "initial_right_travel_m >= -0.012", pass: true, val: "+0.00002 m" },
+          { name: "lowest_right_travel_m <= -0.065", pass: true, val: "-0.0721 m" },
+          { name: "right_depression_m >= 0.050", pass: true, val: "0.0721 m" },
+          { name: "lowest_left_travel (untouched)", pass: true, val: "-0.00011 m" },
+          { name: "right_max_robot_contact_n >= 0.2", pass: true, val: "20.85 N" },
+          { name: "geometry_error_m <= 0.0008", pass: true, val: "8.3e-17 m" },
+          { name: "resolved_bottom_contact_s >= 0.04", pass: true, val: "1.49 s" }
+        ],
+        metrics: {
+          "Right Travel": "-0.0721 m",
+          "Left Travel": "-0.0001 m",
+          "Peak Force": "20.85 N",
+          "Bottom Hold": "1.492 s",
+          "Geom Error": "0.0000 m",
+          "Sample Gap": "8.3 ms"
+        }
+      },
+      {
+        case: "003881_pick_place",
+        title: "Carton Pick from Bin to Table (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "failure",
+        frames: 282,
+        duration_s: "18.8s",
+        summary: "Lifted the 0.045 kg carton out of the bin to z=1.0166 m (34.6 N peak, no_unexplained_target_jumps=True with noslip=6), then the thin 2 mm shell slipped back into the bin during open-loop horizontal transport.",
+        conditions: [
+          { name: "no_unexplained_target_jumps", pass: true, val: "true (noslip=6)" },
+          { name: "starts_inside_landfill_bin", pass: true, val: "true" },
+          { name: "physical_robot_interaction", pass: true, val: "34.63 N peak" },
+          { name: "on_tabletop", pass: false, val: "dropped in bin" },
+          { name: "outside_bin", pass: false, val: "[0.446, 0.249]" },
+          { name: "released", pass: true, val: "0.00 N tail" },
+          { name: "settled", pass: true, val: "z = 0.7517 m" }
+        ],
+        metrics: {
+          "Max Carton Z": "1.0166 m",
+          "Peak Finger N": "34.63 N",
+          "Jump Check": "true",
+          "Final XY": "0.446, 0.249",
+          "Bottom Z": "0.7517 m",
+          "Failing Check": "outside_bin"
         }
       },
       {
@@ -210,23 +310,23 @@
         verdict: "failure",
         frames: 241,
         duration_s: "16.1s",
-        summary: "Gripped beveled lid knob (15.1 N peak) and lifted lid +13 cm off the table, then slipped from rounded Mesh knob geometry during rapid joint-space swing.",
+        summary: "Gripped the lid knob with exact 0.32 kg mass + geometry CoM/inertia (19.0 N peak) and lifted +13.7 cm cleanly off the table before the rounded knob slipped downward during upward acceleration.",
         conditions: [
           { name: "start_unsolved", pass: true, val: "true" },
-          { name: "meaningful_lid_movement", pass: true, val: "0.1788 m" },
-          { name: "measured_hand_lid_interaction", pass: true, val: "15.10 N peak" },
-          { name: "covers_opening_after_release", pass: false, val: "offset 0.356 m" },
+          { name: "meaningful_lid_movement", pass: true, val: "0.1370 m" },
+          { name: "measured_hand_lid_interaction", pass: true, val: "19.00 N peak" },
+          { name: "covers_opening_after_release", pass: false, val: "offset 0.349 m" },
           { name: "pot_support_contact", pass: false, val: "0.000 N" },
           { name: "released", pass: true, val: "true" },
           { name: "settled", pass: true, val: "true" },
           { name: "motion_continuity", pass: true, val: "true" }
         ],
         metrics: {
-          "Max Lid Disp": "0.1788 m",
-          "Peak Hand Force": "15.10 N",
-          "Radial Offset": "0.3560 m",
+          "Max Lid Disp": "0.1370 m",
+          "Peak Hand Force": "19.00 N",
+          "Radial Offset": "0.3491 m",
           "Rim Height Err": "-0.1250 m",
-          "Max Lid Speed": "1.835 m/s",
+          "Max Lid Speed": "1.393 m/s",
           "Pot Support": "0.000 N"
         }
       }
@@ -274,7 +374,6 @@
             </span>
           </div>
 
-          <!-- Media mode switcher -->
           <div class="px-4 pt-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5" data-card="${idx}">
               <button data-mode="mp4" class="mode-btn tab-active px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">MP4 Video</button>
@@ -284,7 +383,6 @@
             <a href="rollout_videos/${encodeURIComponent(t.case)}.mp4" target="_blank" class="text-xs text-[var(--primary)] hover:underline">Open MP4</a>
           </div>
 
-          <!-- Media viewport -->
           <div class="p-4 pt-2.5">
             <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black aspect-[4/3] flex items-center justify-center">
               <video id="media-mp4-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.mp4" controls loop muted playsinline class="w-full h-full object-contain"></video>
@@ -293,12 +391,11 @@
             </div>
           </div>
 
-          <!-- Summary, Metrics & Conditions -->
           <div class="px-4 pb-4 space-y-3">
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(t.summary)}</p>
             <div class="grid grid-cols-3 gap-2">${metricsHtml}</div>
             <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2" open>
-              <summary class="text-xs font-semibold cursor-pointer select-none">Official verify.py Conditions & Integrity</summary>
+              <summary class="text-xs font-semibold cursor-pointer select-none">Official verify.py Conditions &amp; Integrity</summary>
               <div class="mt-2">${condHtml}</div>
             </details>
           </div>

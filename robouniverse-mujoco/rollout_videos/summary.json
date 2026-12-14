@@ -36,15 +36,15 @@
         "State/contact evidence does not prove absence of every collision or every possible external intervention. Source/stage audit and visual review are recorded separately."
       ],
       "measurements": {
-        "final_radial_offset_m": 0.3560277950292105,
-        "final_rim_height_error_m": -0.12499908635972178,
-        "final_tilt_deg": 1.7203062292734435e-05,
-        "max_lid_displacement_m": 0.17883305761067722,
-        "max_hand_lid_force_N": 15.096541492809045,
+        "final_radial_offset_m": 0.3490885999577761,
+        "final_rim_height_error_m": -0.12499908587697016,
+        "final_tilt_deg": 1.741363392971263e-05,
+        "max_lid_displacement_m": 0.1369561817894702,
+        "max_hand_lid_force_N": 19.000718707144582,
         "final_window_mean_pot_support_N": 0.0,
         "final_window_duration_s": 0.5,
         "max_sample_gap_s": 0.008333333333334636,
-        "max_lid_speed_m_s": 1.8352345687109337
+        "max_lid_speed_m_s": 1.3931799371577016
       }
     },
     "media": {
@@ -65,18 +65,18 @@
       ],
       "measured": {
         "initial_opening_m": 0.34,
-        "final_opening_m": 0.0013164552373275446,
-        "closure_m": 0.3386835447626725,
+        "final_opening_m": 2.3832292259040324e-05,
+        "closure_m": 0.339976167707741,
         "duration_s": 14.666666666666666,
         "max_transverse_error_m": 0.0,
         "max_slide_rotation_rad": 0.0,
-        "motion_velocity_residual_max_m": 0.0004236570992782213,
-        "robot_to_drawer_contact_samples": 16,
-        "interaction_impulse_Ns": 0.4794078979819819,
+        "motion_velocity_residual_max_m": 0.00042365709927827183,
+        "robot_to_drawer_contact_samples": 18,
+        "interaction_impulse_Ns": 0.4844299231351544,
         "terminal_window_s": 0.40000000000000036,
-        "terminal_max_opening_m": 0.0013164552373275446,
-        "terminal_max_speed_m_s": 0.00012690318008942182,
-        "terminal_min_front_clearance_m": 0.04582314859204972
+        "terminal_max_opening_m": 2.3832292259040324e-05,
+        "terminal_max_speed_m_s": 1.6484107300584067e-05,
+        "terminal_min_front_clearance_m": 0.045823148609591496
       },
       "thresholds": {
         "initial_open_min_m": 0.12,
@@ -122,13 +122,13 @@
     "case": "003881_pick_place",
     "embodiment": "franka_panda",
     "verdict": {
-      "verdict": "success",
-      "success": true,
+      "verdict": "failure",
+      "success": false,
       "conditions": {
         "no_unexplained_target_jumps": true,
         "starts_inside_landfill_bin": true,
-        "on_tabletop": true,
-        "outside_bin": true,
+        "on_tabletop": false,
+        "outside_bin": false,
         "released": true,
         "settled": true,
         "physical_robot_interaction": true
@@ -147,7 +147,7 @@
         "motion_step_slack_m": 0.004
       },
       "reasons": [
-        "The carton was physically removed from the bin and released onto the tabletop"
+        "End state does not establish on_tabletop, outside_bin"
       ],
       "limitations": [
         "Task geometry and measured contacts establish placement and release; they do not certify photorealism or absence of every robot/environment collision.",
@@ -156,21 +156,21 @@
       "source_audit": [],
       "measurements": {
         "initial_position_m": [
-          0.43001668401652,
-          0.26991926359547036,
-          0.7837676914384567
+          0.4300170259100986,
+          0.26991938092728124,
+          0.783767694618625
         ],
         "final_position_m": [
-          0.45442975944541436,
-          0.03775243171122979,
-          0.7718933529172947
+          0.44593726756476737,
+          0.2494556405748757,
+          0.7837490096201889
         ],
-        "final_bottom_z_m": 0.7398385281868598,
+        "final_bottom_z_m": 0.7516545760145794,
         "tail_covered_s": 0.6000000000000014,
-        "tail_table_force_min_N": 0.4414499999996449,
+        "tail_table_force_min_N": 0.0,
         "tail_finger_force_max_N": 0.0,
-        "max_finger_contact_N": 38.025930538544365,
-        "max_box_z_m": 1.0184261881910661
+        "max_finger_contact_N": 34.628682499904365,
+        "max_box_z_m": 1.0166272995498165
       },
       "interaction_chain": "robot-carton"
     },
@@ -185,12 +185,12 @@
     "case": "agx8000__ep_41685791e35cf3a88779",
     "embodiment": "dual_agilex_piper",
     "verdict": {
-      "verdict": "failure",
+      "verdict": "success",
       "conditions": {
         "not_presolved": true,
         "assembly_changed": true,
         "physical_hand_contact_observed": true,
-        "final_arrangement": false,
+        "final_arrangement": true,
         "released": true,
         "settled": true
       },
@@ -210,19 +210,17 @@
         "meaningful_motion_m": 0.035,
         "contact_N": 0.02
       },
-      "reasons": [
-        "final_arrangement"
-      ],
+      "reasons": [],
       "measurements": {
-        "final_gap_m": 0.0012179196770099945,
-        "final_transverse_m": 0.006617062369434157,
+        "final_gap_m": 0.0048079817836584535,
+        "final_transverse_m": 0.003868249564767917,
         "motion_m": [
-          0.22868292616988242,
-          0.23905298955346796
+          0.22921445283157166,
+          0.23911312143228558
         ],
         "final_bottom_z": [
-          0.7598922445793128,
-          0.759892244579002
+          0.759892244578302,
+          0.7598922445782753
         ],
         "final_window_s": 0.6000000000000014,
         "contact_observed_each": [
@@ -236,6 +234,184 @@
       "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/agx8000__ep_41685791e35cf3a88779.gif",
       "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/agx8000__ep_41685791e35cf3a88779_storyboard.png",
       "num_frames": "403"
+    }
+  },
+  {
+    "case": "004425_door_hinge_or_open_close",
+    "embodiment": "franka_panda",
+    "verdict": {
+      "verdict": "success",
+      "success": true,
+      "reasons": [
+        "Door physically closed and remained shut with the hand clear."
+      ],
+      "measured": {
+        "initial_angle_deg": -88.0,
+        "final_angle_deg": -0.3497210694958426,
+        "final_window_max_abs_angle_deg": 0.3497210694958426,
+        "final_window_duration_s": 0.5,
+        "final_min_gripper_separation_lower_bound_m": 0.07172339750533888,
+        "max_door_contact_N": 222.4904110646764,
+        "pivot_error_m": 0.0,
+        "conditions": {
+          "initially_open": true,
+          "meaningful_closing": true,
+          "closed_at_frame": true,
+          "hand_withdrawn": true,
+          "physical_interaction": true,
+          "hinge_anchor_intact": true
+        }
+      },
+      "thresholds": {
+        "initial_open_degrees": 20.0,
+        "closed_degrees": 3.0,
+        "meaningful_change_degrees": 20.0,
+        "settled_window_s": 0.5,
+        "max_gap_s": 0.100001,
+        "hand_clearance_m": 0.005,
+        "end_contact_max_N": 1.0,
+        "interaction_force_N": 0.1,
+        "pivot_error_m": 0.015
+      },
+      "limitations": [
+        "Contact evidence covers door against hand/fingers. It does not establish absence of every robot/environment penetration.",
+        "Authored stage and actuation-source audit excludes target drives and direct state writes outside reset in this implementation; it is not a general adversarial program proof."
+      ]
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/004425_door_hinge_or_open_close.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/004425_door_hinge_or_open_close.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/004425_door_hinge_or_open_close_storyboard.png",
+      "num_frames": "293"
+    }
+  },
+  {
+    "case": "003613_push_topple",
+    "embodiment": "franka_panda",
+    "verdict": {
+      "verdict": "success",
+      "success": true,
+      "thresholds": {
+        "initial_axis_z_min": 0.94,
+        "side_axis_z_max": 0.4,
+        "support_surface_tolerance_m": 0.012,
+        "support_xy_margin_m": 0.012,
+        "rest_window_s": 0.5,
+        "max_boundary_gap_s": 0.15,
+        "max_final_linear_speed_m_s": 0.12,
+        "max_final_angular_speed_rad_s": 1.5,
+        "robot_contact_threshold_N": 0.15,
+        "interaction_force_N": 0.2,
+        "max_integration_residual_m": 0.015,
+        "max_fine_gap_s": 0.02
+      },
+      "conditions": {
+        "initially_upright": true,
+        "on_side": true,
+        "on_table": true,
+        "resting": true,
+        "not_supported_by_hand": true,
+        "physical_contact_chain_to_target": true,
+        "motion_continuity": true
+      },
+      "reasons": [
+        "The initially upright target can was physically knocked over and remains on its side on the tabletop"
+      ],
+      "limitations": [
+        "Forces are PhysX rigid-contact measurements. Source/stage audit plus trace continuity detects common shortcuts but is not a proof of absence of every collision defect. Full-scene and wrist video inspection is separate from this task verdict."
+      ],
+      "measurements": {
+        "initial_axis_z": 0.9999999905317314,
+        "final_axis_z": 9.782182590734045e-05,
+        "final_can_center_m": [
+          -0.1999330180410352,
+          0.18498599225515974,
+          0.7803584366594255
+        ],
+        "final_bottom_z_m": 0.7498524696739741,
+        "final_linear_speed_m_s": 0.0002873791198134892,
+        "final_angular_speed_rad_s": 0.009361403421378216,
+        "final_window_s": 0.5333333333333332,
+        "peak_robot_can_contact_N": 380.3463909256176,
+        "max_motion_residual_m": 0.0007191920732478956,
+        "final_robot_contact_N": 0.0
+      }
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003613_push_topple.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003613_push_topple.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003613_push_topple_storyboard.png",
+      "num_frames": "149"
+    }
+  },
+  {
+    "case": "003323_press_switch",
+    "embodiment": "franka_panda",
+    "verdict": {
+      "verdict": "success",
+      "success": true,
+      "reasons": [
+        "Correct lever physically pressed to its bottom region"
+      ],
+      "measured_conditions": {
+        "initial_right_travel_m": 1.6353355083265075e-05,
+        "lowest_right_travel_m": -0.07209471942170792,
+        "lowest_left_travel_m": -0.00011022338413158028,
+        "right_depression_m": 0.07211107277679119,
+        "right_max_robot_contact_n": 20.850391701807343,
+        "geometry_error_m": 8.326672684688674e-17,
+        "recorded_span_s": 8.533333333333333,
+        "maximum_gap_s": 0.008333333333334636,
+        "resolved_bottom_contact_s": 1.4916666666666663
+      },
+      "thresholds": {
+        "target": "RightLever",
+        "target_index": 0,
+        "target_identity": "Front lever closest to the paper-towel roll, right when facing toaster controls",
+        "object_order": [
+          "Toaster",
+          "RightLever",
+          "LeftLever",
+          "Microwave",
+          "PaperRoll"
+        ],
+        "toaster_initial_position": [
+          0.72,
+          0.02,
+          0.792
+        ],
+        "lever_initial_positions": [
+          [
+            0.525,
+            -0.083,
+            0.978
+          ],
+          [
+            0.525,
+            0.123,
+            0.978
+          ]
+        ],
+        "travel_limits_m": [
+          -0.073,
+          0.0
+        ],
+        "bottom_region_max_m": -0.065,
+        "unsolved_start_min_m": -0.012,
+        "minimum_change_m": 0.05,
+        "contact_force_min_n": 0.2,
+        "bottom_event_duration_s": 0.04,
+        "maximum_evidence_gap_s": 0.025,
+        "geometry_consistency_m": 0.0008,
+        "notes": "Bottom region allows 8 mm of ordinary compliance on a 73 mm lever stroke. A short resolved bottom contact is a press; no release or final gripper posture is required. Springs are passive and unchanged, so a released lever may return."
+      },
+      "scope": "Measured lever depression and robot-to-lever contact; source/setup audit and limited physical checks. Not a general no-penetration or visual-quality proof."
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003323_press_switch.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003323_press_switch.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003323_press_switch_storyboard.png",
+      "num_frames": "129"
     }
   }
 ]
