@@ -413,5 +413,331 @@
       "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003323_press_switch_storyboard.png",
       "num_frames": "129"
     }
+  },
+  {
+    "case": "000001_cable_routing",
+    "embodiment": "franka_panda",
+    "beyond_libero": "Articulated 77-Link Cable Routing",
+    "verdict": {
+      "verdict": "failure",
+      "success": false,
+      "conditions": {
+        "initial_guides_seated": [
+          false,
+          true,
+          true
+        ],
+        "final_guides_seated": [
+          false,
+          true,
+          true
+        ],
+        "guides_remain_seated_in_final_window": false,
+        "cable_released_in_final_window": true,
+        "observed_finger_cable_force_peak_N": 11.47370465834446,
+        "final_grip_to_cable_separation_m": 0.2067152534608423,
+        "final_window_covered_s": 0.3500000000000014
+      },
+      "thresholds": {
+        "final_window_s": 0.35,
+        "largest_evidence_gap_s": 0.15,
+        "contact_geometry_allowance_m": 0.0015,
+        "minimum_observed_grip_force_N": 0.05,
+        "released_force_upper_N": 0.03,
+        "joint_connection_gap_upper_m": 0.006
+      },
+      "reasons": [
+        "Cable does not remain routed through all three guides"
+      ],
+      "limitations": [
+        "Boundary samples cannot rule out every brief collision or interpenetration between samples.",
+        "The actuation audit covers this native backend and authored stage; visual quality is reviewed separately."
+      ],
+      "physical_validity": {
+        "actuation_source_audit": true,
+        "issues": [],
+        "maximum_passive_joint_gap_m": 2.822525492812151e-07,
+        "lowest_cable_axis_z_m": 0.7235657543478878
+      }
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000001_cable_routing.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000001_cable_routing.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000001_cable_routing_storyboard.png",
+      "num_frames": "233"
+    }
+  },
+  {
+    "case": "003064_wipe_clean",
+    "embodiment": "franka_panda",
+    "beyond_libero": "Compliant Surface-Wiping Load Control",
+    "verdict": {
+      "verdict": "success",
+      "thresholds": {
+        "minimum_grasp_lift_m": 0.025,
+        "minimum_wiping_travel_m": 0.045,
+        "minimum_contact_duration_s": 0.3,
+        "minimum_pot_contact_N": 0.04,
+        "minimum_finger_contact_N": 0.04,
+        "maximum_resolvable_gap_s": 0.035,
+        "base_surface_tolerance_m": 0.005,
+        "base_radius_with_contact_margin_m": 0.08,
+        "minimum_base_normal_component": 0.65,
+        "maximum_pot_tilt_deg": 20,
+        "pot_support_height_tolerance_m": 0.012,
+        "gross_penetration_m": 0.012
+      },
+      "conditions": {
+        "initially_unsolved": true,
+        "grasp_and_lift": true,
+        "meaningful_wiping": true,
+        "pot_supported_at_end": true,
+        "measured_physical_validity": true
+      },
+      "reasons": [
+        "Measured grasped sponge slid across the pot base under contact while the pot remained supported."
+      ],
+      "physical_audit": {
+        "limitations": "Static source/stage inspection cannot prove absence of every penetration or all unrecorded actuation.",
+        "forbidden_runtime_state_setters": [],
+        "task_body_fixed_joint": false,
+        "task_bodies_dynamic": true,
+        "source_sha256": {
+          "env_backend.py": "3dfa57968f449c46d28a8873931bbdc0d5490faafdb2c75080cc79197e34c75d",
+          "native_backend.py": "0d631ef78b84cef4e81561d311d8e2660d73841b8c13ce1272a7eb65a815c58f",
+          "scene.py": "a226215fac0b3b47b8f7ef70d4cab11dd7f7a93f49863d4a9714a90881989f1d",
+          "scene_config.json": "72a32b1dd10a18137a68d93341aa6451cb7f19b2e82cd575a5017085fecbc33b",
+          "drive_config.json": "42665dfcb44840ba33cf12982502ab8ec9d8916ebbcb2dec1779b26566ecdb01"
+        }
+      },
+      "measurements": {
+        "wiping_contact_duration_s": 4.654166666666635,
+        "wiping_travel_m": 0.10283444094471886,
+        "max_sponge_lift_m": 0.19391556488670292,
+        "pot_supported_fraction": 1.0,
+        "table_penetration_m": 0.0024140191630522834,
+        "max_pot_contact_N": 21.67866321993732,
+        "max_base_contact_N": 21.722073934111776,
+        "max_finger_contact_N": 29.04869880092657,
+        "wiping_samples": 1224
+      },
+      "limitations": [
+        "Rigid foam approximation; no microscopic dirt removal modeled.",
+        "Filtered normal contact forces and measured geometry establish wiping, not universal collision freedom.",
+        "Source audit covers authored code and stage; visual fidelity is assessed separately."
+      ]
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003064_wipe_clean.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003064_wipe_clean.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003064_wipe_clean_storyboard.png",
+      "num_frames": "353"
+    }
+  },
+  {
+    "case": "001345_pour_transfer",
+    "embodiment": "franka_panda",
+    "beyond_libero": "Multi-Object Pouring & Upright Placement",
+    "verdict": {
+      "verdict": "failure",
+      "reasons": [
+        "Unmet condition: green_cup_empty",
+        "Unmet condition: cup_upright_supported_and_released"
+      ],
+      "conditions": {
+        "initial_fries_in_green_cup": true,
+        "green_cup_empty": false,
+        "all_fries_on_gray_plate": true,
+        "cup_upright_supported_and_released": false,
+        "cup_moved": true,
+        "measured_robot_cup_interaction_chain": true,
+        "physical_sanity_violation": false
+      },
+      "thresholds": {
+        "final_window_s": 0.6,
+        "maximum_sample_gap_s": 0.12,
+        "support_tolerance_m": 0.008,
+        "cup_upright_degrees": 20,
+        "plate_center_radius_m": 0.16,
+        "minimum_contact_force_N": 0.05,
+        "fries_final_window_drift_m": 0.015
+      },
+      "mechanism_audit": {
+        "dynamic_target_bodies": [
+          "GreenCup",
+          "Plate",
+          "Fry_0",
+          "Fry_1",
+          "Fry_2",
+          "Fry_3",
+          "Fry_4",
+          "Fry_5",
+          "Fry_6"
+        ],
+        "recorded_joint_count": 0,
+        "stage_and_source_hashes_match": true,
+        "operation_source_direct_setter_calls": []
+      },
+      "measurements": {
+        "initial_contained_count": 7,
+        "final_contained_count": 7,
+        "final_plate_count": 7,
+        "fry_count": 7,
+        "fries_final_window_drift_m": [
+          1.1694020694422172e-05,
+          5.029319650913495e-05,
+          5.458891437369852e-06,
+          2.3196094033305464e-05,
+          0.0001671058753617651,
+          9.339795401328855e-06,
+          6.332448453302629e-06
+        ],
+        "cup_displacement_max_m": 0.18440571297761083,
+        "fries_displacement_final_m": [
+          0.06461471891785153,
+          0.09009340996831196,
+          0.06100701556112219,
+          0.10347017963885682,
+          0.11806148035447214,
+          0.09895266092645241,
+          0.08489939999597332
+        ],
+        "peak_finger_cup_force_N": 76.2496448176819,
+        "final_cup_base_z_m": 0.7790257864303445,
+        "final_cup_tilt_degrees": 87.23281281668388,
+        "final_finger_distance_m": 0.35817708990464353,
+        "final_window_coverage_s": 0.6166666666666671
+      }
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001345_pour_transfer.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001345_pour_transfer.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001345_pour_transfer_storyboard.png",
+      "num_frames": "252"
+    }
+  },
+  {
+    "case": "000831_rotate_twist",
+    "embodiment": "franka_panda",
+    "beyond_libero": "Bilateral Revolute Seal Twisting",
+    "verdict": {
+      "verdict": "failure",
+      "task_completion": {
+        "minimum_final_turn_rad": [
+          1.0783417288186932,
+          1.0915475779277295
+        ],
+        "turn_threshold_rad": 0.35,
+        "both_visibly_turned": true,
+        "released": [
+          true,
+          true
+        ],
+        "pot_supported": true,
+        "lid_supported": false,
+        "final_window_s": 0.3999999999999986
+      },
+      "physical_validity": {
+        "contact_associated_rotation_rad": [
+          1.048785422342497,
+          1.0874297610029167
+        ],
+        "contact_chain_evidenced": true,
+        "maximum_pivot_error_m": 5.91531924417498e-16,
+        "minimum_final_fingertip_clearance_m": [
+          0.4680531628154968,
+          0.36030242055219763
+        ],
+        "scope": "Contact, measured passive rotation and support checks; no claim of exhaustive penetration detection."
+      },
+      "evidence_integrity": {
+        "finite_complete_trace": true,
+        "source_hashes_match": true,
+        "passive_seal_joints": [
+          true,
+          true
+        ],
+        "max_sample_gap_s": 0.008333333333336412
+      },
+      "reasons": [
+        "Pot or lid did not finish supported"
+      ]
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000831_rotate_twist.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000831_rotate_twist.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000831_rotate_twist_storyboard.png",
+      "num_frames": "377"
+    }
+  },
+  {
+    "case": "000307_sweep",
+    "embodiment": "franka_panda",
+    "beyond_libero": "Granular Squeegee Tool-Use Sweeping",
+    "verdict": {
+      "verdict": "failure",
+      "success": false,
+      "thresholds": {
+        "pile_hull_area_m2": 0.024,
+        "area_ratio_max": 0.65,
+        "neighbor_distance_m": 0.036,
+        "largest_group_fraction_min": 0.9,
+        "meaningful_displacement_m": 0.02,
+        "moved_fraction_min": 0.2,
+        "pile_height_max_m": 0.065,
+        "final_speed_max_m_s": 0.08,
+        "clearance_m": 0.016,
+        "final_window_s": 0.5,
+        "max_boundary_gap_s": 0.21,
+        "contact_force_min_N": 0.001,
+        "max_physics_gap_s": 0.055
+      },
+      "conditions": {
+        "start_not_already_piled": true,
+        "gathered_pile": false,
+        "meaningful_gathering": false,
+        "pieces_remain_in_tray": true,
+        "squeegee_used": true,
+        "squeegee_clear_of_pile": true,
+        "pile_resting": true
+      },
+      "measurements": {
+        "initial_hull_area_m2": 0.04523103973311233,
+        "final_window_max_hull_area_m2": 0.03411768308133199,
+        "area_ratio": 0.7542980060295945,
+        "minimum_connected_fraction": 0.8888888888888888,
+        "moved_fraction": 0.8444444444444444,
+        "tool_clearance_m": 0.24993516410279418,
+        "final_max_speed_m_s": 0.00019919135953100586,
+        "tool_contact_samples": 188,
+        "max_tool_piece_force_N": 0.38074261642831725,
+        "final_window_coverage_s": 0.5
+      },
+      "reasons": [
+        "gathered_pile",
+        "meaningful_gathering"
+      ],
+      "physical_validity": {
+        "source_audit": {
+          "available": true,
+          "forbidden_runtime_pose_writes": [],
+          "tool_joints": [],
+          "hashes_match": true,
+          "tool_is_free_dynamic": true
+        },
+        "minimum_piece_center_z_m": 0.7309207025753175,
+        "max_measured_translation_speed_m_s": 1.2287305256123582
+      },
+      "limitations": [
+        "Measured contacts establish tool interaction but do not reconstruct every kernel-to-kernel force chain.",
+        "State checks cannot rule out every local visual penetration; inspect both RGB streams."
+      ]
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000307_sweep.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000307_sweep.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000307_sweep_storyboard.png",
+      "num_frames": "514"
+    }
   }
 ]

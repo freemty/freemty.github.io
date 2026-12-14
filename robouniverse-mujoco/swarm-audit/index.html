@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200-Task Agent Swarm Audit &amp; Beyond-LIBERO Scaling Proof</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fafafa;
+      --card: #ffffff;
+      --foreground: #111111;
+      --muted: #f3f4f6;
+      --muted-foreground: #555555;
+      --border: #e5e5e5;
+      --primary: #c6011f;
+      --primary-foreground: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d0f12;
+        --card: #161a20;
+        --foreground: #f3f4f6;
+        --muted: #222730;
+        --muted-foreground: #9ca3af;
+        --border: #2b313c;
+        --primary: #e11d48;
+        --primary-foreground: #ffffff;
+      }
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-idle {
+      background-color: var(--background);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-idle:hover {
+      background-color: var(--muted);
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <nav class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">Dynamic Rollouts &amp; verify.py (12)</a>
+        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">200-Task Swarm Audit</a>
+        <a href="../gallery/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">10 Embodiments &times; 100 Tasks Gallery</a>
+        <a href="../slides.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">B200 Scaling Slides</a>
+      </div>
+      <a href="../../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">&larr; Homepage</a>
+    </nav>
+    <!-- Hero Header -->
+    <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--muted-foreground)] border border-[var(--border)]">
+          8&times; NVIDIA B200 EGL &middot; 10-Agent Visual QA Swarm &middot; 400 Cumulative Renders
+        </span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-600/15 text-emerald-500 border border-emerald-500/30">
+          Round 2: 200 / 200 Convert &middot; 0 Crashes &middot; 190 / 200 Stable
+        </span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
+        Scale Environment Confidence: 200-Task Visual QA Swarm &amp; Beyond-LIBERO Coverage Matrix
+      </h1>
+      <p class="text-sm text-[var(--muted-foreground)] max-w-4xl">
+        Two full 200-task physics + EGL rendering passes on 8&times; B200 GPUs (280.4s + 216.2s &approx; 1.08s/task end-to-end) audited by a 10-agent vision swarm (20 tasks/agent &times; 2 rounds). Across 272 local USD scans spanning 18 categories, <strong>254 / 272 (93.4%)</strong> run natively in MuJoCo without Isaac Sim / PhysX particle dependencies &mdash; unlocking multi-benchmark RL environment scaling beyond LIBERO, LIBERO-Pro, RoboTwin, RoboCasa, and RLBench.
+      </p>
+    </header>
+
+    <!-- Section 1: Beyond-LIBERO Coverage Gap Matrix -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold">1. Why Scale Environment? Benchmark Coverage Gap Matrix</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Catalog scale: 10,807 total zips (6,675 dual-arm AgileX Piper + 4,132 Franka across 20 categories); 254 / 272 (93.4%) local scanned tasks MuJoCo-ready.
+          </p>
+        </div>
+        <span class="text-xs font-mono px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]">
+          Compat Blockers: only 18 / 272 use add_physx_particle_system
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2.5 pr-3 font-medium">Manipulation Axis / Category</th>
+              <th class="py-2.5 px-2 font-medium text-center">LIBERO / Pro</th>
+              <th class="py-2.5 px-2 font-medium text-center">RoboTwin</th>
+              <th class="py-2.5 px-2 font-medium text-center">RoboCasa</th>
+              <th class="py-2.5 px-2 font-medium text-center">RLBench</th>
+              <th class="py-2.5 pl-3 font-medium">RoboUniverse-10K in MuJoCo (Catalog / Local Compat)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Articulated Cable Routing (50&ndash;171 D6/Ball Joints)</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">63 tasks · 13/13 (100%)</span> &mdash; <code>000001_cable_routing</code> (77 links, 0.28 &mu;m gap), <code>000480</code>, <code>000679</code> (171 joints)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Granular Tool-Use Sweeping (45 Kernels + Free Squeegee)</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Rigid broom only</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">84 tasks · 7/11 (63.6%)</span> &mdash; <code>000307_sweep</code> (84.4% kernels displaced via tool contact)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Force-Controlled Surface Wiping (Closed-Loop Load)</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Kinematic wipe</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">454 tasks · 11/11 (100%)</span> &mdash; <code>003064_wipe_clean</code> (<strong>verify.py PASS</strong>: 4.65s contact, 21.7 N pot load)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Multi-Body Pouring &amp; Transfer (Discrete Solids in Cup)</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Limited</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Particle trick</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">137 tasks · 10/11 (90.9%)</span> &mdash; <code>001345_pour_transfer</code> (7 fries in cup, 76.2 N grip) &amp; <code>002506</code> (884 bodies)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Bilateral Revolute Seal Twisting &amp; Screw-Cap Rotation</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Stove knobs</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">None</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">87 tasks · 12/12 (100%)</span> &mdash; <code>000831_rotate_twist</code> (both orange seals turned 1.08 / 1.09 rad under contact)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Dual-Arm AgileX Piper Bimanual + Articulated Scenes</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">Single-arm</td>
+              <td class="py-2.5 px-2 text-center text-emerald-500">Dual Aloha</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">Single / Mobile</td>
+              <td class="py-2.5 px-2 text-center text-rose-500">Single Panda</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">6,675 tasks · 93/98 (94.9%)</span> &mdash; <code>agx8000</code> includes bimanual assembly (<strong>PASS</strong>) + 92-link cables (<code>agx8000__ep_8c716f...</code>)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold">Long-Horizon Multi-Step, Hang/Unhang, Stir, Topple, Switch</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Basic pick/drawer</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Tabletop only</td>
+              <td class="py-2.5 px-2 text-center text-emerald-500">Kitchen scenes</td>
+              <td class="py-2.5 px-2 text-center text-amber-500">Single-step</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">2,649+ Franka tasks</span> &mdash; <code>door_hinge</code> (15/15), <code>drawer</code> (12/12), <code>lid_cover</code> (11/11), <code>stack</code> (11/11), <code>press_switch</code> (9/9), <code>push_topple</code> (9/9), <code>stir_mix</code> (9/10), <code>multi_step</code> (6/6), <code>insert_remove</code> (3/3)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5 Flagship Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+        <button onclick="openMp4('003064_wipe_clean')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+            <span class="text-emerald-500 font-semibold">verify.py PASS</span>
+            <span class="text-[var(--muted-foreground)]">wipe_clean</span>
+          </div>
+          <div class="mt-1 text-xs font-semibold">003064_wipe_clean</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">4.65 s load wipe &middot; 21.7 N pot contact &middot; Play MP4 &rarr;</div>
+        </button>
+        <button onclick="openMp4('000001_cable_routing')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+            <span class="text-amber-500 font-semibold">77-Link Chain</span>
+            <span class="text-[var(--muted-foreground)]">cable_routing</span>
+          </div>
+          <div class="mt-1 text-xs font-semibold">000001_cable_routing</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">0.28 &mu;m joint gap &middot; 11.5 N grip &middot; Play MP4 &rarr;</div>
+        </button>
+        <button onclick="openMp4('000307_sweep')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+            <span class="text-amber-500 font-semibold">45 Kernels</span>
+            <span class="text-[var(--muted-foreground)]">sweep</span>
+          </div>
+          <div class="mt-1 text-xs font-semibold">000307_sweep</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">Squeegee tool-use &middot; 84.4% swept &middot; Play MP4 &rarr;</div>
+        </button>
+        <button onclick="openMp4('001345_pour_transfer')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+            <span class="text-amber-500 font-semibold">7-Fry Pour</span>
+            <span class="text-[var(--muted-foreground)]">pour_transfer</span>
+          </div>
+          <div class="mt-1 text-xs font-semibold">001345_pour_transfer</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">76.2 N cup grasp &middot; plate transfer &middot; Play MP4 &rarr;</div>
+        </button>
+        <button onclick="openMp4('000831_rotate_twist')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+            <span class="text-amber-500 font-semibold">2&times; Seals</span>
+            <span class="text-[var(--muted-foreground)]">rotate_twist</span>
+          </div>
+          <div class="mt-1 text-xs font-semibold">000831_rotate_twist</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">1.08 / 1.09 rad turn &middot; 128M arena &middot; Play MP4 &rarr;</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Round 1 -> Round 2 Agent Swarm Bug-Hunt Dashboard -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold">2. 200-Task &times; 2-Round (400-Render) Agent Swarm Bug-Hunt Dashboard</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            32 parallel EGL processes on 8&times; B200 GPUs + 10 parallel vision subagents reviewing every 4-frame storyboard (20 tasks/agent per round).
+          </p>
+        </div>
+        <span class="text-xs font-mono text-[var(--muted-foreground)]">Round 1: 280.35s &rarr; Round 2: 216.24s</span>
+      </div>
+
+      <!-- KPI Deltas -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">MJCF Convert OK</div>
+          <div class="mt-1 text-lg font-semibold font-mono">198 &rarr; 200 / 200</div>
+          <div class="text-[11px] text-emerald-500">100% conversion (0 crash)</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">Physics Stable</div>
+          <div class="mt-1 text-lg font-semibold font-mono">177 &rarr; 190 / 200</div>
+          <div class="text-[11px] text-emerald-500">+13 stabilized scenes</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">Telemetry Clean OK</div>
+          <div class="mt-1 text-lg font-semibold font-mono">174 &rarr; 186 / 200</div>
+          <div class="text-[11px] text-emerald-500">+12 clean telemetry</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">Swarm Defective Cases</div>
+          <div class="mt-1 text-lg font-semibold font-mono">41 &rarr; 32</div>
+          <div class="text-[11px] text-emerald-500">-22.0% visual defects</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">Broken Cables &amp; Spikes</div>
+          <div class="mt-1 text-lg font-semibold font-mono">3 &rarr; 0</div>
+          <div class="text-[11px] text-emerald-500">D6 joints &amp; height=0 fixed</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">Floor-Tunnel Scenes</div>
+          <div class="mt-1 text-lg font-semibold font-mono">11 &rarr; 3</div>
+          <div class="text-[11px] text-emerald-500">-72.7% floor fall-throughs</div>
+        </div>
+      </div>
+
+      <!-- Round 1 Before vs Round 2 After Visual Proof -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-semibold">Silent Telemetry Bugs Caught Visually &amp; Fixed (Round 1 Before vs Round 2 After)</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 004596 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold font-mono">004596_pick_place &middot; Capsule Truthiness Bug</div>
+              <button onclick="openMp4('004596_pick_place')" class="text-xs text-[var(--primary)] hover:underline cursor-pointer">Play R2 MP4</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              R1 Swarm caught 621 radiating 2-meter grey spikes despite telemetry reporting <code>status='OK'</code>. Fixed <code>height_attr or 2.0</code> &rarr; <code>is None</code> sphere emission; R2 renders zero spikes.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-rose-500">Round 1 (Before)</div>
+                <img src="before/004596_pick_place.jpg" alt="004596 Round 1 Before" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-emerald-500">Round 2 (After Fix)</div>
+                <img src="storyboards/004596_pick_place.jpg" alt="004596 Round 2 After" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 000632 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold font-mono">000632_multi_step &middot; Exploded 119-Link Cable + Spikes</div>
+              <button onclick="openMp4('000632_multi_step')" class="text-xs text-[var(--primary)] hover:underline cursor-pointer">Play R2 MP4</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              R1 showed 31 radiating spikes + fragmented cable rods bursting through sink despite <code>status='OK'</code>. Fixed zero-height capsules &amp; D6 chain limits; R2 renders intact draped cable on bench.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-rose-500">Round 1 (Before)</div>
+                <img src="before/000632_multi_step.jpg" alt="000632 Round 1 Before" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-emerald-500">Round 2 (After Fix)</div>
+                <img src="storyboards/000632_multi_step.jpg" alt="000632 Round 2 After" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 000480 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold font-mono">000480_cable_routing &middot; Dropped Generic D6 PhysicsJoints</div>
+              <button onclick="openMp4('000480_cable_routing')" class="text-xs text-[var(--primary)] hover:underline cursor-pointer">Play R2 MP4</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              R1 dropped all 76 generic <code>PhysicsJoint</code> D6 prims, leaving free bodies colliding and fragmenting on pegboard. R2 parses D6 spherical chains cleanly (76 joints preserved).
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-rose-500">Round 1 (Before)</div>
+                <img src="before/000480_cable_routing.jpg" alt="000480 Round 1 Before" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-emerald-500">Round 2 (After Fix)</div>
+                <img src="storyboards/000480_cable_routing.jpg" alt="000480 Round 2 After" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 000167 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold font-mono">000167_pour_transfer &middot; Counter/Floor Collider Preservation</div>
+              <button onclick="openMp4('000167_pour_transfer')" class="text-xs text-[var(--primary)] hover:underline cursor-pointer">Play R2 MP4</button>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              R1 fell 22 props through counter/stove (<code>FALL(22)|DRIFT(10.97m)</code>) because global qhull fallback disabled <code>contype</code>. Targeted <code>_hullcol</code> box proxies fixed all 22 props (R2 <code>status='OK'</code>).
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-rose-500">Round 1 (Before)</div>
+                <img src="before/000167_pour_transfer.jpg" alt="000167 Round 1 Before" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] font-mono text-emerald-500">Round 2 (After Fix)</div>
+                <img src="storyboards/000167_pour_transfer.jpg" alt="000167 Round 2 After" class="rounded border border-[var(--border)] w-full aspect-[4/3] object-cover" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 200-Task Storyboard Explorer -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold">3. Interactive 200-Task Storyboard Explorer (Round 2)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Filter all 200 audited environments across 18 categories, inspect Swarm QA notes, and play 12 Beyond-LIBERO MP4 clips.</p>
+        </div>
+        <div id="explorer-count" class="text-xs font-mono text-[var(--muted-foreground)]">Showing 200 / 200</div>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+        <input id="q-search" type="search" placeholder="Search case or QA note..." class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 outline-none focus:border-[var(--primary)]" />
+        <select id="f-cat" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 outline-none"></select>
+        <select id="f-robot" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 outline-none">
+          <option value="all">All Robots (Franka + AgileX)</option>
+          <option value="franka">Franka Panda</option>
+          <option value="agilex">Dual AgileX Piper</option>
+        </select>
+        <select id="f-status" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 outline-none">
+          <option value="all">All Telemetry Statuses</option>
+          <option value="OK">Status: OK (186)</option>
+          <option value="NON_OK">Status: Non-OK (14)</option>
+          <option value="FIXED">Fixed R1 &rarr; R2</option>
+          <option value="MP4">With Playable MP4 (12)</option>
+        </select>
+        <select id="f-qa" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 outline-none">
+          <option value="all">All Swarm QA Reviews</option>
+          <option value="clean">Swarm Clean (168)</option>
+          <option value="minor">Swarm Minor (13)</option>
+          <option value="major">Swarm Major (19)</option>
+        </select>
+      </div>
+
+      <div id="explorer-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+  </div>
+
+  <!-- MP4 Modal -->
+  <div id="mp4-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <span id="modal-title" class="text-sm font-mono font-semibold"></span>
+        <button onclick="closeMp4()" class="px-2.5 py-1 rounded border border-[var(--border)] text-xs cursor-pointer hover:bg-[var(--muted)]">Close</button>
+      </div>
+      <div class="p-4 bg-black">
+        <video id="modal-video" controls autoplay loop muted playsinline class="w-full max-h-[70vh] rounded"></video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TASKS_200 = [{"i":0,"c":"000001_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":91,"ng":206,"nj":77,"dr":0.0,"vs":0.141,"qs":"clean","qn":"","mp4":true},{"i":1,"c":"000768_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":114,"ng":259,"nj":100,"dr":0.0,"vs":0.142,"qs":"clean","qn":"","mp4":false},{"i":2,"c":"000307_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":63,"ng":212,"nj":0,"dr":0.0019,"vs":0.208,"qs":"clean","qn":"","mp4":true},{"i":3,"c":"003064_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":20,"ng":319,"nj":0,"dr":0.067,"vs":0.483,"qs":"clean","qn":"","mp4":true},{"i":4,"c":"001345_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"OK","nb":38,"ng":601,"nj":0,"dr":0.1434,"vs":16.71,"qs":"minor","qn":"Status is OK, but telemetry shows v_settle=16.71 and drift_m=0.1434. In the storyboard at t=0.00s, yellow stick-like items protrude vertically above the green c...","mp4":true},{"i":5,"c":"000831_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":32,"ng":2017,"nj":2,"dr":0.0104,"vs":1.001,"qs":"clean","qn":"","mp4":true},{"i":6,"c":"agx8000__ep_01dbcf5ce65b334ad858","cat":"agx8000","r":"agilex","st":"DRIFT(0.61m)","r1":"DRIFT(0.61m)","nb":38,"ng":424,"nj":0,"dr":0.6076,"vs":3.433,"qs":"major","qn":"Telemetry reports DRIFT(0.61m) (v_settle=3.433, drift_m=0.6076). In the storyboard at t=0.00s, ~6 small objects (red cylinder, pink pouch, orange clip, yellow/g...","mp4":false},{"i":7,"c":"001808_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":27,"ng":617,"nj":0,"dr":0.0414,"vs":12.756,"qs":"clean","qn":"","mp4":false},{"i":8,"c":"002760_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":21,"ng":237,"nj":1,"dr":0.0612,"vs":11.689,"qs":"minor","qn":"Status is OK, but telemetry shows v_settle=11.689 and drift_m=0.0612. In the storyboard, the gray bottle standing upright on the left side of the desk at t=0.00...","mp4":false},{"i":9,"c":"003881_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"VEL_SPIKE","nb":78,"ng":867,"nj":0,"dr":0.0456,"vs":15.085,"qs":"clean","qn":"","mp4":false},{"i":10,"c":"agx8000__ep_41685791e35cf3a88779","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":25,"ng":195,"nj":0,"dr":0.0001,"vs":0.002,"qs":"clean","qn":"","mp4":false},{"i":11,"c":"004425_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":14,"ng":202,"nj":1,"dr":0.0,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":12,"c":"003613_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":16,"ng":109,"nj":0,"dr":0.002,"vs":0.326,"qs":"clean","qn":"","mp4":false},{"i":13,"c":"003323_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":18,"ng":402,"nj":2,"dr":0.0932,"vs":0.312,"qs":"clean","qn":"","mp4":false},{"i":14,"c":"000007_insert_remove","cat":"insert_remove","r":"franka","st":"FALL(4)|DRIFT(10.97m)","r1":"FALL(4)|DRIFT(10.97m)","nb":26,"ng":475,"nj":0,"dr":10.9749,"vs":20.686,"qs":"major","qn":"Telemetry reports FALL(4)|DRIFT(10.97m) (v_settle=20.686, drift_m=10.9749). In the storyboard, between t=0.00s and t=0.50s, a small circular ring/cap object app...","mp4":false},{"i":15,"c":"000027_insert_remove","cat":"insert_remove","r":"franka","st":"OK","r1":"OK","nb":144,"ng":400,"nj":128,"dr":0.0001,"vs":4.693,"qs":"clean","qn":"","mp4":false},{"i":16,"c":"000047_insert_remove","cat":"insert_remove","r":"franka","st":"OK","r1":"OK","nb":23,"ng":705,"nj":0,"dr":0.0127,"vs":3.915,"qs":"clean","qn":"","mp4":false},{"i":17,"c":"000841_hang_unhang","cat":"hang_unhang","r":"franka","st":"OK","r1":"OK","nb":18,"ng":594,"nj":0,"dr":0.0395,"vs":3.458,"qs":"clean","qn":"","mp4":false},{"i":18,"c":"000909_hang_unhang","cat":"hang_unhang","r":"franka","st":"OK","r1":"OK","nb":28,"ng":1883,"nj":0,"dr":0.0023,"vs":1.295,"qs":"clean","qn":"","mp4":true},{"i":19,"c":"001009_hang_unhang","cat":"hang_unhang","r":"franka","st":"OK","r1":"OK","nb":19,"ng":508,"nj":0,"dr":0.0103,"vs":1.575,"qs":"clean","qn":"","mp4":false},{"i":20,"c":"001328_hang_unhang","cat":"hang_unhang","r":"franka","st":"OK","r1":"OK","nb":32,"ng":1268,"nj":0,"dr":0.005,"vs":4.039,"qs":"clean","qn":"","mp4":false},{"i":21,"c":"000145_multi_step","cat":"multi_step","r":"franka","st":"OK","r1":"N/A","nb":29,"ng":316,"nj":0,"dr":0.049,"vs":9.858,"qs":"minor","qn":"In the storyboard for 000145_multi_step, a white cardboard box on the left side of the table starts propped up at an angle in mid-air at t=0.00s and drops flat ...","mp4":false},{"i":22,"c":"000468_multi_step","cat":"multi_step","r":"franka","st":"OK","r1":"OK","nb":31,"ng":361,"nj":1,"dr":0.2172,"vs":8.854,"qs":"minor","qn":"In the storyboard for 000468_multi_step, the blue soap dispenser bottle on the right edge of the sink counter starts upright/slightly tilted at t=0.00s and topp...","mp4":false},{"i":23,"c":"000487_multi_step","cat":"multi_step","r":"franka","st":"OK","r1":"OK","nb":17,"ng":258,"nj":2,"dr":0.0,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":24,"c":"000632_multi_step","cat":"multi_step","r":"franka","st":"OK","r1":"OK","nb":141,"ng":733,"nj":120,"dr":0.2455,"vs":2.044,"qs":"clean","qn":"","mp4":true},{"i":25,"c":"000668_multi_step","cat":"multi_step","r":"franka","st":"OK","r1":"OK","nb":15,"ng":569,"nj":1,"dr":0.0001,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":26,"c":"000093_push_pull","cat":"push_pull","r":"franka","st":"OK","r1":"OK","nb":17,"ng":370,"nj":0,"dr":0.0014,"vs":2.234,"qs":"clean","qn":"","mp4":false},{"i":27,"c":"000416_push_pull","cat":"push_pull","r":"franka","st":"OK","r1":"OK","nb":22,"ng":794,"nj":0,"dr":0.0048,"vs":0.633,"qs":"clean","qn":"","mp4":false},{"i":28,"c":"000897_push_pull","cat":"push_pull","r":"franka","st":"OK","r1":"OK","nb":20,"ng":300,"nj":0,"dr":0.0008,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":29,"c":"000998_push_pull","cat":"push_pull","r":"franka","st":"VEL_SPIKE|FALL(1)|DRIFT(9.14m)","r1":"VEL_SPIKE|FALL(1)|DRIFT(10.97m)","nb":20,"ng":245,"nj":0,"dr":9.1422,"vs":44.679,"qs":"major","qn":"In the 4-frame storyboard, the small white-and-black cylindrical object behind the grey mug on the round table completely vanishes between t=0.00s and t=0.50s (...","mp4":false},{"i":30,"c":"002043_push_pull","cat":"push_pull","r":"franka","st":"OK","r1":"OK","nb":14,"ng":131,"nj":0,"dr":0.0002,"vs":0.069,"qs":"clean","qn":"","mp4":false},{"i":31,"c":"000284_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":24,"ng":354,"nj":0,"dr":0.0065,"vs":0.427,"qs":"clean","qn":"","mp4":false},{"i":32,"c":"000322_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":19,"ng":392,"nj":0,"dr":0.0002,"vs":0.117,"qs":"clean","qn":"","mp4":false},{"i":33,"c":"001714_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":34,"ng":193,"nj":0,"dr":0.0004,"vs":0.339,"qs":"clean","qn":"","mp4":false},{"i":34,"c":"002308_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":17,"ng":612,"nj":0,"dr":0.0005,"vs":0.329,"qs":"clean","qn":"","mp4":false},{"i":35,"c":"003529_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":16,"ng":163,"nj":0,"dr":0.0,"vs":0.101,"qs":"clean","qn":"","mp4":false},{"i":36,"c":"003583_push_topple","cat":"push_topple","r":"franka","st":"OK","r1":"OK","nb":18,"ng":150,"nj":0,"dr":0.0001,"vs":0.307,"qs":"clean","qn":"","mp4":false},{"i":37,"c":"000059_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":40,"ng":412,"nj":0,"dr":0.0014,"vs":0.404,"qs":"clean","qn":"","mp4":false},{"i":38,"c":"000079_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":39,"ng":1206,"nj":0,"dr":0.0032,"vs":1.8,"qs":"clean","qn":"","mp4":false},{"i":39,"c":"000098_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":50,"ng":797,"nj":0,"dr":0.0117,"vs":3.509,"qs":"clean","qn":"","mp4":false},{"i":40,"c":"000231_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":84,"ng":242,"nj":0,"dr":0.0007,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":41,"c":"000919_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":78,"ng":195,"nj":0,"dr":0.003,"vs":0.474,"qs":"clean","qn":"","mp4":false},{"i":42,"c":"001163_sweep","cat":"sweep","r":"franka","st":"OK","r1":"OK","nb":80,"ng":173,"nj":0,"dr":0.0047,"vs":6.923,"qs":"clean","qn":"","mp4":false},{"i":43,"c":"000167_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"FALL(22)|DRIFT(10.97m)","nb":36,"ng":935,"nj":0,"dr":0.1045,"vs":7.328,"qs":"clean","qn":"","mp4":true},{"i":44,"c":"000526_pour_transfer","cat":"pour_transfer","r":"franka","st":"VEL_SPIKE","r1":"VEL_SPIKE","nb":27,"ng":377,"nj":0,"dr":0.0281,"vs":56.561,"qs":"minor","qn":"At t=0.00s only the tip of a blue cylinder is visible embedded at the bottom of the green bowl; by t=0.50s it pops upward and stands upright inside the bowl, ma...","mp4":false},{"i":45,"c":"000562_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"OK","nb":26,"ng":576,"nj":0,"dr":0.0292,"vs":11.279,"qs":"clean","qn":"","mp4":false},{"i":46,"c":"000706_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"OK","nb":19,"ng":529,"nj":0,"dr":0.0046,"vs":0.334,"qs":"clean","qn":"","mp4":false},{"i":47,"c":"000759_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"OK","nb":28,"ng":430,"nj":0,"dr":0.0065,"vs":3.64,"qs":"clean","qn":"","mp4":false},{"i":48,"c":"001843_pour_transfer","cat":"pour_transfer","r":"franka","st":"VEL_SPIKE","r1":"VEL_SPIKE","nb":325,"ng":874,"nj":0,"dr":0.0441,"vs":25.363,"qs":"clean","qn":"","mp4":false},{"i":49,"c":"002506_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"OK","nb":884,"ng":1568,"nj":0,"dr":0.1186,"vs":5.546,"qs":"clean","qn":"","mp4":false},{"i":50,"c":"002536_pour_transfer","cat":"pour_transfer","r":"franka","st":"OK","r1":"OK","nb":457,"ng":1444,"nj":0,"dr":0.046,"vs":7.786,"qs":"clean","qn":"","mp4":false},{"i":51,"c":"000563_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":22,"ng":822,"nj":4,"dr":0.0009,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":52,"c":"000617_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":19,"ng":654,"nj":1,"dr":0.0643,"vs":3.293,"qs":"clean","qn":"","mp4":false},{"i":53,"c":"000671_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":109,"ng":394,"nj":86,"dr":0.03,"vs":0.454,"qs":"clean","qn":"","mp4":false},{"i":54,"c":"002137_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":43,"ng":873,"nj":1,"dr":0.4989,"vs":13.882,"qs":"major","qn":"At t=0.00s a blue block floats in mid-air below the gripper above a white bowl while a rigid cyan water-stream geom passes straight through the bowl into the si...","mp4":false},{"i":55,"c":"002602_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":24,"ng":1340,"nj":1,"dr":0.0019,"vs":1.678,"qs":"clean","qn":"","mp4":false},{"i":56,"c":"003007_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":20,"ng":445,"nj":1,"dr":0.0085,"vs":2.326,"qs":"clean","qn":"","mp4":false},{"i":57,"c":"003151_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":24,"ng":454,"nj":1,"dr":0.0543,"vs":9.784,"qs":"minor","qn":"Between t=0.00s and t=1.00s, the tall red-capped jar next to the toaster oven tips over to the left onto the counter and pushes the blue brush/scrubbing tool to...","mp4":false},{"i":58,"c":"003372_press_switch","cat":"press_switch","r":"franka","st":"OK","r1":"OK","nb":20,"ng":259,"nj":1,"dr":0.0002,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":59,"c":"000116_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"VEL_SPIKE","nb":24,"ng":490,"nj":0,"dr":0.0074,"vs":6.64,"qs":"clean","qn":"","mp4":false},{"i":60,"c":"000730_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":58,"ng":661,"nj":0,"dr":0.1945,"vs":7.63,"qs":"major","qn":"At t=0.00s the rectangular microwave/oven door is attached on the left side of the appliance below the gripper; by t=0.50s it detaches and falls mid-air, and by...","mp4":false},{"i":61,"c":"000765_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":29,"ng":697,"nj":0,"dr":0.0009,"vs":2.315,"qs":"clean","qn":"","mp4":false},{"i":62,"c":"000799_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":41,"ng":353,"nj":0,"dr":0.0549,"vs":6.431,"qs":"clean","qn":"","mp4":false},{"i":63,"c":"000918_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":208,"ng":1305,"nj":0,"dr":0.0235,"vs":11.615,"qs":"clean","qn":"","mp4":false},{"i":64,"c":"001002_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":55,"ng":523,"nj":0,"dr":0.0868,"vs":9.975,"qs":"clean","qn":"","mp4":false},{"i":65,"c":"001050_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":26,"ng":2919,"nj":0,"dr":0.0001,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":66,"c":"001098_stir_mix","cat":"stir_mix","r":"franka","st":"OK","r1":"OK","nb":76,"ng":592,"nj":1,"dr":0.0635,"vs":4.563,"qs":"clean","qn":"","mp4":false},{"i":67,"c":"000020_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":38,"ng":472,"nj":0,"dr":0.0008,"vs":0.148,"qs":"clean","qn":"","mp4":false},{"i":68,"c":"001694_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":23,"ng":335,"nj":4,"dr":0.9251,"vs":10.149,"qs":"major","qn":"At t=0.00s a rectangular framed picture/mirror is mounted on the wall above the nightstand; by t=0.50s it completely disappears/falls off the wall behind the ni...","mp4":false},{"i":69,"c":"003154_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":19,"ng":636,"nj":0,"dr":0.0059,"vs":8.853,"qs":"clean","qn":"","mp4":false},{"i":70,"c":"003459_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":24,"ng":314,"nj":0,"dr":0.0736,"vs":11.596,"qs":"clean","qn":"","mp4":false},{"i":71,"c":"003627_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":20,"ng":230,"nj":0,"dr":0.0006,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":72,"c":"003879_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":22,"ng":198,"nj":0,"dr":0.0029,"vs":9.328,"qs":"clean","qn":"","mp4":false},{"i":73,"c":"003929_wipe_clean","cat":"wipe_clean","r":"franka","st":"VEL_SPIKE","r1":"VEL_SPIKE","nb":21,"ng":225,"nj":0,"dr":0.01,"vs":34.067,"qs":"minor","qn":"Telemetry flags VEL_SPIKE (v_settle=34.067, drift_m=0.01). Visually the main counter props and pan remain stable, but the small brown half-sphere/prop on the up...","mp4":false},{"i":74,"c":"004049_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":22,"ng":227,"nj":0,"dr":0.0582,"vs":11.272,"qs":"clean","qn":"","mp4":false},{"i":75,"c":"004091_wipe_clean","cat":"wipe_clean","r":"franka","st":"OK","r1":"OK","nb":26,"ng":760,"nj":0,"dr":0.0022,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":76,"c":"000518_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":45,"ng":535,"nj":1,"dr":0.0048,"vs":2.464,"qs":"clean","qn":"","mp4":false},{"i":77,"c":"001269_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":21,"ng":377,"nj":1,"dr":0.0001,"vs":0.055,"qs":"clean","qn":"","mp4":false},{"i":78,"c":"001558_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":36,"ng":501,"nj":1,"dr":0.0001,"vs":0.292,"qs":"clean","qn":"","mp4":false},{"i":79,"c":"002597_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":24,"ng":221,"nj":0,"dr":0.0375,"vs":11.476,"qs":"clean","qn":"","mp4":false},{"i":80,"c":"002849_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":16,"ng":459,"nj":0,"dr":0.0003,"vs":0.142,"qs":"clean","qn":"","mp4":false},{"i":81,"c":"003320_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":15,"ng":410,"nj":1,"dr":0.0055,"vs":0.827,"qs":"clean","qn":"","mp4":false},{"i":82,"c":"003820_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":19,"ng":1291,"nj":0,"dr":0.0016,"vs":0.483,"qs":"clean","qn":"","mp4":false},{"i":83,"c":"004197_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":24,"ng":214,"nj":1,"dr":0.0061,"vs":0.267,"qs":"clean","qn":"","mp4":false},{"i":84,"c":"004975_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":17,"ng":773,"nj":1,"dr":0.0665,"vs":0.153,"qs":"clean","qn":"","mp4":false},{"i":85,"c":"005153_door_hinge_or_open_close","cat":"door_hinge_or_open_close","r":"franka","st":"OK","r1":"OK","nb":159,"ng":1282,"nj":2,"dr":0.0015,"vs":1.97,"qs":"clean","qn":"","mp4":false},{"i":86,"c":"000574_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":35,"ng":505,"nj":0,"dr":0.0014,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":87,"c":"000736_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":17,"ng":298,"nj":1,"dr":0.0228,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":88,"c":"000822_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":22,"ng":287,"nj":1,"dr":0.0444,"vs":0.744,"qs":"clean","qn":"","mp4":false},{"i":89,"c":"001087_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":41,"ng":841,"nj":1,"dr":0.0532,"vs":0.553,"qs":"clean","qn":"","mp4":false},{"i":90,"c":"001382_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":43,"ng":390,"nj":1,"dr":0.0641,"vs":7.241,"qs":"major","qn":"In sheet_10.jpg and storyboard 001382_drawer_slide.jpg, the kitchen cabinet drawer starts closed at t=0.00s and t=0.50s, begins separating at t=1.00s, and pops ...","mp4":false},{"i":91,"c":"001466_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"N/A","nb":27,"ng":304,"nj":3,"dr":0.0832,"vs":1.912,"qs":"minor","qn":"In sheet_10.jpg, multiple right-side kitchen island drawers (sj={'slide': 3}) visibly slide further open between t=0.00s and t=1.50s (sj_travel=0.0841, drift_m=...","mp4":false},{"i":92,"c":"001494_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":15,"ng":762,"nj":0,"dr":0.0,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":93,"c":"001894_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":15,"ng":300,"nj":1,"dr":0.0235,"vs":11.261,"qs":"minor","qn":"In sheet_10.jpg and storyboard 001894_drawer_slide.jpg, the top gray storage drawer bin sits partially extended in the black wire rack and shifts slightly durin...","mp4":false},{"i":94,"c":"002462_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":21,"ng":191,"nj":1,"dr":0.1372,"vs":6.181,"qs":"major","qn":"In sheet_10.jpg, the red-framed drawer inside the white tabletop enclosure starts flush/closed at t=0.00s and shoots completely open by t=1.50s (sj_travel=0.138...","mp4":false},{"i":95,"c":"002868_drawer_slide","cat":"drawer_slide","r":"franka","st":"OK","r1":"OK","nb":17,"ng":221,"nj":1,"dr":0.0178,"vs":0.054,"qs":"clean","qn":"","mp4":false},{"i":96,"c":"000613_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":23,"ng":610,"nj":0,"dr":0.0014,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":97,"c":"000631_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":19,"ng":421,"nj":0,"dr":0.0006,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":98,"c":"000739_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":40,"ng":364,"nj":0,"dr":0.0033,"vs":1.672,"qs":"clean","qn":"","mp4":false},{"i":99,"c":"000961_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":29,"ng":791,"nj":0,"dr":0.0227,"vs":12.262,"qs":"clean","qn":"","mp4":false},{"i":100,"c":"001074_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":26,"ng":549,"nj":0,"dr":0.0651,"vs":21.908,"qs":"minor","qn":"In the storyboard for 001074_lid_cover, a small grey pump bottle standing upright behind the white container at t=0.00s tips over flat onto its side next to the...","mp4":false},{"i":101,"c":"001973_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":23,"ng":736,"nj":0,"dr":0.0026,"vs":0.929,"qs":"clean","qn":"","mp4":false},{"i":102,"c":"002414_lid_cover","cat":"lid_cover","r":"franka","st":"VEL_SPIKE","r1":"VEL_SPIKE","nb":29,"ng":538,"nj":1,"dr":0.7233,"vs":45.406,"qs":"major","qn":"In the storyboard for 002414_lid_cover, a tilted red-capped bottle at the back-right edge of the sink counter disappears/falls off the counter between t=0.00s a...","mp4":false},{"i":103,"c":"002987_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":24,"ng":530,"nj":0,"dr":0.0001,"vs":0.09,"qs":"clean","qn":"","mp4":false},{"i":104,"c":"003405_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":21,"ng":387,"nj":0,"dr":0.0029,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":105,"c":"003509_lid_cover","cat":"lid_cover","r":"franka","st":"OK","r1":"OK","nb":16,"ng":326,"nj":0,"dr":0.0001,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":106,"c":"000418_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":26,"ng":421,"nj":1,"dr":0.086,"vs":11.25,"qs":"clean","qn":"","mp4":false},{"i":107,"c":"000620_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":25,"ng":418,"nj":1,"dr":0.0015,"vs":1.609,"qs":"clean","qn":"","mp4":false},{"i":108,"c":"000814_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":22,"ng":508,"nj":1,"dr":0.0,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":109,"c":"000916_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":24,"ng":897,"nj":2,"dr":0.01,"vs":0.142,"qs":"clean","qn":"","mp4":false},{"i":110,"c":"001190_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":24,"ng":566,"nj":8,"dr":0.0,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":111,"c":"001419_rotate_twist","cat":"rotate_twist","r":"franka","st":"OK","r1":"OK","nb":21,"ng":1306,"nj":0,"dr":0.0019,"vs":2.994,"qs":"clean","qn":"","mp4":false},{"i":112,"c":"000115_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":31,"ng":542,"nj":0,"dr":0.0546,"vs":11.318,"qs":"clean","qn":"","mp4":false},{"i":113,"c":"000324_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":20,"ng":203,"nj":0,"dr":0.0003,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":114,"c":"000849_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":17,"ng":807,"nj":0,"dr":0.0,"vs":0.059,"qs":"clean","qn":"","mp4":false},{"i":115,"c":"001913_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":34,"ng":699,"nj":0,"dr":0.0104,"vs":3.579,"qs":"clean","qn":"","mp4":false},{"i":116,"c":"002519_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":37,"ng":865,"nj":0,"dr":0.0025,"vs":0.346,"qs":"clean","qn":"","mp4":false},{"i":117,"c":"002568_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":15,"ng":3169,"nj":0,"dr":0.0016,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":118,"c":"002775_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":28,"ng":726,"nj":0,"dr":0.2108,"vs":12.665,"qs":"major","qn":"In the storyboard for 002775_stack_unstack, two stacked blue bins positioned beneath the robot gripper and an upright black bin to their left at t=0.00s all top...","mp4":false},{"i":119,"c":"002874_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":25,"ng":402,"nj":0,"dr":0.0001,"vs":0.113,"qs":"clean","qn":"","mp4":false},{"i":120,"c":"003670_stack_unstack","cat":"stack_unstack","r":"franka","st":"OK","r1":"OK","nb":25,"ng":513,"nj":0,"dr":0.0016,"vs":0.142,"qs":"clean","qn":"","mp4":false},{"i":121,"c":"000176_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":121,"ng":231,"nj":107,"dr":0.0,"vs":0.22,"qs":"clean","qn":"","mp4":false},{"i":122,"c":"000195_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":122,"ng":253,"nj":109,"dr":0.0,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":123,"c":"000252_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":61,"ng":161,"nj":48,"dr":0.0,"vs":1.571,"qs":"clean","qn":"","mp4":false},{"i":124,"c":"000480_cable_routing","cat":"cable_routing","r":"franka","st":"CAM(m=248,s=23)","r1":"CAM(m=247,s=24)","nb":90,"ng":365,"nj":76,"dr":0.0078,"vs":0.749,"qs":"clean","qn":"","mp4":true},{"i":125,"c":"000607_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":114,"ng":227,"nj":100,"dr":0.0,"vs":0.141,"qs":"clean","qn":"","mp4":false},{"i":126,"c":"000679_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":185,"ng":303,"nj":171,"dr":0.0,"vs":0.301,"qs":"clean","qn":"","mp4":false},{"i":127,"c":"000870_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":92,"ng":324,"nj":78,"dr":0.0,"vs":0.277,"qs":"clean","qn":"","mp4":false},{"i":128,"c":"000938_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":68,"ng":182,"nj":54,"dr":0.0119,"vs":0.208,"qs":"clean","qn":"","mp4":false},{"i":129,"c":"000955_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":65,"ng":179,"nj":51,"dr":0.0,"vs":0.643,"qs":"clean","qn":"","mp4":false},{"i":130,"c":"001005_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":78,"ng":186,"nj":64,"dr":0.0042,"vs":0.638,"qs":"clean","qn":"","mp4":false},{"i":131,"c":"001069_cable_routing","cat":"cable_routing","r":"franka","st":"OK","r1":"OK","nb":55,"ng":171,"nj":41,"dr":0.0,"vs":1.176,"qs":"clean","qn":"","mp4":false},{"i":132,"c":"000109_pick_place","cat":"pick_place","r":"franka","st":"VEL_SPIKE","r1":"VEL_SPIKE","nb":31,"ng":610,"nj":0,"dr":0.1832,"vs":29.711,"qs":"major","qn":"At t=0.00s a large white rectangular box is tilted in mid-air above the dark oval tray and an orange item floats above the white basket; by t=0.50s both drop on...","mp4":false},{"i":133,"c":"002682_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":22,"ng":1092,"nj":0,"dr":0.0011,"vs":2.314,"qs":"clean","qn":"","mp4":false},{"i":134,"c":"003570_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":19,"ng":357,"nj":0,"dr":0.0236,"vs":6.674,"qs":"clean","qn":"","mp4":false},{"i":135,"c":"003660_pick_place","cat":"pick_place","r":"franka","st":"DRIFT(0.63m)","r1":"DRIFT(1.26m)","nb":31,"ng":750,"nj":0,"dr":0.6291,"vs":18.242,"qs":"major","qn":"At t=0.00s a red bowl sits on/overlapping a white plate beside the open microwave; by t=0.50s a dark boxy object on the left tips into the sink; at t=1.00s the ...","mp4":false},{"i":136,"c":"004057_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":22,"ng":383,"nj":0,"dr":0.0165,"vs":0.295,"qs":"clean","qn":"","mp4":false},{"i":137,"c":"004123_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":15,"ng":132,"nj":0,"dr":0.0146,"vs":0.318,"qs":"clean","qn":"","mp4":false},{"i":138,"c":"004596_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":21,"ng":2383,"nj":0,"dr":0.0002,"vs":0.13,"qs":"clean","qn":"","mp4":true},{"i":139,"c":"004980_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":21,"ng":999,"nj":0,"dr":0.0051,"vs":1.499,"qs":"clean","qn":"","mp4":false},{"i":140,"c":"005269_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":16,"ng":260,"nj":0,"dr":0.001,"vs":0.204,"qs":"clean","qn":"","mp4":false},{"i":141,"c":"005592_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":24,"ng":2280,"nj":0,"dr":0.0754,"vs":4.095,"qs":"clean","qn":"","mp4":false},{"i":142,"c":"005961_pick_place","cat":"pick_place","r":"franka","st":"OK","r1":"OK","nb":27,"ng":878,"nj":0,"dr":0.0458,"vs":6.24,"qs":"clean","qn":"","mp4":false},{"i":143,"c":"agx8000__ep_01242619586bb3dc6b62","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":31,"ng":720,"nj":0,"dr":0.0006,"vs":0.024,"qs":"clean","qn":"","mp4":true},{"i":144,"c":"agx8000__ep_0b7a52752ff172ce21c3","cat":"agx8000","r":"agilex","st":"VEL_SPIKE|DRIFT(0.55m)","r1":"OK","nb":15,"ng":264,"nj":0,"dr":0.5465,"vs":39.327,"qs":"major","qn":"At t=0.00s a black knife rests horizontally on top of a pink pastry inside a silver plate; by t=0.50s-1.50s the knife has shot to the far right edge of the fram...","mp4":false},{"i":145,"c":"agx8000__ep_1139c7e270c5133beae5","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":277,"nj":0,"dr":0.0011,"vs":0.332,"qs":"clean","qn":"","mp4":true},{"i":146,"c":"agx8000__ep_123a5638549694fca5d3","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":1074,"nj":1,"dr":0.0004,"vs":0.012,"qs":"clean","qn":"","mp4":false},{"i":147,"c":"agx8000__ep_12d6c985f437aa04602d","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":27,"ng":206,"nj":5,"dr":0.0015,"vs":1.215,"qs":"clean","qn":"","mp4":false},{"i":148,"c":"agx8000__ep_1c267b26a41531f09fc5","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":291,"nj":0,"dr":0.0017,"vs":0.079,"qs":"clean","qn":"","mp4":false},{"i":149,"c":"agx8000__ep_20f3d5455b6195892822","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":633,"nj":0,"dr":0.1808,"vs":9.846,"qs":"minor","qn":"Despite status=OK, telemetry shows v_settle=9.846 and drift_m=0.1808; visually at t=0.00s the white pill bottle stands upright in the center, tilts forward at t...","mp4":false},{"i":150,"c":"agx8000__ep_263dd9ce3df4623a6fd1","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":470,"nj":0,"dr":0.0006,"vs":0.014,"qs":"clean","qn":"","mp4":false},{"i":151,"c":"agx8000__ep_28b97bc26f91d3da8a22","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":1165,"nj":2,"dr":0.0003,"vs":0.005,"qs":"clean","qn":"","mp4":false},{"i":152,"c":"agx8000__ep_323b6d126a14b691ba33","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":14,"ng":110,"nj":0,"dr":0.0,"vs":0.018,"qs":"clean","qn":"","mp4":false},{"i":153,"c":"agx8000__ep_33d898585bb37361c1c0","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":27,"ng":198,"nj":0,"dr":0.0,"vs":0.001,"qs":"clean","qn":"","mp4":false},{"i":154,"c":"agx8000__ep_3f4ef246596d1b81804d","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":424,"nj":0,"dr":0.001,"vs":0.877,"qs":"clean","qn":"","mp4":false},{"i":155,"c":"agx8000__ep_45ee352776d9f6866c39","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":33,"ng":892,"nj":0,"dr":0.0102,"vs":3.916,"qs":"clean","qn":"","mp4":false},{"i":156,"c":"agx8000__ep_5113624801841fc7c4c4","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":587,"nj":0,"dr":0.0003,"vs":0.032,"qs":"clean","qn":"","mp4":false},{"i":157,"c":"agx8000__ep_52c19f7d346749e1d6f5","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":26,"ng":413,"nj":0,"dr":0.0085,"vs":2.891,"qs":"clean","qn":"","mp4":false},{"i":158,"c":"agx8000__ep_55670e9735959b18684d","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":222,"nj":2,"dr":0.0003,"vs":1.493,"qs":"major","qn":"All four timestamps (t=0.00s-1.50s) show a nearly empty low-contrast gray scene (rgb=[136.2, 38.3]) containing only a faint flat gray 2-hinge rectangular panel ...","mp4":false},{"i":159,"c":"agx8000__ep_5612b5d245a8eeb537b3","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":14,"ng":176,"nj":0,"dr":0.0422,"vs":2.624,"qs":"clean","qn":"","mp4":false},{"i":160,"c":"agx8000__ep_578ea45557fb59e60eb2","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":25,"ng":528,"nj":0,"dr":0.0021,"vs":1.213,"qs":"clean","qn":"","mp4":false},{"i":161,"c":"agx8000__ep_5ea4d55b39f7bf9b07aa","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":14,"ng":234,"nj":0,"dr":0.0006,"vs":0.758,"qs":"clean","qn":"","mp4":false},{"i":162,"c":"agx8000__ep_6169b85924a013aac8ad","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":217,"nj":1,"dr":0.0003,"vs":0.35,"qs":"clean","qn":"","mp4":false},{"i":163,"c":"agx8000__ep_63457f63f9569bd240a9","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":272,"nj":0,"dr":0.0011,"vs":0.018,"qs":"clean","qn":"","mp4":false},{"i":164,"c":"agx8000__ep_6520a0b87e55aa5bccb2","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":325,"nj":0,"dr":0.0,"vs":0.0,"qs":"clean","qn":"","mp4":false},{"i":165,"c":"agx8000__ep_66ecf549488679a97fc2","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":567,"nj":1,"dr":0.0001,"vs":0.279,"qs":"clean","qn":"","mp4":false},{"i":166,"c":"agx8000__ep_6985fac13d8a23c22daa","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":226,"nj":2,"dr":0.0448,"vs":0.0,"qs":"clean","qn":"","mp4":false},{"i":167,"c":"agx8000__ep_6ce28041ba7c2f7cbb4e","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":1008,"nj":0,"dr":0.0,"vs":0.0,"qs":"clean","qn":"","mp4":false},{"i":168,"c":"agx8000__ep_739472c40d3041c885d1","cat":"agx8000","r":"agilex","st":"VEL_SPIKE|FALL(2)|DRIFT(15.72m)","r1":"VEL_SPIKE|FALL(2)|DRIFT(625.45m)","nb":39,"ng":683,"nj":0,"dr":15.7172,"vs":50.242,"qs":"major","qn":"At t=0.00s a yellow toy sits behind the white trash bag next to the pink bunny; by t=0.50s the yellow toy has vanished and a red sphere appears floating in mid-...","mp4":false},{"i":169,"c":"agx8000__ep_74980474541f597900f5","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":14,"ng":186,"nj":0,"dr":0.0022,"vs":2.272,"qs":"clean","qn":"","mp4":false},{"i":170,"c":"agx8000__ep_791e8890198d358fb2a2","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":743,"nj":0,"dr":0.0008,"vs":0.016,"qs":"clean","qn":"","mp4":false},{"i":171,"c":"agx8000__ep_80e73dc8b4e75757802f","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":205,"nj":1,"dr":0.0001,"vs":0.001,"qs":"clean","qn":"","mp4":false},{"i":172,"c":"agx8000__ep_8267728084addd2bf6d8","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":15,"ng":502,"nj":0,"dr":0.0003,"vs":0.013,"qs":"clean","qn":"","mp4":false},{"i":173,"c":"agx8000__ep_84464e5e01c37d1e0cbd","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":547,"nj":0,"dr":0.0002,"vs":0.078,"qs":"clean","qn":"","mp4":false},{"i":174,"c":"agx8000__ep_8465208beb0e851a8d5d","cat":"agx8000","r":"agilex","st":"VEL_SPIKE","r1":"VEL_SPIKE","nb":53,"ng":1672,"nj":0,"dr":0.1396,"vs":27.402,"qs":"major","qn":"At t=0.00s a tall upright stack of white spoons/cutlery protrudes above the middle-top gray bin; by t=0.50s the entire stack violently collapses and scatters fl...","mp4":false},{"i":175,"c":"agx8000__ep_8471e61fb1bc8c0977c6","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":240,"nj":1,"dr":0.0001,"vs":0.003,"qs":"clean","qn":"","mp4":false},{"i":176,"c":"agx8000__ep_84946c08c495fcad5789","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":229,"nj":0,"dr":0.0019,"vs":0.42,"qs":"clean","qn":"","mp4":false},{"i":177,"c":"agx8000__ep_863d4ab0ab626e260f90","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":212,"nj":0,"dr":0.0003,"vs":0.046,"qs":"clean","qn":"","mp4":false},{"i":178,"c":"agx8000__ep_8837d466a5ed6790421f","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":25,"ng":191,"nj":0,"dr":0.0004,"vs":0.01,"qs":"clean","qn":"","mp4":false},{"i":179,"c":"agx8000__ep_8c716fc2c6675188c232","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":115,"ng":290,"nj":92,"dr":0.0014,"vs":0.052,"qs":"clean","qn":"","mp4":false},{"i":180,"c":"agx8000__ep_8cddbe70be03c554b355","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":437,"nj":0,"dr":0.0006,"vs":0.014,"qs":"clean","qn":"","mp4":false},{"i":181,"c":"agx8000__ep_8e22f2b45029eae867fa","cat":"agx8000","r":"agilex","st":"OK","r1":"VEL_SPIKE","nb":16,"ng":284,"nj":0,"dr":0.1731,"vs":22.708,"qs":"major","qn":"At t=0.00s the cylindrical paint roller spawns floating above the white circular plate and intersecting the side of the wire mesh basket; by t=0.50s it has drop...","mp4":false},{"i":182,"c":"agx8000__ep_902a78dbd5e39dfb225a","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":206,"nj":2,"dr":0.0023,"vs":0.398,"qs":"clean","qn":"","mp4":false},{"i":183,"c":"agx8000__ep_947bcef57b781ec16033","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":23,"ng":261,"nj":0,"dr":0.0009,"vs":0.125,"qs":"minor","qn":"A disembodied human forearm and hand float motionless in mid-air above the rear edge of the white table across all frames (t=0.00s to t=1.50s), casting an elong...","mp4":false},{"i":184,"c":"agx8000__ep_97e276d382fa77c06357","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":15,"ng":212,"nj":0,"dr":0.0004,"vs":0.01,"qs":"clean","qn":"","mp4":false},{"i":185,"c":"agx8000__ep_9d3d4ddbd5af2990af1e","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":24,"ng":246,"nj":0,"dr":0.0001,"vs":0.152,"qs":"clean","qn":"","mp4":false},{"i":186,"c":"agx8000__ep_9fe6320d7a5f6423c37d","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":52,"ng":299,"nj":28,"dr":0.0004,"vs":0.058,"qs":"clean","qn":"","mp4":false},{"i":187,"c":"agx8000__ep_a26155f6d095ab6f6b8c","cat":"agx8000","r":"agilex","st":"OK","r1":"OK","nb":26,"ng":306,"nj":1,"dr":0.0096,"vs":0.724,"qs":"clean","qn":"","mp4":false},{"i":188,"c":"agx8000__ep_a388d062b78a036c630b","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":23,"ng":205,"nj":1,"dr":0.0001,"vs":0.002,"qs":"clean","qn":"","mp4":false},{"i":189,"c":"agx8000__ep_a65f15092b2525c1a5d0","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":12,"ng":96,"nj":0,"dr":0.0,"vs":0.0,"qs":"clean","qn":"","mp4":false},{"i":190,"c":"agx8000__ep_ab17de24dfb4c521a1ee","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":24,"ng":536,"nj":0,"dr":0.0229,"vs":2.103,"qs":"clean","qn":"","mp4":false},{"i":191,"c":"agx8000__ep_b44a6303e2c0f749bcf5","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":23,"ng":311,"nj":0,"dr":0.0006,"vs":0.014,"qs":"clean","qn":"","mp4":false},{"i":192,"c":"agx8000__ep_b593e6c81d03cf8326b7","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":25,"ng":280,"nj":0,"dr":0.003,"vs":0.342,"qs":"clean","qn":"","mp4":false},{"i":193,"c":"agx8000__ep_b8e1e1243b3d35d05a01","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":23,"ng":208,"nj":0,"dr":0.0,"vs":0.0,"qs":"clean","qn":"","mp4":false},{"i":194,"c":"agx8000__ep_bd0f7e0414ca17a027a5","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":24,"ng":322,"nj":0,"dr":0.0001,"vs":0.017,"qs":"clean","qn":"","mp4":false},{"i":195,"c":"agx8000__ep_c67db0fbbca2ecd99286","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":24,"ng":221,"nj":0,"dr":0.002,"vs":0.715,"qs":"clean","qn":"","mp4":false},{"i":196,"c":"agx8000__ep_d0239794c03d254d4edd","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":25,"ng":204,"nj":0,"dr":0.0,"vs":0.0,"qs":"clean","qn":"","mp4":false},{"i":197,"c":"agx8000__ep_d8d9c1293e4402e87c3d","cat":"agx8000","r":"agilex","st":"DRIFT(0.57m)","r1":"N/A","nb":41,"ng":895,"nj":0,"dr":0.5718,"vs":3.352,"qs":"major","qn":"At t=0.00s the cluster of toys on the right (yellow bear, pink cylinder, colored balls/blocks) floats in mid-air with detached shadows far below on the floor; b...","mp4":false},{"i":198,"c":"agx8000__ep_da7c2c251edf4b91c306","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":23,"ng":488,"nj":0,"dr":0.3293,"vs":5.505,"qs":"major","qn":"At t=0.00s a small grey mechanical assembly rests centered between the two robot grippers; by t=0.50s it slides/jumps ~0.33m forward toward the front edge of th...","mp4":false},{"i":199,"c":"agx8000__ep_f728e44a6cbdbec94456","cat":"agx8000","r":"agilex","st":"OK","r1":"N/A","nb":34,"ng":940,"nj":0,"dr":0.0001,"vs":0.015,"qs":"minor","qn":"Three white office chairs sit directly in the foreground between the camera and the desk, partially obstructing the view of the robot arms and their mounts alon...","mp4":false}];
+
+    const cats = [...new Set(TASKS_200.map(t => t.cat))].sort();
+    const catSel = document.getElementById("f-cat");
+    catSel.innerHTML = `<option value="all">All Categories (${cats.length})</option>` +
+      cats.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+
+    const grid = document.getElementById("explorer-grid");
+    const countEl = document.getElementById("explorer-count");
+    const qEl = document.getElementById("q-search");
+    const robEl = document.getElementById("f-robot");
+    const stEl = document.getElementById("f-status");
+    const qaEl = document.getElementById("f-qa");
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function openMp4(c) {
+      const m = document.getElementById("mp4-modal");
+      const v = document.getElementById("modal-video");
+      document.getElementById("modal-title").textContent = c + " (MuJoCo EGL Render)";
+      v.src = `videos/${encodeURIComponent(c)}.mp4`;
+      m.classList.remove("hidden");
+    }
+
+    function closeMp4() {
+      const m = document.getElementById("mp4-modal");
+      const v = document.getElementById("modal-video");
+      v.pause();
+      v.removeAttribute("src");
+      m.classList.add("hidden");
+    }
+
+    document.getElementById("mp4-modal").addEventListener("click", (e) => {
+      if (e.target.id === "mp4-modal") closeMp4();
+    });
+
+    function render() {
+      const q = qEl.value.trim().toLowerCase();
+      const cat = catSel.value;
+      const rob = robEl.value;
+      const st = stEl.value;
+      const qa = qaEl.value;
+
+      const list = TASKS_200.filter(t => {
+        if (cat !== "all" && t.cat !== cat) return false;
+        if (rob !== "all" && t.r !== rob) return false;
+        if (st === "OK" && t.st !== "OK") return false;
+        if (st === "NON_OK" && t.st === "OK") return false;
+        if (st === "FIXED" && !(t.st === "OK" && t.r1 !== "OK")) return false;
+        if (st === "MP4" && !t.mp4) return false;
+        if (qa !== "all" && t.qs !== qa) return false;
+        if (q && !(t.c.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q) || t.qn.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      countEl.textContent = `Showing ${list.length} / ${TASKS_200.length} tasks`;
+      grid.innerHTML = list.map(t => {
+        const stCls = t.st === "OK"
+          ? "bg-emerald-600/15 text-emerald-500 border-emerald-500/30"
+          : "bg-amber-600/15 text-amber-500 border-amber-500/30";
+        const qaCls = t.qs === "clean"
+          ? "bg-emerald-600/10 text-emerald-500 border-emerald-500/20"
+          : t.qs === "minor"
+            ? "bg-amber-600/10 text-amber-500 border-amber-500/20"
+            : "bg-rose-600/15 text-rose-500 border-rose-500/30";
+        const r1Badge = t.r1 !== t.st
+          ? `<span class="text-[10px] font-mono text-indigo-400">R1: ${esc(t.r1)}</span>`
+          : "";
+        const mp4Btn = t.mp4
+          ? `<button onclick="openMp4('${esc(t.c)}')" class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-semibold cursor-pointer">MP4</button>`
+          : "";
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+            <a href="storyboards/${encodeURIComponent(t.c)}.jpg" target="_blank" class="block bg-black">
+              <img src="storyboards/${encodeURIComponent(t.c)}.jpg" alt="${esc(t.c)}" class="w-full aspect-[4/3] object-cover" loading="lazy" />
+            </a>
+            <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[10px] font-mono text-[var(--muted-foreground)]">#${t.i} &middot; ${esc(t.cat)}</span>
+                  <div class="flex items-center gap-1">${mp4Btn}</div>
+                </div>
+                <div class="text-xs font-mono font-semibold truncate" title="${esc(t.c)}">${esc(t.c)}</div>
+                <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                  <span class="px-1.5 py-0.5 rounded border text-[10px] font-mono ${stCls}">${esc(t.st)}</span>
+                  <span class="px-1.5 py-0.5 rounded border text-[10px] font-mono ${qaCls}">QA: ${esc(t.qs)}</span>
+                  ${r1Badge}
+                </div>
+                ${t.qn ? `<p class="text-[11px] text-[var(--muted-foreground)] line-clamp-3 pt-1">${esc(t.qn)}</p>` : ""}
+              </div>
+              <div class="pt-1 border-t border-[var(--border)] flex items-center justify-between text-[10px] font-mono text-[var(--muted-foreground)]">
+                <span>B:${t.nb} G:${t.ng} J:${t.nj}</span>
+                <span>drift:${t.dr}m &middot; v:${t.vs}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    [qEl, catSel, robEl, stEl, qaEl].forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+    render();
+  </script>
+</body>
+</html>

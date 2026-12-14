@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MuJoCo Dynamic Rollout Showcase &amp; verify.py Audit (RoboUniverse-10K)</title>
+  <title>MuJoCo 12-Task Dynamic Rollout &amp; Beyond-LIBERO verify.py Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -45,102 +45,112 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- Top Nav -->
     <nav class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
       <div class="flex flex-wrap items-center gap-2">
-        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Dynamic Rollouts &amp; verify.py</a>
-        <a href="./gallery/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">10 Embodiments × 100 Tasks Gallery</a>
+        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Dynamic Rollouts &amp; verify.py (12)</a>
+        <a href="./swarm-audit/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">200-Task Swarm Audit</a>
+        <a href="./gallery/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">10 Embodiments &times; 100 Tasks Gallery</a>
         <a href="./slides.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">B200 Scaling Slides</a>
       </div>
       <a href="../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">&larr; Homepage</a>
     </nav>
-
     <!-- Header -->
     <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--muted-foreground)] border border-[var(--border)]">
-          MuJoCo + NVIDIA B200 Hardware EGL · Native scene.xml + Official verify.py
+          MuJoCo + NVIDIA B200 Hardware EGL · Native scene.xml + Unmodified verify.py
         </span>
         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)]">
-          5 / 7 Official PASS · 7 / 7 Full Trajectory Rendered · Bug-Hunt Sprint #2
+          6 / 12 Official PASS · 12 / 12 Rendered · 5 Beyond-LIBERO Categories
         </span>
       </div>
       <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
-        RoboUniverse-10K Dynamic Rollout &amp; Official Verifier Audit in MuJoCo
+        RoboUniverse-10K Dynamic Rollout &amp; Official Verifier Audit in MuJoCo (12 Tasks)
       </h1>
       <p class="text-sm text-[var(--muted-foreground)] max-w-4xl">
-        Each task runs its native <code>reference_controller.py</code> from scratch on freshly converted <code>mujoco_envs/&lt;case&gt;/scene.xml</code> (with zero runtime hacks), records full physics traces and world-frame <code>mj_contactForce</code> tensors, renders 640×480 external + 200×150 wrist PiP video via EGL, and evaluates against the unmodified upstream <code>verify.py</code>.
+        Every task executes its unmodified upstream <code>reference_controller.py</code> on freshly converted <code>mujoco_envs/&lt;case&gt;/scene.xml</code> with zero state teleportation, logs full physics traces and world-frame <code>mj_contactForce</code> tensors, renders external + wrist PiP video on EGL, and scores against the unmodified official <code>verify.py</code>.
       </p>
     </header>
 
     <!-- KPI Row -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Tasks Audited</div>
-        <div class="mt-1 text-2xl font-semibold">7 / 7 Rendered</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">6 Single-Arm Franka · 1 Dual-Arm Piper</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Official Tasks Audited</div>
+        <div class="mt-1 text-2xl font-semibold">12 / 12 Rendered</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">11 Single-Arm Franka · 1 Dual-Arm Piper</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
         <div class="text-xs font-medium text-[var(--muted-foreground)]">Unmodified verify.py</div>
-        <div class="mt-1 text-2xl font-semibold">5 / 7 PASS</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Drawer, Dual-Piper, Door, Can, Switch</div>
+        <div class="mt-1 text-2xl font-semibold">6 / 12 PASS</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Wipe, Dual-Piper, Drawer, Door, Can, Switch</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Converter Bugs Squashed</div>
-        <div class="mt-1 text-2xl font-semibold">7 Systemic Fixes</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">CoM, Articulation, Spring &amp; IK Alignment</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Beyond-LIBERO Coverage</div>
+        <div class="mt-1 text-2xl font-semibold">5 / 5 Active</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Cable, Sweep, Wipe, Pour, Seal Twist</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Open Honest Gaps</div>
-        <div class="mt-1 text-2xl font-semibold">2 Grasp Tasks</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">003881 Carton &amp; 001808 Knob open-loop slip</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">200-Task Swarm (2 Rounds)</div>
+        <div class="mt-1 text-2xl font-semibold">200 / 200 Convert</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">0 crashes · 190/200 stable in Round 2</div>
       </div>
     </section>
 
     <!-- Bug-Hunt Log -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-semibold">Video Bug-Hunt Log (Sprint #1 &rarr; Sprint #2)</h2>
-        <span class="text-xs text-[var(--muted-foreground)]">Every bug below was surfaced by inspecting rendered videos, storyboards, and trajectories</span>
+        <h2 class="text-base font-semibold">Visual Bug-Hunt Evolution (Rollout Sprints &rarr; 200-Task Swarm Round 1 &rarr; Round 2)</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Systemic USD&rarr;MJCF fixes driven directly by visual storyboards &amp; verify.py failures</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse">
           <thead>
             <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-              <th class="py-2 pr-3 font-medium">Symptom Observed in Video / Rollout</th>
+              <th class="py-2 pr-3 font-medium">Symptom Observed in Video / Swarm QA</th>
               <th class="py-2 pr-3 font-medium">Root Cause</th>
               <th class="py-2 font-medium">Systemic Fix &amp; Verified Outcome</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border)]">
             <tr>
-              <td class="py-2 pr-3 font-medium">Objects behaved like ~1–34 kg bricks; 001808 lid later flew off table (z 0.75 &rarr; 0.99 &rarr; floor)</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> ignored USD <code>MassAPI</code> (1000 kg/m³ default), and an initial <code>explicitinertial</code> write injected world CoM into body-local <code>&lt;inertial pos&gt;</code>.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Compile geometry inertia first, then inject scaled local <code>ipos</code>/<code>iquat</code>/<code>diaginertia</code> + exact USD mass into <code>scene.xml</code>.</td>
+              <td class="py-2 pr-3 font-medium">004596 &amp; 000632 showed 2 m radiating capsule spikes (masked by status=OK)</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Python truthiness bug <code>height_attr or 2.0</code> turned valid <code>height=0.0</code> rounded bend capsules into 2.0 m rods.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Strict <code>is None</code> checks + sphere emission for zero-height capsules. Spikes dropped to 0 in Round 2.</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">002760 drawer locked closed; 004425 microwave door hit joint upper stop (0°)</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Prismatic/revolute bodies emitted authored open pose as joint <code>q=0</code> origin, blocking movement across <code>range=[-0.35, 0]</code> / <code>[-105°, 0°]</code>.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Calibrate zero-pose frame by subtracting initial joint travel/angle and save <code>init_joint_qpos</code> into <code>init_qpos.npy</code>. Both pass!</td>
+              <td class="py-2 pr-3 font-medium">000480 &amp; 000938 cables had all 76/54 D6 joints dropped; cables split on spawn</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> only parsed typed <code>SphericalJoint</code> and ignored generic <code>PhysicsJoint</code> (D6) prims.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Added <code>PhysicsJoint</code> &amp; <code>PhysicsFixedJoint</code> parsing + spherical limit fallback; <code>cable_fragmented: 3 &rarr; 0</code>.</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">003323 toaster levers detached or ignored spring stiffness</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> dropped joints whose <code>body0</code> was another dynamic root and skipped <code>PhysicsDriveAPI</code> stiffness/damping.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Topological parent-child body creation + <code>PhysicsDriveAPI</code> spring stiffness/damping (110 N/m). 003323 passes (0.0721 m stroke).</td>
+              <td class="py-2 pr-3 font-medium">000167_pour_transfer dropped 22 props through counter/stove; 000145 &amp; 001466 crashed</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Global MuJoCo compile fallback wiped <code>contype=0</code> on large surfaces; non-diagonal inertia violated <code>A+B &ge; C</code>.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Targeted <code>mesh_XXXX</code> box-hull replacement preserving tables/counters + <code>balanceinertia="true"</code>; crashes <code>3 &rarr; 0</code>.</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">agx8000 right Piper gripper approached along X, collided with Block0, tipped Block1 90°</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]">MuJoCo Menagerie Piper <code>link6</code> is rotated −90° around local Z vs Isaac <code>kinematics.py</code>, and 180° yaw fallback overrode requested yaw.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Apply <code>@ Rz(-pi/2)</code> to <code>link6</code> IK target and prioritize exact yaw before 180° fallback. agx8000 now PASSES (gap 4.8 mm).</td>
+              <td class="py-2 pr-3 font-medium">000831_rotate_twist overflowed 19 MB arena memory; 002760/004425/003323 locked</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">1,081 contact constraints exceeded default MuJoCo arena; authored joint zero-poses &amp; spring drives weren't calibrated.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Inject <code>memory="128M"</code> cleanly on <code>&lt;size&gt;</code>; calibrate joint zero-pose &amp; springs. Both seals turn <code>1.08 rad</code>; Drawer/Door/Switch PASS.</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">003881 45 g carton &amp; 001808 0.32 kg lid slipped during open-loop transport</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>noslip_iterations=0</code> allowed viscous shear slip; Menagerie Franka flat pad recessed behind 4 corner nubs behaves differently across thin shells vs tapered knobs.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Enabled <code>noslip_iterations=6, impratio=20</code> (eliminated 003881 impact jump); flush pad change kept 003881/001808 slip failures visible for future closed-loop work.</td>
+              <td class="py-2 pr-3 font-medium">003064_wipe_clean force-controlled wiping vs open-loop grasping slips</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Soft compliant pad contact + noslip solver preserved pot wiping load; rigid open-loop trajectories still slip under -140&deg; pour / sideways cable tension.</td>
+              <td class="py-2 text-[var(--muted-foreground)]"><code>003064_wipe_clean</code> PASSES (4.65 s wiping contact, 0.103 m travel, 2.4 mm penetration); remaining slips stay honestly reported as failures.</td>
             </tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button data-filter="all" class="filter-btn tab-active px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">All 12 Tasks</button>
+        <button data-filter="beyond" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Beyond-LIBERO Flagships (5)</button>
+        <button data-filter="success" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">verify.py PASS (6)</button>
+        <button data-filter="failure" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Honest Open Gaps (6)</button>
+      </div>
+      <div id="visible-count" class="text-xs text-[var(--muted-foreground)] font-mono">Showing 12 of 12 tasks</div>
     </section>
 
     <!-- Cards Grid -->
@@ -150,13 +160,39 @@
   <script>
     const TASKS = [
       {
+        case: "003064_wipe_clean",
+        title: "Compliant Surface-Wiping Load Control (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        beyond: "Beyond LIBERO/RoboTwin",
+        frames: 353,
+        duration_s: "23.5s",
+        summary: "Franka picks the sponge, transfers above the stainless pot, descends until normal force feedback triggers load contact (Fmax = 29.0 N fingers / 21.7 N pot base), wipes 0.1028 m across the pot underside for 4.65 s with 100% pot support and 2.4 mm table margin.",
+        conditions: [
+          { name: "initially_unsolved", pass: true, val: "true" },
+          { name: "grasp_and_lift (>= 0.025 m)", pass: true, val: "0.1939 m" },
+          { name: "meaningful_wiping (>= 0.045 m / 0.3 s)", pass: true, val: "0.1028 m / 4.65 s" },
+          { name: "pot_supported_at_end", pass: true, val: "100% (1.0)" },
+          { name: "measured_physical_validity", pass: true, val: "1,224 samples" }
+        ],
+        metrics: {
+          "Wipe Contact": "4.654 s (pass)",
+          "Wipe Travel": "0.1028 m (pass)",
+          "Pot Support": "100.0%",
+          "Max Pot N": "21.68 N",
+          "Finger Peak N": "29.05 N",
+          "Table Margin": "2.41 mm"
+        }
+      },
+      {
         case: "agx8000__ep_41685791e35cf3a88779",
-        title: "Dual-Arm Block Alignment (Agilex Piper)",
+        title: "Dual-Arm Block Alignment (AgileX Piper)",
         embodiment: "Dual AgileX Piper (2x 6-DoF)",
         verdict: "success",
+        beyond: "Beyond LIBERO/RLBench (Bimanual)",
         frames: 403,
         duration_s: "26.9s",
-        summary: "Fixed link6 -90 deg local Z frame alignment vs kinematics.py; left and right Piper arms now pick both 44 mm blocks cleanly with Y-aligned fingers and zero collision, placing them within 4.8 mm.",
+        summary: "Both AgileX Piper arms pick 44 mm blocks cleanly with Y-aligned grippers and zero collision, placing them within 4.8 mm gap and 3.9 mm transverse error.",
         conditions: [
           { name: "not_presolved", pass: true, val: "true" },
           { name: "assembly_changed", pass: true, val: "motion >= 0.229 m" },
@@ -179,17 +215,17 @@
         title: "Prismatic Drawer Slide Push (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "success",
+        beyond: null,
         frames: 221,
         duration_s: "14.7s",
-        summary: "Native converted scene.xml calibrates prismatic zero-pose at q0=-0.34 m and range=[-0.35, 0.0]; Franka pushes the 2.8 kg drawer completely shut to 0.02 mm with zero transverse drift.",
+        summary: "Native converted scene.xml calibrates prismatic zero-pose at q0=-0.34 m and range=[-0.35, 0.0]; Franka pushes the drawer shut to 0.02 mm with zero transverse drift.",
         conditions: [
           { name: "initial_open_min_m >= 0.12", pass: true, val: "0.3400 m" },
           { name: "closed_max_gap_m <= 0.018", pass: true, val: "0.000024 m" },
           { name: "meaningful_closure_min_m >= 0.08", pass: true, val: "0.3400 m" },
           { name: "interaction_impulse_min_Ns >= 0.008", pass: true, val: "0.4844 N*s" },
           { name: "terminal_max_speed_m_s <= 0.03", pass: true, val: "0.000016 m/s" },
-          { name: "released_clearance >= 0.008", pass: true, val: "0.0458 m" },
-          { name: "passive_target_joint & source_audit", pass: true, val: "verified" }
+          { name: "released_clearance >= 0.008", pass: true, val: "0.0458 m" }
         ],
         metrics: {
           "Closure": "0.3400 m",
@@ -205,9 +241,10 @@
         title: "Hinged Microwave Door Close (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "success",
+        beyond: null,
         frames: 293,
         duration_s: "19.5s",
-        summary: "Converted hinge zero-pose calibration sets range=[-105 deg, 0 deg] and init_q=-88.0 deg; Franka pushes the 0.85 kg hinged door closed to -0.35 deg and withdraws cleanly.",
+        summary: "Converted hinge zero-pose calibration sets range=[-105 deg, 0 deg] and init_q=-88.0 deg; Franka pushes the hinged door closed to -0.35 deg and withdraws cleanly.",
         conditions: [
           { name: "initially_open (>= 20 deg)", pass: true, val: "-88.0 deg" },
           { name: "meaningful_closing (>= 20 deg)", pass: true, val: "87.65 deg" },
@@ -230,15 +267,15 @@
         title: "Rigid Cylinder Can Topple (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "success",
+        beyond: null,
         frames: 149,
         duration_s: "9.9s",
-        summary: "Franka approaches the upright 0.12 kg aluminum can, knocks it onto its side on the tabletop (axis Z 1.000 -> 0.0001) with 380.3 N impulse, and retracts cleanly.",
+        summary: "Franka knocks the upright aluminum can onto its side on the tabletop (axis Z 1.000 -> 0.0001) with 380.3 N peak contact force and settles cleanly.",
         conditions: [
           { name: "initially_upright (axis_z >= 0.94)", pass: true, val: "1.0000" },
           { name: "on_side (axis_z <= 0.40)", pass: true, val: "0.0001" },
           { name: "on_table (surface_z ~ 0.75 m)", pass: true, val: "0.7499 m" },
           { name: "resting (lin <= 0.12 m/s)", pass: true, val: "0.0003 m/s" },
-          { name: "not_supported_by_hand", pass: true, val: "0.00 N" },
           { name: "physical_contact_chain_to_target", pass: true, val: "380.3 N peak" },
           { name: "motion_continuity (res <= 0.015 m)", pass: true, val: "0.0007 m" }
         ],
@@ -256,17 +293,17 @@
         title: "Toaster Spring-Loaded Switch Press (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "success",
+        beyond: null,
         frames: 129,
         duration_s: "8.6s",
-        summary: "Two-pass parent-child USD joint conversion preserves Toaster -> RightLever prismatic joint (stroke -73 mm, spring k=110 N/m, c=1.3); Franka depresses RightLever 72.1 mm while leaving LeftLever untouched.",
+        summary: "Parent-child USD joint conversion preserves Toaster -> RightLever prismatic spring joint (-73 mm stroke); Franka depresses RightLever 72.1 mm while leaving LeftLever untouched.",
         conditions: [
           { name: "initial_right_travel_m >= -0.012", pass: true, val: "+0.00002 m" },
           { name: "lowest_right_travel_m <= -0.065", pass: true, val: "-0.0721 m" },
           { name: "right_depression_m >= 0.050", pass: true, val: "0.0721 m" },
           { name: "lowest_left_travel (untouched)", pass: true, val: "-0.00011 m" },
           { name: "right_max_robot_contact_n >= 0.2", pass: true, val: "20.85 N" },
-          { name: "geometry_error_m <= 0.0008", pass: true, val: "8.3e-17 m" },
-          { name: "resolved_bottom_contact_s >= 0.04", pass: true, val: "1.49 s" }
+          { name: "geometry_error_m <= 0.0008", pass: true, val: "8.3e-17 m" }
         ],
         metrics: {
           "Right Travel": "-0.0721 m",
@@ -278,21 +315,124 @@
         }
       },
       {
+        case: "000831_rotate_twist",
+        title: "Bilateral Revolute Seal Twisting (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "failure",
+        beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench",
+        frames: 377,
+        duration_s: "25.1s",
+        summary: "After adding <size memory=\"128M\"/> for 1,081 mesh contacts, Franka twists BOTH orange revolute seals past 1.07 rad (> 0.35 rad threshold), releases cleanly, and keeps the pot supported — only clipping the pot lid edge on retract (lid_supported=False).",
+        conditions: [
+          { name: "both_visibly_turned (>= 0.35 rad)", pass: true, val: "1.078 / 1.092 rad" },
+          { name: "contact_chain_evidenced", pass: true, val: "1.049 / 1.087 rad" },
+          { name: "released (both hands clear)", pass: true, val: "0.468 / 0.360 m" },
+          { name: "pot_supported", pass: true, val: "true" },
+          { name: "lid_supported", pass: false, val: "lid dislodged" },
+          { name: "maximum_pivot_error_m", pass: true, val: "5.9e-16 m" }
+        ],
+        metrics: {
+          "Turn (L/R)": "1.08 / 1.09 rad",
+          "Contact Turn": "1.05 / 1.09 rad",
+          "Pot Support": "true",
+          "Lid Support": "false (clipped)",
+          "Pivot Error": "5.9e-16 m",
+          "End Clearance": "0.360 m"
+        }
+      },
+      {
+        case: "000307_sweep",
+        title: "Granular Squeegee Tool-Use Sweeping (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "failure",
+        beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench",
+        frames: 514,
+        duration_s: "51.4s",
+        summary: "Franka grasps the free squeegee tool across 45 multi-body almond kernels inside the tray and sweeps 84.4% of pieces (188 contact steps, hull area reduced 0.0452 -> 0.0341 m^2, area_ratio=0.754 vs 0.650 threshold; squeegee dragged the 0.7 kg tray lip on cross-pass).",
+        conditions: [
+          { name: "start_not_already_piled", pass: true, val: "0.0452 m^2" },
+          { name: "squeegee_used (free dynamic tool)", pass: true, val: "188 samples" },
+          { name: "pieces_remain_in_tray", pass: true, val: "45 / 45" },
+          { name: "pile_resting & squeegee_clear", pass: true, val: "0.250 m clear" },
+          { name: "gathered_pile (hull <= 0.024 m^2)", pass: false, val: "0.0341 m^2" },
+          { name: "meaningful_gathering (ratio <= 0.65)", pass: false, val: "0.7543" }
+        ],
+        metrics: {
+          "Init Hull": "0.0452 m^2",
+          "Final Hull": "0.0341 m^2",
+          "Area Ratio": "0.7543",
+          "Moved Frac": "84.4%",
+          "Tool Force": "0.381 N",
+          "Pieces In Tray": "45 / 45"
+        }
+      },
+      {
+        case: "001345_pour_transfer",
+        title: "Multi-Object Pouring & Upright Placement (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "failure",
+        beyond: "Beyond LIBERO/RLBench (7 Fries)",
+        frames: 252,
+        duration_s: "12.6s",
+        summary: "Franka grasps the green cup (76.2 N peak force) containing all 7 rigid fries, lifts and translates over the gray plate (all_fries_on_gray_plate=True), then loses grip on the smooth cup rim during the -140 deg pour tilt (cup ends on plate at 87.2 deg tilt).",
+        conditions: [
+          { name: "initial_fries_in_green_cup", pass: true, val: "7 / 7" },
+          { name: "all_fries_on_gray_plate", pass: true, val: "7 / 7" },
+          { name: "measured_robot_cup_interaction_chain", pass: true, val: "76.25 N peak" },
+          { name: "physical_sanity_violation", pass: true, val: "false" },
+          { name: "green_cup_empty", pass: false, val: "0/7 emptied" },
+          { name: "cup_upright_supported_and_released", pass: false, val: "87.2 deg tilt" }
+        ],
+        metrics: {
+          "Peak Grip N": "76.25 N",
+          "Fries On Plate": "7 / 7",
+          "Cup Disp": "0.1844 m",
+          "Final Tilt": "87.23 deg",
+          "Cup Base Z": "0.7790 m",
+          "Tail Window": "0.617 s"
+        }
+      },
+      {
+        case: "000001_cable_routing",
+        title: "Articulated 77-Link Cable Routing (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "failure",
+        beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench",
+        frames: 233,
+        duration_s: "11.6s",
+        summary: "All 77 capsule links & 76 ball joints remain structurally airtight (max passive joint gap = 0.28 um). Franka pinches Link near Guide0 (11.47 N peak) and lifts +8.4 cm, then the 9 mm smooth capsule slips laterally out of the finger pads during +11.5 cm sideways transfer.",
+        conditions: [
+          { name: "initial_guides_seated", pass: true, val: "[F, T, T]" },
+          { name: "observed_finger_cable_force_peak_N", pass: true, val: "11.47 N" },
+          { name: "maximum_passive_joint_gap_m <= 0.006", pass: true, val: "2.82e-7 m" },
+          { name: "actuation_source_audit", pass: true, val: "clean" },
+          { name: "guides_remain_seated_in_final_window", pass: false, val: "[F, T, T]" }
+        ],
+        metrics: {
+          "Chain Links": "77 capsules",
+          "Max Joint Gap": "0.28 um",
+          "Peak Grip N": "11.47 N",
+          "Cable Lowest Z": "0.7236 m",
+          "End Separation": "0.2067 m",
+          "Tail Window": "0.350 s"
+        }
+      },
+      {
         case: "003881_pick_place",
         title: "Carton Pick from Bin to Table (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "failure",
+        beyond: null,
         frames: 282,
         duration_s: "18.8s",
-        summary: "Lifted the 0.045 kg carton out of the bin to z=1.0166 m (34.6 N peak, no_unexplained_target_jumps=True with noslip=6), then the thin 2 mm shell slipped back into the bin during open-loop horizontal transport.",
+        summary: "Lifted the 0.045 kg carton out of the bin to z=1.0166 m (34.6 N peak, no_unexplained_target_jumps=True with noslip=6), then the thin 2 mm shell slipped back into the bin during open-loop transport.",
         conditions: [
           { name: "no_unexplained_target_jumps", pass: true, val: "true (noslip=6)" },
           { name: "starts_inside_landfill_bin", pass: true, val: "true" },
           { name: "physical_robot_interaction", pass: true, val: "34.63 N peak" },
           { name: "on_tabletop", pass: false, val: "dropped in bin" },
           { name: "outside_bin", pass: false, val: "[0.446, 0.249]" },
-          { name: "released", pass: true, val: "0.00 N tail" },
-          { name: "settled", pass: true, val: "z = 0.7517 m" }
+          { name: "released & settled", pass: true, val: "z = 0.7517 m" }
         ],
         metrics: {
           "Max Carton Z": "1.0166 m",
@@ -308,18 +448,17 @@
         title: "Glass Lid Cover onto Pot (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "failure",
+        beyond: null,
         frames: 241,
         duration_s: "16.1s",
-        summary: "Gripped the lid knob with exact 0.32 kg mass + geometry CoM/inertia (19.0 N peak) and lifted +13.7 cm cleanly off the table before the rounded knob slipped downward during upward acceleration.",
+        summary: "Gripped the lid knob with exact 0.32 kg mass + geometry CoM/inertia (19.0 N peak) and lifted +13.7 cm off the table before the tapered knob slipped downward during upward acceleration.",
         conditions: [
           { name: "start_unsolved", pass: true, val: "true" },
           { name: "meaningful_lid_movement", pass: true, val: "0.1370 m" },
           { name: "measured_hand_lid_interaction", pass: true, val: "19.00 N peak" },
           { name: "covers_opening_after_release", pass: false, val: "offset 0.349 m" },
           { name: "pot_support_contact", pass: false, val: "0.000 N" },
-          { name: "released", pass: true, val: "true" },
-          { name: "settled", pass: true, val: "true" },
-          { name: "motion_continuity", pass: true, val: "true" }
+          { name: "released & settled & continuity", pass: true, val: "true" }
         ],
         metrics: {
           "Max Lid Disp": "0.1370 m",
@@ -333,94 +472,123 @@
     ];
 
     const container = document.getElementById("cards-container");
+    const visibleCountEl = document.getElementById("visible-count");
+    let currentFilter = "all";
 
     function esc(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    container.innerHTML = TASKS.map((t, idx) => {
-      const pass = t.verdict === "success";
-      const badgeCls = pass
-        ? "bg-emerald-600/15 text-emerald-500 border-emerald-500/30"
-        : "bg-rose-600/15 text-rose-500 border-rose-500/30";
-      const condHtml = t.conditions.map(c => `
-        <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--border)] last:border-b-0 text-xs">
-          <span class="font-mono truncate ${c.pass ? "text-[var(--foreground)]" : "text-rose-500 font-semibold"}">
-            ${c.pass ? "✓" : "✗"} ${esc(c.name)}
-          </span>
-          <span class="font-mono text-[var(--muted-foreground)] shrink-0">${esc(c.val)}</span>
-        </div>
-      `).join("");
-      const metricsHtml = Object.entries(t.metrics).map(([k, v]) => `
-        <div class="rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5">
-          <div class="text-[10px] text-[var(--muted-foreground)]">${esc(k)}</div>
-          <div class="text-xs font-mono font-semibold text-[var(--foreground)] truncate">${esc(v)}</div>
-        </div>
-      `).join("");
+    function renderCards() {
+      const filtered = TASKS.filter(t => {
+        if (currentFilter === "beyond") return Boolean(t.beyond);
+        if (currentFilter === "success") return t.verdict === "success";
+        if (currentFilter === "failure") return t.verdict === "failure";
+        return true;
+      });
+      visibleCountEl.textContent = `Showing ${filtered.length} of ${TASKS.length} tasks`;
 
-      return `
-        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
-          <div class="p-4 border-b border-[var(--border)] flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="text-base font-semibold truncate">${esc(t.title)}</h3>
-              </div>
-              <div class="mt-0.5 text-xs text-[var(--muted-foreground)] font-mono">
-                ${esc(t.case)} · ${esc(t.embodiment)} · ${t.frames} frames (${esc(t.duration_s)})
-              </div>
-            </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-md border text-xs font-semibold uppercase ${badgeCls}">
-              verify.py: ${esc(t.verdict)}
+      container.innerHTML = filtered.map((t, idx) => {
+        const pass = t.verdict === "success";
+        const badgeCls = pass
+          ? "bg-emerald-600/15 text-emerald-500 border-emerald-500/30"
+          : "bg-rose-600/15 text-rose-500 border-rose-500/30";
+        const beyondBadge = t.beyond
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-600/15 text-indigo-400 border border-indigo-500/30">${esc(t.beyond)}</span>`
+          : "";
+        const condHtml = t.conditions.map(c => `
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--border)] last:border-b-0 text-xs">
+            <span class="font-mono truncate ${c.pass ? "text-[var(--foreground)]" : "text-rose-500 font-semibold"}">
+              ${c.pass ? "&#10003;" : "&#10007;"} ${esc(c.name)}
             </span>
+            <span class="font-mono text-[var(--muted-foreground)] shrink-0">${esc(c.val)}</span>
           </div>
+        `).join("");
+        const metricsHtml = Object.entries(t.metrics).map(([k, v]) => `
+          <div class="rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5">
+            <div class="text-[10px] text-[var(--muted-foreground)]">${esc(k)}</div>
+            <div class="text-xs font-mono font-semibold text-[var(--foreground)] truncate">${esc(v)}</div>
+          </div>
+        `).join("");
 
-          <div class="px-4 pt-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5" data-card="${idx}">
-              <button data-mode="mp4" class="mode-btn tab-active px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">MP4 Video</button>
-              <button data-mode="gif" class="mode-btn tab-idle px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">GIF Preview</button>
-              <button data-mode="board" class="mode-btn tab-idle px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">6-Frame Storyboard</button>
+        return `
+          <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-[var(--border)] flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-semibold">${esc(t.title)}</h3>
+                  ${beyondBadge}
+                </div>
+                <div class="mt-0.5 text-xs text-[var(--muted-foreground)] font-mono">
+                  ${esc(t.case)} &middot; ${esc(t.embodiment)} &middot; ${t.frames} frames (${esc(t.duration_s)})
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-md border text-xs font-semibold uppercase ${badgeCls}">
+                verify.py: ${esc(t.verdict)}
+              </span>
             </div>
-            <a href="rollout_videos/${encodeURIComponent(t.case)}.mp4" target="_blank" class="text-xs text-[var(--primary)] hover:underline">Open MP4</a>
-          </div>
 
-          <div class="p-4 pt-2.5">
-            <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black aspect-[4/3] flex items-center justify-center">
-              <video id="media-mp4-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.mp4" controls loop muted playsinline class="w-full h-full object-contain"></video>
-              <img id="media-gif-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.gif" alt="${esc(t.case)} GIF" class="hidden w-full h-full object-contain" loading="lazy" />
-              <img id="media-board-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}_storyboard.png" alt="${esc(t.case)} storyboard" class="hidden w-full h-full object-contain" loading="lazy" />
+            <div class="px-4 pt-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5" data-card="${idx}">
+                <button data-mode="mp4" class="mode-btn tab-active px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">MP4 Video</button>
+                <button data-mode="gif" class="mode-btn tab-idle px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">GIF Preview</button>
+                <button data-mode="board" class="mode-btn tab-idle px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">6-Frame Storyboard</button>
+              </div>
+              <a href="rollout_videos/${encodeURIComponent(t.case)}.mp4" target="_blank" class="text-xs text-[var(--primary)] hover:underline">Open MP4</a>
             </div>
-          </div>
 
-          <div class="px-4 pb-4 space-y-3">
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(t.summary)}</p>
-            <div class="grid grid-cols-3 gap-2">${metricsHtml}</div>
-            <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2" open>
-              <summary class="text-xs font-semibold cursor-pointer select-none">Official verify.py Conditions &amp; Integrity</summary>
-              <div class="mt-2">${condHtml}</div>
-            </details>
-          </div>
-        </article>
-      `;
-    }).join("");
+            <div class="p-4 pt-2.5">
+              <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black aspect-[4/3] flex items-center justify-center">
+                <video id="media-mp4-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.mp4" controls loop muted playsinline class="w-full h-full object-contain"></video>
+                <img id="media-gif-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.gif" alt="${esc(t.case)} GIF" class="hidden w-full h-full object-contain" loading="lazy" />
+                <img id="media-board-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}_storyboard.png" alt="${esc(t.case)} storyboard" class="hidden w-full h-full object-contain" loading="lazy" />
+              </div>
+            </div>
 
-    document.querySelectorAll("[data-card]").forEach(group => {
-      const idx = group.dataset.card;
-      const buttons = group.querySelectorAll(".mode-btn");
-      buttons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const mode = btn.dataset.mode;
-          buttons.forEach(b => {
-            b.classList.toggle("tab-active", b === btn);
-            b.classList.toggle("tab-idle", b !== btn);
-          });
-          ["mp4", "gif", "board"].forEach(m => {
-            const el = document.getElementById(`media-${m}-${idx}`);
-            el.classList.toggle("hidden", m !== mode);
-            if (m === "mp4" && m !== mode && typeof el.pause === "function") el.pause();
+            <div class="px-4 pb-4 space-y-3">
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(t.summary)}</p>
+              <div class="grid grid-cols-3 gap-2">${metricsHtml}</div>
+              <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+                <summary class="text-xs font-semibold cursor-pointer select-none">Official verify.py Conditions &amp; Integrity (${t.conditions.length} checks)</summary>
+                <div class="mt-2">${condHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-card]").forEach(group => {
+        const idx = group.dataset.card;
+        const buttons = group.querySelectorAll(".mode-btn");
+        buttons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const mode = btn.dataset.mode;
+            buttons.forEach(b => {
+              b.classList.toggle("tab-active", b === btn);
+              b.classList.toggle("tab-idle", b !== btn);
+            });
+            ["mp4", "gif", "board"].forEach(m => {
+              const el = document.getElementById(`media-${m}-${idx}`);
+              el.classList.toggle("hidden", m !== mode);
+              if (m === "mp4" && m !== mode && typeof el.pause === "function") el.pause();
+            });
           });
         });
       });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.toggle("tab-active", b === btn);
+          b.classList.toggle("tab-idle", b !== btn);
+        });
+        renderCards();
+      });
     });
+
+    renderCards();
   </script>
 </body>
 </html>
