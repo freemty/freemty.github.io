@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboUniverse-MuJoCo · Verified RoboLab, RoboDojo &amp; Newton GPU Benchmarks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fafafa;
+      --card: #ffffff;
+      --foreground: #111111;
+      --muted: #f3f4f6;
+      --muted-foreground: #555555;
+      --border: #e5e5e5;
+      --primary: #c6011f;
+      --primary-foreground: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d0f12;
+        --card: #161a20;
+        --foreground: #f3f4f6;
+        --muted: #222730;
+        --muted-foreground: #9ca3af;
+        --border: #2b313c;
+        --primary: #e11d48;
+        --primary-foreground: #ffffff;
+      }
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pill-active { background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .pill-idle { background-color: var(--card); color: var(--foreground); border-color: var(--border); }
+    .pill-idle:hover { background-color: var(--muted); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Top Nav -->
+    <nav class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../gallery/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">Verified Ground-Truth Videos</a>
+        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">RoboLab · RoboDojo · Newton GPU</a>
+        <a href="../slides.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">B200 Scaling Slides</a>
+      </div>
+      <a href="../../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">← Homepage</a>
+    </nav>
+
+    <!-- Header -->
+    <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-3">
+      <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-500 border border-emerald-500/30">
+        <span>Gate-1 (0 FP) + Gate-2 Physical Expert Trajectory &amp; Official Verifier PASS + B200 Newton GPU</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
+        External Benchmarks (RoboLab &amp; RoboDojo) &amp; B200 Newton Non-Rigid Physics
+      </h1>
+      <p class="text-sm text-[var(--muted-foreground)] max-w-4xl">
+        Only environments that execute full physical trajectories through <code>RoboUniverseMjEnv.step(action)</code> (zero state teleportation), fail 30-step no-op holds (<code>Gate-1 = 0 FP</code>), and pass their unmodified official task predicates / <code>run_reward()</code> appear as verified video cards below. All untested or failing tasks are reported honestly in the scoreboard.
+      </p>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">NVlabs/RoboLab Verified</div>
+        <div class="mt-1 text-2xl font-semibold font-mono text-emerald-500">11 / 12</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Gate-1 FP: 0/12 · Single-Arm Franka</div>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">RoboDojo Verified</div>
+        <div class="mt-1 text-2xl font-semibold font-mono text-emerald-500">4 / 12</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Gate-1 FP: 0/12 · Dual-Arm AgileX Piper</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">B200 Newton Fluid &amp; Dough</div>
+        <div class="mt-1 text-2xl font-semibold font-mono text-[var(--foreground)]">96.1% / 3.9mm</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">SolverImplicitMPM · 507–1,609 phys/s @ 64w</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">B200 Newton Cloth &amp; Garment</div>
+        <div class="mt-1 text-2xl font-semibold font-mono text-[var(--foreground)]">61.9× – 166.9×</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">SolverVBD up to 256 worlds vs CPU &lt;flexcomp&gt;</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Verified Expert Rollout Videos -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Verified Physical Expert Trajectory Videos (15 Passing Envs)</h2>
+        <div class="flex flex-wrap items-center gap-2" id="bench-filters">
+          <button data-src="all" class="bench-filter-btn pill-active px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">All (15)</button>
+          <button data-src="robolab" class="bench-filter-btn pill-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">NVlabs/RoboLab (11)</button>
+          <button data-src="robodojo" class="bench-filter-btn pill-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">RoboDojo (4)</button>
+        </div>
+      </div>
+      <div id="bench-video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Section 2: Newton GPU Non-Rigid Physics -->
+    <section class="space-y-4">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+        <h2 class="text-lg font-semibold">B200 GPU Newton 1.9.0 — Fluid, Garment &amp; Elastoplastic Soft Bodies</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Verified GPU simulation using <code>newton.solvers.SolverImplicitMPM</code> (fluid pouring + elastoplastic dough) and <code>SolverVBD</code> (RoboUniverse full-res cloths + RoboDojo 10,410-vert <code>Top_Long/00001</code> garment). Honest note: current QA pilots use kinematic rigid cups/rollers/indenters; full articulated robot coupling and <code>verify.py</code> vertex export are separate next-step adapters.
+        </p>
+      </div>
+      <div id="newton-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Section 3: Honest Full Scoreboard -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold">Honest Per-Task Conversion &amp; Verification Scoreboard (24 Tested)</h2>
+        <span class="text-xs font-mono text-[var(--muted-foreground)]">Zero predicate relaxation · Failures shown transparently</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Benchmark</th>
+              <th class="py-2 pr-3">Task ID</th>
+              <th class="py-2 pr-3">Gate-1 FP</th>
+              <th class="py-2 pr-3">Gate-2 Verdict</th>
+              <th class="py-2 pr-3">Predicates / Targets</th>
+              <th class="py-2">Steps &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Contact Storyboards -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-semibold">Multi-Frame Visual QA Storyboards</h2>
+      <div id="sheets-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+  </div>
+
+  <!-- Video Lightbox -->
+  <div id="lb" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lb-src" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-semibold font-mono"></span>
+          <span id="lb-title" class="text-sm font-semibold font-mono truncate"></span>
+        </div>
+        <button id="lb-close" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--muted)] text-xs font-medium cursor-pointer">Close</button>
+      </div>
+      <div class="overflow-y-auto p-4 space-y-3">
+        <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black flex justify-center">
+          <video id="lb-vid" controls autoplay loop muted playsinline class="max-h-[60vh] w-full object-contain"></video>
+        </div>
+        <p id="lb-instr" class="text-sm text-[var(--foreground)]"></p>
+        <div id="lb-meta" class="text-xs font-mono text-[var(--muted-foreground)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VERIFIED_VIDEOS = [{"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__banana_in_bowl_task", "slug": "banana_in_bowl_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 206, "mp4": "media/robolab/banana_in_bowl_task.mp4", "poster": "media/robolab/banana_in_bowl_task.jpg", "mp4_kb": 60.5, "displacements": {"banana": 0.2661}, "note": "", "instr": "Pick up the banana and place it in the bowl"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__bagel_on_plate_task", "slug": "bagel_on_plate_task", "predicate": "object_on_top", "gate1_fp": false, "passed": true, "pred_passed": 2, "pred_total": 2, "steps": 397, "mp4": "media/robolab/bagel_on_plate_task.mp4", "poster": "media/robolab/bagel_on_plate_task.jpg", "mp4_kb": 102.8, "displacements": {"bagel_06": 0.4208, "bagel_00": 0.2575}, "note": "", "instr": "Put the bagels on the plate"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__condiments_in_bin_task", "slug": "condiments_in_bin_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 4, "pred_total": 4, "steps": 762, "mp4": "media/robolab/condiments_in_bin_task.mp4", "poster": "media/robolab/condiments_in_bin_task.jpg", "mp4_kb": 120.4, "displacements": {"ranch_dressing": 0.5104, "bbq_sauce_bottle": 0.5232, "mustard": 0.2432, "bbq_sauce_bottle_01": 0.6171}, "note": "", "instr": "Sort the sauce condiments into the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__cooking_clear_plate_specific", "slug": "cooking_clear_plate_specific", "predicate": "object_outside_of", "gate1_fp": false, "passed": true, "pred_passed": 2, "pred_total": 2, "steps": 457, "mp4": "media/robolab/cooking_clear_plate_specific.mp4", "poster": "media/robolab/cooking_clear_plate_specific.jpg", "mp4_kb": 133.9, "displacements": {"measuring_cups_1": 0.6058, "spoon_1": 0.6103}, "note": "", "instr": "Put the two measuring cups outside of the plate"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__cubes_and_blocks_in_bin", "slug": "cubes_and_blocks_in_bin", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 7, "pred_total": 7, "steps": 1315, "mp4": "media/robolab/cubes_and_blocks_in_bin.mp4", "poster": "media/robolab/cubes_and_blocks_in_bin.jpg", "mp4_kb": 140.6, "displacements": {"rubiks_cube_2": 0.3055, "rubiks_cube_1": 0.4442, "rubiks_cube": 0.2831, "yellow_block": 0.7104, "green_block": 0.5271, "red_block": 0.3445, "blue_block": 0.2105}, "note": "", "instr": "Put all the cubes and blocks in the bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__dishes_in_bin", "slug": "dishes_in_bin", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 3, "pred_total": 3, "steps": 600, "mp4": "media/robolab/dishes_in_bin.mp4", "poster": "media/robolab/dishes_in_bin.jpg", "mp4_kb": 120.3, "displacements": {"bowl": 0.3954, "mug_01": 0.512, "mug": 0.5429}, "note": "", "instr": "Put the dishware in the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__electronics_in_bin_task", "slug": "electronics_in_bin_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 4, "pred_total": 4, "steps": 856, "mp4": "media/robolab/electronics_in_bin_task.mp4", "poster": "media/robolab/electronics_in_bin_task.jpg", "mp4_kb": 119.6, "displacements": {"keyboard": 0.0275, "smartphone": 0.4051, "remote_control": 0.3874, "computer_mouse": 0.171}, "note": "", "instr": "Put the electronic devices in the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__sauce_bottles_crate_task", "slug": "sauce_bottles_crate_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 191, "mp4": "media/robolab/sauce_bottles_crate_task.mp4", "poster": "media/robolab/sauce_bottles_crate_task.jpg", "mp4_kb": 50.7, "displacements": {"bbq_sauce_bottle": 0.2436}, "note": "", "instr": "Put the red bbq sauce bottle in the crate"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__butter_above_raisin_task", "slug": "butter_above_raisin_task", "predicate": "object_on_top", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 188, "mp4": "media/robolab/butter_above_raisin_task.mp4", "poster": "media/robolab/butter_above_raisin_task.jpg", "mp4_kb": 47.8, "displacements": {"butter": 0.1634}, "note": "", "instr": "Pick up the butter box and place it on top of the raisin box"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__recycle_cartons", "slug": "recycle_cartons", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 2, "pred_total": 2, "steps": 394, "mp4": "media/robolab/recycle_cartons.mp4", "poster": "media/robolab/recycle_cartons.jpg", "mp4_kb": 111.0, "displacements": {"orange_juice_carton": 0.351, "milk_carton": 0.3817}, "note": "", "instr": "Put the recyclable cartons in the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__foodpacking_1bin_1box", "slug": "foodpacking_1bin_1box", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 247, "mp4": "media/robolab/foodpacking_1bin_1box.mp4", "poster": "media/robolab/foodpacking_1bin_1box.jpg", "mp4_kb": 72.3, "displacements": {"cheez_it": 0.6604}, "note": "", "instr": "Pack boxed foods into the bin"}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__align_blocks", "slug": "align_blocks", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 8, "pred_total": 8, "steps": 160, "mp4": "media/robodojo/align_blocks.mp4", "poster": "media/robodojo/align_blocks.jpg", "mp4_kb": 101.5, "displacements": {}, "note": "", "instr": "Use the set square to push the three blocks into a straight, aligned row, then reset the robot arm."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__classify_objects", "slug": "classify_objects", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 5, "pred_total": 5, "steps": 1170, "mp4": "media/robodojo/classify_objects.mp4", "poster": "media/robodojo/classify_objects.jpg", "mp4_kb": 476.5, "displacements": {}, "note": "", "instr": "Sort the objects by category into the three baskets."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__cover_blocks", "slug": "cover_blocks", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 10, "pred_total": 10, "steps": 800, "mp4": "media/robodojo/cover_blocks.mp4", "poster": "media/robodojo/cover_blocks.jpg", "mp4_kb": 294.6, "displacements": {}, "note": "", "instr": "Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__arrange_largest_number", "slug": "arrange_largest_number", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 11, "pred_total": 11, "steps": 700, "mp4": "media/robodojo/arrange_largest_number.mp4", "poster": "media/robodojo/arrange_largest_number.jpg", "mp4_kb": 252.0, "displacements": {}, "note": "", "instr": "Arrange the numbers from left to right to form the largest possible number, and place them on the pad."}];
+    const ALL_ROWS = [{"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__banana_in_bowl_task", "slug": "banana_in_bowl_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 206, "mp4": "media/robolab/banana_in_bowl_task.mp4", "poster": "media/robolab/banana_in_bowl_task.jpg", "mp4_kb": 60.5, "displacements": {"banana": 0.2661}, "note": "", "instr": "Pick up the banana and place it in the bowl"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__bagel_on_plate_task", "slug": "bagel_on_plate_task", "predicate": "object_on_top", "gate1_fp": false, "passed": true, "pred_passed": 2, "pred_total": 2, "steps": 397, "mp4": "media/robolab/bagel_on_plate_task.mp4", "poster": "media/robolab/bagel_on_plate_task.jpg", "mp4_kb": 102.8, "displacements": {"bagel_06": 0.4208, "bagel_00": 0.2575}, "note": "", "instr": "Put the bagels on the plate"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__condiments_in_bin_task", "slug": "condiments_in_bin_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 4, "pred_total": 4, "steps": 762, "mp4": "media/robolab/condiments_in_bin_task.mp4", "poster": "media/robolab/condiments_in_bin_task.jpg", "mp4_kb": 120.4, "displacements": {"ranch_dressing": 0.5104, "bbq_sauce_bottle": 0.5232, "mustard": 0.2432, "bbq_sauce_bottle_01": 0.6171}, "note": "", "instr": "Sort the sauce condiments into the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__cooking_clear_plate_specific", "slug": "cooking_clear_plate_specific", "predicate": "object_outside_of", "gate1_fp": false, "passed": true, "pred_passed": 2, "pred_total": 2, "steps": 457, "mp4": "media/robolab/cooking_clear_plate_specific.mp4", "poster": "media/robolab/cooking_clear_plate_specific.jpg", "mp4_kb": 133.9, "displacements": {"measuring_cups_1": 0.6058, "spoon_1": 0.6103}, "note": "", "instr": "Put the two measuring cups outside of the plate"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__cubes_and_blocks_in_bin", "slug": "cubes_and_blocks_in_bin", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 7, "pred_total": 7, "steps": 1315, "mp4": "media/robolab/cubes_and_blocks_in_bin.mp4", "poster": "media/robolab/cubes_and_blocks_in_bin.jpg", "mp4_kb": 140.6, "displacements": {"rubiks_cube_2": 0.3055, "rubiks_cube_1": 0.4442, "rubiks_cube": 0.2831, "yellow_block": 0.7104, "green_block": 0.5271, "red_block": 0.3445, "blue_block": 0.2105}, "note": "", "instr": "Put all the cubes and blocks in the bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__dishes_in_bin", "slug": "dishes_in_bin", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 3, "pred_total": 3, "steps": 600, "mp4": "media/robolab/dishes_in_bin.mp4", "poster": "media/robolab/dishes_in_bin.jpg", "mp4_kb": 120.3, "displacements": {"bowl": 0.3954, "mug_01": 0.512, "mug": 0.5429}, "note": "", "instr": "Put the dishware in the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__electronics_in_bin_task", "slug": "electronics_in_bin_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 4, "pred_total": 4, "steps": 856, "mp4": "media/robolab/electronics_in_bin_task.mp4", "poster": "media/robolab/electronics_in_bin_task.jpg", "mp4_kb": 119.6, "displacements": {"keyboard": 0.0275, "smartphone": 0.4051, "remote_control": 0.3874, "computer_mouse": 0.171}, "note": "", "instr": "Put the electronic devices in the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__sauce_bottles_crate_task", "slug": "sauce_bottles_crate_task", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 191, "mp4": "media/robolab/sauce_bottles_crate_task.mp4", "poster": "media/robolab/sauce_bottles_crate_task.jpg", "mp4_kb": 50.7, "displacements": {"bbq_sauce_bottle": 0.2436}, "note": "", "instr": "Put the red bbq sauce bottle in the crate"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__butter_above_raisin_task", "slug": "butter_above_raisin_task", "predicate": "object_on_top", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 188, "mp4": "media/robolab/butter_above_raisin_task.mp4", "poster": "media/robolab/butter_above_raisin_task.jpg", "mp4_kb": 47.8, "displacements": {"butter": 0.1634}, "note": "", "instr": "Pick up the butter box and place it on top of the raisin box"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__recycle_cartons", "slug": "recycle_cartons", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 2, "pred_total": 2, "steps": 394, "mp4": "media/robolab/recycle_cartons.mp4", "poster": "media/robolab/recycle_cartons.jpg", "mp4_kb": 111.0, "displacements": {"orange_juice_carton": 0.351, "milk_carton": 0.3817}, "note": "", "instr": "Put the recyclable cartons in the grey bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__foodpacking_1bin_1box", "slug": "foodpacking_1bin_1box", "predicate": "object_in_container", "gate1_fp": false, "passed": true, "pred_passed": 1, "pred_total": 1, "steps": 247, "mp4": "media/robolab/foodpacking_1bin_1box.mp4", "poster": "media/robolab/foodpacking_1bin_1box.jpg", "mp4_kb": 72.3, "displacements": {"cheez_it": 0.6604}, "note": "", "instr": "Pack boxed foods into the bin"}, {"source": "robolab", "source_label": "NVlabs/RoboLab", "robot": "Single-Arm Franka Panda", "task_id": "robolab__clutter_organic_objects_task", "slug": "clutter_organic_objects_task", "predicate": "object_in_container", "gate1_fp": false, "passed": false, "pred_passed": 7, "pred_total": 11, "steps": 2624, "mp4": "", "poster": "", "mp4_kb": 255.8, "displacements": {"pomegranate01": 0.0129, "pumpkinlarge": 0.6006, "pumpkinsmall": 0.5679, "avocado01": 0.7344, "orange_01": 0.333, "orange_02": 0.2546, "lime01": 0.0086, "lime01_01": 0.3563, "lemon_01": 0.0231, "red_onion": 0.5272, "lemon_02": 0.1448}, "note": "Partial 7/11 objects satisfied exact object_in_container", "instr": "Clear away the organic objects"}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__build_tower", "slug": "build_tower", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 9, "pred_total": 17, "steps": 1088, "mp4": "", "poster": "", "mp4_kb": 441.5, "displacements": {}, "note": "Failed predicates (9/17): axis_up_block3, align_b3_b7, align_b4_b3, base_layout...", "instr": "Build a tower using the wooden blocks and wooden boards."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__align_blocks", "slug": "align_blocks", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 8, "pred_total": 8, "steps": 160, "mp4": "media/robodojo/align_blocks.mp4", "poster": "media/robodojo/align_blocks.jpg", "mp4_kb": 101.5, "displacements": {}, "note": "", "instr": "Use the set square to push the three blocks into a straight, aligned row, then reset the robot arm."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__fill_pen_holder", "slug": "fill_pen_holder", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 9, "pred_total": 14, "steps": 596, "mp4": "", "poster": "", "mp4_kb": 203.0, "displacements": {}, "note": "Failed predicates (9/14): xy_target0, tip_down_target0, xy_target1, xy_target2...", "instr": "Hold the pen holder with one hand, place all pens into it with the other hand, then put it back down."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__fill_egg_holder", "slug": "fill_egg_holder", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 7, "pred_total": 10, "steps": 651, "mp4": "", "poster": "", "mp4_kb": 278.0, "displacements": {}, "note": "Failed predicates (7/10): in_bbox_target0, in_bbox_target2, in_bbox_target3", "instr": "Place the four eggs from the basket into the egg holder, then close the lid."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__deposit_coin", "slug": "deposit_coin", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 1, "pred_total": 2, "steps": 288, "mp4": "", "poster": "", "mp4_kb": 124.2, "displacements": {}, "note": "Failed predicates (1/2): coin_in_piggy_bank", "instr": "Pick up the coin from the holder and insert it precisely into the coin bank."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__classify_objects", "slug": "classify_objects", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 5, "pred_total": 5, "steps": 1170, "mp4": "media/robodojo/classify_objects.mp4", "poster": "media/robodojo/classify_objects.jpg", "mp4_kb": 476.5, "displacements": {}, "note": "", "instr": "Sort the objects by category into the three baskets."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__cover_blocks", "slug": "cover_blocks", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 10, "pred_total": 10, "steps": 800, "mp4": "media/robodojo/cover_blocks.mp4", "poster": "media/robodojo/cover_blocks.jpg", "mp4_kb": 294.6, "displacements": {}, "note": "", "instr": "Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__arrange_largest_number", "slug": "arrange_largest_number", "predicate": "run_reward()", "gate1_fp": false, "passed": true, "pred_passed": 11, "pred_total": 11, "steps": 700, "mp4": "media/robodojo/arrange_largest_number.mp4", "poster": "media/robodojo/arrange_largest_number.jpg", "mp4_kb": 252.0, "displacements": {}, "note": "", "instr": "Arrange the numbers from left to right to form the largest possible number, and place them on the pad."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__fasten_screws", "slug": "fasten_screws", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 6, "pred_total": 11, "steps": 577, "mp4": "", "poster": "", "mp4_kb": 210.4, "displacements": {}, "note": "Failed predicates (6/11): axis_up_nut0, xy_1mm_nut0, xy_1mm_nut1, axis_up_nut2...", "instr": "Screw each nut onto the bolt of the same color."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__store_laptop_and_headphones", "slug": "store_laptop_and_headphones", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 1, "pred_total": 5, "steps": 572, "mp4": "", "poster": "", "mp4_kb": 241.2, "displacements": {}, "note": "Failed predicates (1/5): headset_on_stand, laptop_closed, laptop_upright, laptop_in_rack", "instr": "Hang the headphones on the headphone stand, close the laptop, then place it into the vertical laptop stand."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__hang_mugs", "slug": "hang_mugs", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 1, "pred_total": 10, "steps": 816, "mp4": "", "poster": "", "mp4_kb": 337.4, "displacements": {}, "note": "Failed predicates (1/10): lift_mug0, handle_z_mug0, handle_on_rack_mug0, lift_mug1...", "instr": "Hang all the mugs on the mug rack."}, {"source": "robodojo", "source_label": "RoboDojo", "robot": "Dual-Arm AgileX Piper", "task_id": "robodojo__sort_nesting_dolls_by_size", "slug": "sort_nesting_dolls_by_size", "predicate": "run_reward()", "gate1_fp": false, "passed": false, "pred_passed": 4, "pred_total": 11, "steps": 1030, "mp4": "", "poster": "", "mp4_kb": 405.3, "displacements": {}, "note": "Failed predicates (4/11): y_diff_in_range, left_order_0, left_order_3, axis_up_doll0...", "instr": "Arrange the five nesting dolls in a row from left to right, from smallest to largest."}];
+    const NEWTON_CARDS = [{"title": "Cup-to-Cup Fluid Pouring (SolverImplicitMPM)", "subtitle": "2,192 particles · viscosity=0.05 · friction=0.0 · 96.1% poured cleanly into destination cup", "mp4": "media/newton/fluid_pour.mp4", "qa_png": "media/newton/fluid_pour_qa.png", "nw64_sps": "1608.9 phys/s (402.2 ctrl/s)", "vram": "253.8 MB @ 64 worlds", "status": "in_dest = 96.1% · finite=True"}, {"title": "RoboDojo Garment Fold: Top_Long/00001 (SolverVBD)", "subtitle": "10,410 vertices / 20,622 triangles · thick tabletop collider · zero floor tunneling", "mp4": "media/newton/fold_clothes.mp4", "qa_png": "media/newton/fold_clothes_qa.png", "nw64_sps": "240.3 phys/s (20.0 ctrl/s)", "vram": "2583.6 MB @ 64 worlds", "status": "sleeve_dx = +0.0713 m · finite=True"}, {"title": "Elastoplastic Dough Deformation: 000197 (SolverImplicitMPM)", "subtitle": "6,567 particles · E=20 kPa, yield=160 Pa · retains +3.94 mm permanent crater (> 3.0 mm verify threshold)", "mp4": "media/newton/dough_deform.mp4", "qa_png": "media/newton/dough_deform_qa.png", "nw64_sps": "506.9 phys/s (126.7 ctrl/s)", "vram": "1677.4 MB @ 64 worlds", "status": "max_indent=12.93mm · perm=3.94mm"}, {"title": "000659_sweep Full-Res Cloth (1,710 verts, SolverVBD)", "subtitle": "CPU MuJoCo <flexcomp> 52.6 phys/s vs B200 GPU Newton 3,261.1 phys/s (61.9x) @ 256 worlds", "mp4": "", "qa_png": "media/newton/000659_newton_qa.png", "nw64_sps": "3261.1 phys/s @ 256w", "vram": "1602.6 MB @ 256 worlds", "status": "after_dx = +0.10295 m · 61.9x CPU"}, {"title": "000672_push_pull Full-Res Towel (2,223 verts, SolverVBD)", "subtitle": "CPU MuJoCo <flexcomp> 37.0 phys/s vs B200 GPU Newton 6,166.0 phys/s (166.9x) @ 256 worlds", "mp4": "", "qa_png": "media/newton/000672_newton_qa.png", "nw64_sps": "6166.0 phys/s @ 256w", "vram": "2087.3 MB @ 256 worlds", "status": "after_dx = -0.14171 m · 166.9x CPU"}];
+    const SHEETS = [{"title": "RoboLab Expert Storyboard (Batch 1)", "img": "media/sheets/robolab_expert_sheet.png"}, {"title": "RoboDojo Dual-Arm Expert Storyboard (Batch 1)", "img": "media/sheets/robodojo_expert_sheet.png"}];
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let activeSrc = "all";
+    function renderVideos() {
+      const list = VERIFIED_VIDEOS.filter(v => activeSrc === "all" || v.source === activeSrc);
+      const grid = document.getElementById("bench-video-grid");
+      grid.innerHTML = list.map((v, i) => `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover:border-[var(--primary)] transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-black overflow-hidden">
+            <video controls muted loop playsinline preload="none" poster="${esc(v.poster)}" class="w-full h-full object-cover">
+              <source src="${esc(v.mp4)}" type="video/mp4" />
+            </video>
+            <span class="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white text-[11px] font-mono font-semibold">${esc(v.source_label)}</span>
+            <span class="pointer-events-none absolute top-2 right-2 px-2 py-0.5 rounded bg-emerald-600/90 text-white text-[10px] font-mono font-semibold">PASS (${v.pred_passed}/${v.pred_total})</span>
+          </div>
+          <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-semibold text-[var(--primary)] truncate">${esc(v.robot)}</span>
+                <span class="font-mono text-[var(--muted-foreground)]">${v.mp4_kb} KB · ${v.steps} st</span>
+              </div>
+              <div class="text-xs font-mono font-semibold truncate">${esc(v.task_id)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${esc(v.instr || v.predicate)}</p>
+            </div>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-[var(--muted)] text-[var(--muted-foreground)] font-mono">${esc(v.predicate)}</span>
+              <button data-vidx="${i}" class="v-exp px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Expand →</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".v-exp").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = list[Number(btn.dataset.vidx)];
+          document.getElementById("lb-src").textContent = v.source_label;
+          document.getElementById("lb-title").textContent = v.task_id;
+          const vid = document.getElementById("lb-vid");
+          vid.pause(); vid.poster = v.poster || ""; vid.src = v.mp4; vid.load(); vid.play().catch(() => {});
+          document.getElementById("lb-instr").textContent = v.instr || "";
+          document.getElementById("lb-meta").textContent = `Robot: ${v.robot} | Predicate: ${v.predicate} (${v.pred_passed}/${v.pred_total} PASS) | Steps: ${v.steps}`;
+          const lb = document.getElementById("lb");
+          lb.classList.remove("hidden"); lb.classList.add("flex");
+        });
+      });
+    }
+
+    document.querySelectorAll(".bench-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeSrc = btn.dataset.src;
+        document.querySelectorAll(".bench-filter-btn").forEach(b => {
+          b.classList.toggle("pill-active", b.dataset.src === activeSrc);
+          b.classList.toggle("pill-idle", b.dataset.src !== activeSrc);
+        });
+        renderVideos();
+      });
+    });
+
+    document.getElementById("lb-close").addEventListener("click", () => {
+      const vid = document.getElementById("lb-vid"); vid.pause(); vid.removeAttribute("src");
+      const lb = document.getElementById("lb"); lb.classList.add("hidden"); lb.classList.remove("flex");
+    });
+
+    document.getElementById("newton-grid").innerHTML = NEWTON_CARDS.map(c => `
+      <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+        <div class="p-4 border-b border-[var(--border)] space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">${esc(c.title)}</h3>
+            <span class="px-2 py-0.5 rounded bg-sky-600/15 text-sky-500 text-[11px] font-mono">${esc(c.nw64_sps)}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${esc(c.subtitle)}</p>
+        </div>
+        ${c.mp4 ? `<div class="bg-black border-b border-[var(--border)]"><video controls muted loop playsinline preload="none" class="w-full max-h-64 object-contain"><source src="${esc(c.mp4)}" type="video/mp4" /></video></div>` : ""}
+        <a href="${esc(c.qa_png)}" target="_blank" class="block bg-white"><img src="${esc(c.qa_png)}" alt="${esc(c.title)}" loading="lazy" class="w-full h-auto" /></a>
+        <div class="px-4 py-2.5 text-[11px] font-mono text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>${esc(c.status)}</span>
+          <span>VRAM: ${esc(c.vram)}</span>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("scoreboard-body").innerHTML = ALL_ROWS.map(r => `
+      <tr>
+        <td class="py-2 pr-3 font-medium">${esc(r.source_label)}</td>
+        <td class="py-2 pr-3 font-mono">${esc(r.task_id)}</td>
+        <td class="py-2 pr-3 font-mono">${r.gate1_fp ? '<span class="text-rose-500">FAIL (FP)</span>' : '<span class="text-emerald-500">0 FP</span>'}</td>
+        <td class="py-2 pr-3 font-mono">${r.passed ? '<span class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-500 font-semibold">PASS</span>' : '<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 font-semibold">FAIL</span>'}</td>
+        <td class="py-2 pr-3 font-mono">${r.pred_passed} / ${r.pred_total}</td>
+        <td class="py-2 text-[var(--muted-foreground)]">${r.steps} steps ${r.note ? "· " + esc(r.note) : ""}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("sheets-grid").innerHTML = SHEETS.map(s => `
+      <a href="${esc(s.img)}" target="_blank" class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover:border-[var(--primary)] transition block">
+        <div class="px-4 py-2.5 border-b border-[var(--border)] text-xs font-semibold">${esc(s.title)}</div>
+        <img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy" class="w-full h-auto" />
+      </a>
+    `).join("");
+
+    renderVideos();
+  </script>
+</body>
+</html>
