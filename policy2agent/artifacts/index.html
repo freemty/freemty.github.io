@@ -78,6 +78,17 @@
     }
     .card h2 { font-size: 17px; margin-bottom: 6px; }
     .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .hero-card {
+      background: var(--card);
+      border: 1.5px solid #1d4ed8;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .hero-card .tag { color: #1d4ed8; }
+    .hero-card h2 { font-size: 20px; margin-bottom: 8px; }
     video {
       width: 100%;
       display: block;
@@ -109,10 +120,25 @@
         <p class="sub">把老师策略逆向学成可读代码，在没见过的新物体、新位置和真机灵巧手上直接复用。</p>
       </div>
       <div class="actions">
-        <a class="btn primary" href="../">打开 18 页在线 Slides</a>
+        <a class="btn primary" href="../">打开新版 18 页在线 Slides（含 G1 Setting &amp; 总览）</a>
         <a class="btn" href="policy2agent_distserve_slides.pptx" download>下载 PPTX 原文件</a>
       </div>
     </header>
+
+    <article class="hero-card">
+      <video controls playsinline preload="metadata" poster="policy2agent_master_showcase_poster.png">
+        <source src="policy2agent_master_showcase.mp4" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <span class="tag">★ 全链路 16:9 HD 总览大片（32.7 秒 · 灵巧手 V3 + 宇树 G1 V13 三支柱通关实录）</span>
+        <h2>Policy2Agent 三支柱闭环全纪录：强模型离线练习 → 强模型 1Hz 临场救险 → DeepSeek 零泄题继承</h2>
+        <p>一镜到底串讲 22 自由度 Allegro 灵巧手 V3（5 物体 100% / 未见 3 物 83.3% / 铁锤 DeepSeek 66.7% 反超）与 29 自由度宇树 G1 人形 V13（4 维 OOD 0.6840 破线 / DeepSeek 0.6888 反超 / Pro 1Hz 变速+未见动作双 200/200 满分）。</p>
+        <div class="links">
+          <a href="policy2agent_master_showcase.mp4" download>下载总览大片 MP4 (4.0 MB)</a>
+          <a href="policy2agent_master_showcase_poster.png" target="_blank">查看高清总览海报</a>
+        </div>
+      </div>
+    </article>
 
     <div class="grid">
       <article class="card">
@@ -354,10 +380,25 @@
           </div>
         </div>
       </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="hand_v3_p23_hammer_poster.png">
+          <source src="hand_v3_p23_hammer.mp4" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <span class="tag">灵巧手 V3 三支柱实拍 · 未见重铁锤 s203</span>
+          <h2>V3 冻结 (23.44cm 掉桌) vs Pro 1Hz (4.05cm) vs DeepSeek 零泄题 (3.96cm)</h2>
+          <p>面对从未见过的悬臂 T 型重铁锤，V3 冻结库走入陡俯仰区滑脱；Pro 1Hz 临场切换侧兜并回拉救回至 4.05cm（抬起 50%→66.7%）；严格零泄题 DeepSeek（97.2% 首遍 AST / 0% 回退）更把铁锤 6 局盲考拉到 66.7%（83.3% 抬起），直接反超冻结库 50%！</p>
+          <div class="links">
+            <a href="hand_v3_p23_hammer.mp4" download>下载 MP4</a>
+            <a href="hand_v3_p23_hammer_poster.png" target="_blank">查看对比海报</a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <footer>
-      全部 16 组实测视频（灵巧手练习爬坡、真机三模态/转笔、DeepSeek 在线 1s、裸 API 离线 PK、极简 2 工具 Mini-SWE 三方对照、宇树 G1 人形 5 动作与 4 维泛化、灵巧手 V2→V3 零泄题继承、G1 V4/V6/V7/V10/V11 演化历程，以及最终 V13 三支柱全面通关实录）已同步归档。
+      全部 17 组分组对照视频 + 1 部统一 16:9 总览大片（灵巧手 V1→V3、真机三模态/转笔、DeepSeek 零泄题 Mini-SWE、宇树 G1 V4→V13 全程进化与双满分收官）已同步归档，并配套新版 18 页 DistServe 风格 Slides。
     </footer>
   </div>
 </body>
