@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoboUniverse-10K × B200：仿真现状与规模化破局</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* DistServe talk style for the Claude Slides artifact type (1920×1080).
+   Copy verbatim to project/deck.css. Tokens and meanings: references/style.md §3. */
+:root {
+  --ink: #000000; --muted: #595959; --dim: #EEEEEE; --paper: #FFFFFF;
+  --a: #6AA84F; --a-light: #D9EAD3; --a-dark: #38761D;
+  --b: #4472C4; --b-light: #CFE2F3; --b-light2: #C9DAF8;
+  --var: #980000; --alert: #FF0000; --alert-light: #F4CCCC;
+  --problem: #FFF2CC; --neutral-light: #FCE5CD; --navy: #192940;
+  --link: #1155CC; --grid: #B7B7B7; --border: #434343;
+}
+
+body { font-family: 'Lexend', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #000000; font-size: 48px; font-weight: 400; }
+
+section {
+  background: #FFFFFF; box-sizing: border-box; padding: 80px 96px 72px;
+  display: flex; flex-direction: column; gap: 28px;
+  font-family: 'Lexend', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #000000;
+}
+
+/* ---- titles ---- */
+.title { font-size: 64px; font-weight: 400; line-height: 1.15; text-align: center; color: #000000; }
+.title.long { font-size: 52px; }
+.title.left { text-align: left; }
+.title-row { display: flex; flex-direction: row; align-items: center; gap: 40px; }
+.title-row .title { flex: 1; }
+.title-logo { height: 128px; width: 200px; object-fit: contain; }
+.lead { font-size: 40px; text-align: left; line-height: 1.3; }
+
+/* ---- text roles ---- */
+.body { font-size: 44px; line-height: 1.35; }
+.label-xl { font-size: 76px; line-height: 1.05; }
+.muted { font-size: 34px; color: #595959; line-height: 1.35; }
+.small { font-size: 28px; line-height: 1.3; }
+.tiny { font-size: 24px; line-height: 1.25; }
+.mono { font-family: 'Roboto Mono', monospace; font-size: 32px; }
+.center { text-align: center; }
+.bullets { font-size: 40px; line-height: 1.4; }
+
+/* inline color spans (meaning-bound, see style.md §3) */
+.a { color: #6AA84F; } .a-dark { color: #38761D; } .b { color: #4472C4; }
+.var { color: #980000; } .alert { color: #FF0000; } .dim { color: #EEEEEE; } .navy { color: #192940; }
+
+/* ---- layout helpers ---- */
+.row { display: flex; flex-direction: row; gap: 48px; align-items: center; }
+.row.top { align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1; }
+.vrule { width: 3px; align-self: stretch; background: #000000; }
+.hrule { height: 2px; background: #B7B7B7; }
+
+/* ---- signature motif: A pills and B tokens ---- */
+.pill { height: 60px; border-radius: 24px; background: #6AA84F; }
+.pill.b { background: #4472C4; }
+.pill.waste { background: #EEEEEE; }
+.toks { display: flex; flex-direction: row; gap: 10px; }
+.tok { width: 40px; height: 60px; border-radius: 10px; background: #4472C4; }
+.tok.a { background: #6AA84F; }
+.dot { width: 20px; height: 20px; border-radius: 10px; background: #6AA84F; flex-shrink: 0; }
+.dot.b { background: #4472C4; }
+.dot.ink { background: #000000; }
+.dot.dim { background: #EEEEEE; }
+.wait { border: 2px solid #000000; background: #FFFFFF; font-size: 26px; text-align: center; padding: 4px 10px; }
+
+/* ---- boxes ---- */
+.chip { background: #EEEEEE; padding: 8px 24px; font-size: 48px; display: inline-block; }
+.def { background: #EEEEEE; padding: 56px 84px; align-self: center; width: 1260px; box-sizing: border-box;
+       display: flex; flex-direction: column; gap: 24px; }
+.def .def-head { font-size: 52px; font-weight: 700; text-align: center; }
+.def .def-body { font-size: 38px; line-height: 1.45; }
+.problem { position: absolute; background: #FFF2CC; border-radius: 36px; padding: 42px 56px; box-sizing: border-box;
+           display: flex; flex-direction: column; gap: 14px; }
+.problem .problem-head { font-size: 46px; }
+.problem ul { font-size: 38px; line-height: 1.4; padding-left: 38px; }
+.takeaway { background: #CFE2F3; padding: 22px 36px; font-size: 34px; text-align: center; line-height: 1.35; }
+.qchip { background: #CFE2F3; padding: 14px 24px; font-size: 34px; text-align: center; }
+.region { background: #F4CCCC; }
+.frame-alert { border: 5px solid #FF0000; }
+.node { border: 2px solid #434343; padding: 14px 22px; font-size: 32px; text-align: center; background: #FFFFFF; }
+.node.a { background: #D9EAD3; color: #000000; }
+.node.b { background: #C9DAF8; color: #000000; }
+.node.n { background: #FCE5CD; color: #000000; }
+
+/* ---- agenda / challenge lists ---- */
+.agenda { display: flex; flex-direction: column; gap: 38px; padding-left: 40px; margin-top: 36px; }
+.agenda-item { display: flex; flex-direction: row; align-items: center; gap: 32px; }
+.agenda-item p { font-size: 46px; line-height: 1.3; }
+.agenda-item .dot { width: 16px; height: 16px; border-radius: 8px; }
+.challenges { display: grid; grid-template-columns: 820px 1fr; row-gap: 34px; column-gap: 40px; margin-top: 40px; padding-left: 20px; align-items: center; }
+.challenges p { font-size: 33px; line-height: 1.35; }
+
+/* ---- title slide ---- */
+.cover { padding: 0; position: relative; }
+.cover-block { position: absolute; left: 190px; display: flex; flex-direction: row; gap: 36px; }
+.cover-block .vrule { width: 4px; }
+.cover-title { font-size: 68px; font-weight: 700; line-height: 1.15; }
+.cover-sub { font-size: 42px; color: #192940; line-height: 1.3; }
+.cover-venue { font-size: 40px; line-height: 1.3; }
+.cover-paper { font-size: 30px; line-height: 1.35; }
+.cover-authors { font-size: 26px; line-height: 1.35; color: #595959; }
+
+/* ---- figures, citations ---- */
+.figure { object-fit: contain; }
+.cite { position: absolute; left: 64px; bottom: 26px; width: 1792px; font-size: 24px; color: #000000; }
+.verdict { font-size: 40px; font-weight: 700; }
+
+/* ---- builds: click-to-reveal (style.md §5) ---- */
+.fragment { opacity: 0; transition: opacity 250ms ease-out; }
+.fragment.visible { opacity: 1; }
+
+/* ---- standalone viewer shell ---- */
+*, *::before, *::after { box-sizing: border-box; }
+p, h1, h2, h3, ul, ol, li { margin: 0; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: #F4F5F7; overflow: hidden;
+  font-family: 'Lexend', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body.qa-mode { background: #FFFFFF; }
+#deck > section {
+  width: 1920px; height: 1080px;
+  position: absolute !important; left: 50%; top: 50%;
+  transform-origin: center center;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.14);
+  overflow: hidden;
+  display: none;
+}
+body.qa-mode #deck > section { box-shadow: none; }
+#deck > section.active { display: flex; }
+#deck > section.cover.active { display: block; }
+
+code { font-family: 'Roboto Mono', monospace; background: #F2F2F2; padding: 2px 8px; border-radius: 6px; font-size: 0.88em; }
+
+.ds-table { width: 100%; border-collapse: collapse; font-size: 28px; }
+.ds-table th { font-size: 30px; font-weight: 600; padding: 14px 14px; border-bottom: 3px solid #434343; text-align: center; background: #FFFFFF; }
+.ds-table td { padding: 16px 14px; border-bottom: 1.5px solid #B7B7B7; text-align: center; vertical-align: middle; }
+.row-pill { display: inline-block; padding: 8px 18px; border-radius: 12px; border: 1.5px solid #434343; font-weight: 600; font-size: 26px; white-space: nowrap; }
+
+.badge-ok { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #6AA84F; color: #FFFFFF; font-size: 22px; font-weight: 700; vertical-align: middle; margin-right: 8px; }
+.badge-no { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: #FF0000; color: #FFFFFF; font-size: 18px; font-weight: 700; vertical-align: middle; margin-left: 6px; }
+.badge-yes { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: #6AA84F; color: #FFFFFF; font-size: 18px; font-weight: 700; vertical-align: middle; margin-left: 6px; }
+
+#hud {
+  position: fixed; right: 18px; bottom: 14px; z-index: 9999;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.92); border: 1px solid #D0D7DE;
+  padding: 6px 12px; border-radius: 999px; font-size: 14px; color: #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+body.qa-mode .badge-ok { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #6AA84F; color: #FFFFFF; font-size: 22px; font-weight: 700; vertical-align: middle; margin-right: 8px; }
+.badge-no { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: #FF0000; color: #FFFFFF; font-size: 18px; font-weight: 700; vertical-align: middle; margin-left: 6px; }
+.badge-yes { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: #6AA84F; color: #FFFFFF; font-size: 18px; font-weight: 700; vertical-align: middle; margin-left: 6px; }
+
+#hud { display: none; }
+#hud button {
+  background: none; border: 1px solid #D0D7DE; border-radius: 6px;
+  padding: 3px 9px; cursor: pointer; font-size: 13px; color: #222;
+}
+#hud button:hover { background: #F0F2F5; }
+
+#grid-overlay {
+  display: none; position: fixed; inset: 0; z-index: 10000;
+  background: rgba(244,245,247,0.97); overflow-y: auto; padding: 32px;
+}
+#grid-overlay.open { display: block; }
+#grid-items {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px; max-width: 1400px; margin: 0 auto;
+}
+.g-card { background: #fff; border: 2px solid #D0D7DE; border-radius: 10px; padding: 14px; cursor: pointer; }
+.g-card.curr { border-color: #4472C4; box-shadow: 0 0 0 3px #CFE2F3; }
+.g-card .g-num { font-size: 13px; color: #666; margin-bottom: 6px; }
+.g-card .g-title { font-size: 16px; font-weight: 600; color: #111; }
+
+@media print {
+  html, body { width: auto; height: auto; overflow: visible; background: #fff; }
+  #deck > section {
+    display: flex !important; position: relative !important;
+    left: auto !important; top: auto !important; transform: none !important;
+    box-shadow: none !important; page-break-after: always; break-after: page;
+  }
+  #deck > section.cover { display: block !important; }
+  .fragment { opacity: 1 !important; }
+  #hud, #grid-overlay { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="deck">
+
+<!-- 1. COVER -->
+<section id="cover" class="cover">
+  <div class="cover-block" style="top:190px; width:1560px;">
+    <div class="vrule"></div>
+    <div class="col" style="gap:20px;">
+      <h1 class="cover-title" style="font-size:58px;">RoboUniverse-10K × B200：仿真现状与规模化破局</h1>
+      <p class="cover-sub" style="font-size:40px;">为什么 B200 被 Isaac Sim 绑死，以及如何无痛 Scale 到 ~10,300 个环境</p>
+    </div>
+  </div>
+  <div class="cover-block" style="top:535px; width:1560px;">
+    <div class="vrule"></div>
+    <div class="col" style="gap:16px;">
+      <p class="cover-venue">技术现状调研 &amp; 1,795 份真实源码静态审计报告</p>
+      <p class="cover-paper" style="font-size:27px;">数据与引擎：<b>Einsia/RoboUniverse-10K (arXiv:2611.31002)</b> · <b>NVIDIA Isaac Lab 3.0 / Newton</b> · <b>MuJoCo</b></p>
+      <p class="cover-authors" style="font-size:24px;">对比主色：<span class="a-dark"><b>绿色 (A)</b> = 去 Kit 高并发仿真（MuJoCo CPU+EGL / Newton MJWarp）</span> · <span class="b"><b>蓝色 (B)</b> = 原生 Isaac Sim 5.1 + RTX</span> · 2026-12</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. AGENDA 1 -->
+<section id="agenda-1">
+  <h2 class="title left">Overview</h2>
+  <div class="agenda">
+    <div class="agenda-item"><div class="dot ink"></div><p>1. 现状与瓶颈：为什么 B200 跑不动原生 RoboUniverse-10K？</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">2. 1,795 份源码实测：到底多少环境能直接迁到 MuJoCo？</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">3. 架构破局与视觉评估：MuJoCo CPU vs Isaac Lab 3.0 &amp; 渲染差距</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">4. 自动化迁移管线与 B200 落地结论</p></div>
+  </div>
+</section>
+
+<!-- 3. STATUS OVERVIEW -->
+<section id="status-overview">
+  <h2 class="title">RoboUniverse-10K 现状：100% 绑定 Isaac Sim 5.1</h2>
+  <div class="row top" style="gap:44px; margin-top:20px;">
+    <div style="position:relative; width:1080px; flex-shrink:0;">
+      <img src="assets/task-taxonomy.png" class="figure" style="width:1080px; height:auto; display:block;" alt="RoboUniverse-10K task taxonomy">
+      <div class="frame-alert" style="position:absolute; left:184px; top:48px; width:712px; height:564px; border-radius:20px; pointer-events:none;"></div>
+    </div>
+    <div class="col" style="flex:1; gap:26px; padding-top:16px;">
+      <div class="node b" style="text-align:left; padding:22px 26px; font-size:32px; line-height:1.45;">
+        <b>全集规模：10,807 个独立任务</b><br>
+        • 单臂 Franka：<b>4,132</b>（4 个家族）<br>
+        • 双臂 AgileX：<b>6,675</b>（4 个家族）
+      </div>
+      <div class="node" style="text-align:left; padding:22px 26px; font-size:32px; line-height:1.45;">
+        <b>原生仿真引擎依赖实测</b><br>
+        • <span class="b"><b>Isaac Sim 5.1.0</b>：10,807 / 10,807 (100%)</span><br>
+        • Isaac Lab：<span class="alert"><b>0%</b></span> · MuJoCo：<span class="alert"><b>0%</b></span>
+      </div>
+      <div class="node" style="text-align:left; padding:22px 26px; font-size:30px; line-height:1.45;">
+        <b>每包运行形态</b><br>
+        独立脚本直起 <code>SimulationApp</code> + <code>omni.replicator</code>（RTX 光追 800×600）
+      </div>
+    </div>
+  </div>
+  <p class="cite">Liu et al. "RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments" arXiv:2611.31002 (2026).</p>
+</section>
+
+<!-- 4. METRIC REFRAME -->
+<section id="metric-reframe" style="position:relative;">
+  <h2 class="title">强算力 GPU ≠ 高仿真并发</h2>
+  <div class="col" style="gap:34px; margin-top:26px; padding:0 40px;">
+    <div class="col" style="gap:10px;">
+      <p><span class="chip">理论硬件账面</span> <span class="body">= 单张 B200 拥有 <span class="a-dark"><b>192 GB HBM3e</b></span> + 顶配 Tensor Cores</span></p>
+      <p class="muted" style="padding-left:28px;">看似单卡显存巨大，应该能起几十上百个环境？</p>
+    </div>
+    <div class="col fragment" data-fragment-index="1" style="gap:10px;">
+      <p><span class="chip">原生实际并发</span> <span class="body">= 单卡仅跑 <span class="alert"><b>4–8 个容器</b></span></span></p>
+      <p class="muted" style="padding-left:28px;">官方硬要求：每个实例吃 <span class="var"><b>18–44 GiB</b></span> VRAM + <span class="var"><b>≥8 核</b></span> CPU + 24 GB RAM</p>
+    </div>
+  </div>
+  <div class="problem fragment" data-fragment-index="2" style="left:160px; top:600px; width:1600px;">
+    <p class="problem-head center" style="font-size:44px;"><b>顶配 B200 算力</b> 被 <span class="b"><b>单进程重型仿真壳</b></span> 彻底锁死 ⇒ 训练卡反被仿真绑住空转</p>
+  </div>
+</section>
+
+<!-- 5. DESIGN GOAL -->
+<section id="design-goal">
+  <h2 class="title">B200 RL Scale 的系统设计目标</h2>
+  <div class="def" style="margin-top:44px;">
+    <p class="def-head">解耦仿真与 B200 瓶颈，最大化有效 RL 吞吐</p>
+    <p class="def-body">让 <b>B200 显存与算力专注模型训练与 Rollout 推理</b>；用<b>无 RT Cores 依赖、毫秒启动</b>的高并发仿真路径，承接 RoboUniverse-10K 核心任务池。</p>
+  </div>
+  <p class="body center fragment" data-fragment-index="1" style="margin-top:48px; font-size:38px;">
+    核心前提：拆清原生到底卡在哪，以及 <b>10,807</b> 个场景底层是否真的离不开 <span class="b">Isaac Sim</span>。
+  </p>
+</section>
+
+<!-- 6. PROBLEM 1 -->
+<section id="problem-1" style="position:relative;">
+  <h2 class="title">失败原因 1：1 容器 = 1 完整 Omniverse Kit</h2>
+  <img src="assets/harbor-evaluation.png" class="figure" style="width:100%; max-height:390px; border:1.5px solid #B7B7B7; border-radius:10px; padding:8px; background:#fff;" alt="Harbor evaluation harness">
+  <div class="row" style="gap:28px; margin-top:8px;">
+    <div class="col" style="flex:1.15; gap:14px;">
+      <p class="small"><b>单机 8×B200 原生资源账（无 GPU 向量化并行）：</b></p>
+      <div class="row" style="gap:12px; align-items:center;">
+        <span class="small" style="width:130px; flex-shrink:0;">单实例开销</span>
+        <div class="pill b" style="width:250px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:23px;">Kit + PhysX + RTX</div>
+        <div class="region" style="flex:1; height:60px; border-radius:14px; display:flex; align-items:center; padding:0 18px; font-size:24px;">18–44 GiB VRAM + ≥8 CPU 核</div>
+      </div>
+      <div class="row" style="gap:12px; align-items:center;">
+        <span class="small" style="width:130px; flex-shrink:0;">冷启动延迟</span>
+        <div class="wait" style="width:250px; flex-shrink:0; height:54px; display:flex; align-items:center; justify-content:center;">数十秒 / 容器</div>
+        <div class="region" style="flex:1; height:54px; border-radius:14px; display:flex; align-items:center; padding:0 18px; font-size:24px;">8×B200 先被宿主机 CPU 与 I/O 拖垮</div>
+      </div>
+    </div>
+    <div class="node b col" style="flex:0.85; text-align:left; padding:20px 24px; gap:10px; font-size:27px;">
+      <b>为什么原生代码改不快？</b>
+      <p style="font-size:25px; line-height:1.4;">• 10,807 份独立手写 <code>scene.py</code>，<b>0%</b> 用 Isaac Lab</p>
+      <p style="font-size:25px; line-height:1.4;">• <code>observe()</code> 每次出多路 800×600 RGB，无法关渲染</p>
+    </div>
+  </div>
+  <p class="cite">Einsia/RoboUniverse-10K Harbor evaluation harness (github.com/Einsia/RoboUniverse-10K).</p>
+  <div class="problem fragment" data-fragment-index="1" style="left:160px; top:515px; width:1600px; padding:34px 52px;">
+    <p class="problem-head"><b>Problem 1：重壳耦合，未做向量化并行</b></p>
+    <ul>
+      <li>每条轨迹都要单独喂一个完整的 Omniverse Kit 进程，显存和 CPU 极快见顶</li>
+      <li>即便在单卡内硬改 <code>GridCloner</code> 复制多场景，带 RTX 相机也很难超过 <b>16–32 路</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. PROBLEM 2 -->
+<section id="problem-2" style="position:relative;">
+  <h2 class="title">失败原因 2：B200 缺少硬件 RT Cores 错配</h2>
+  <div class="col" style="gap:28px; margin-top:10px;">
+    <!-- Row B -->
+    <div class="row" style="gap:36px;">
+      <div class="col" style="width:940px; gap:8px;">
+        <div class="row" style="gap:16px;">
+          <div class="dot b"></div>
+          <span class="label-xl b" style="font-size:54px;">Isaac Sim 5.1 RTX</span>
+        </div>
+        <p class="body" style="font-size:32px; padding-left:36px;"><b>强依赖硬件 RT Cores</b>（官方仅支持 L40S / RTX 5090 / PRO 6000）</p>
+        <p class="muted" style="font-size:26px; padding-left:36px;">任务硬编码 <code>RayTracedLighting</code> + <code>DLAA</code>，无 RT 核报错或极低效</p>
+      </div>
+      <div class="vrule"></div>
+      <div class="col" style="flex:1; gap:10px;">
+        <p class="small b"><b>RTX 光追管线特征（B200 缺失对应硬件核）</b></p>
+        <div class="toks">
+          <div class="tok" style="width:96px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px;">BVH</div>
+          <div class="tok" style="width:96px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px;">Ray</div>
+          <div class="tok" style="width:96px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px;">DLAA</div>
+          <div class="tok" style="width:96px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px;">Kit</div>
+        </div>
+      </div>
+    </div>
+    <div class="hrule"></div>
+    <!-- Row A -->
+    <div class="row" style="gap:36px;">
+      <div class="col" style="width:940px; gap:8px;">
+        <div class="row" style="gap:16px;">
+          <div class="dot"></div>
+          <span class="label-xl a-dark" style="font-size:54px;">NVIDIA B200 计算卡</span>
+        </div>
+        <p class="body" style="font-size:32px; padding-left:36px;"><b>顶级 HBM3e 带宽 + CUDA/Tensor 算力，但无 RT Cores</b></p>
+        <p class="muted" style="font-size:26px; padding-left:36px;">与 H100 / A100 同属纯计算数据中心卡，天然适配 CUDA/Warp &amp; EGL</p>
+      </div>
+      <div class="vrule"></div>
+      <div class="col" style="flex:1; gap:10px;">
+        <p class="small a-dark"><b>B200 优势路径（纯 CUDA / Warp / 光栅化）</b></p>
+        <div class="pill" style="width:100%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:26px;">Massive CUDA + 192 GB HBM3e</div>
+      </div>
+    </div>
+    <!-- Compatibility strip -->
+    <div class="row" style="gap:18px; margin-top:4px;">
+      <div class="node region grow" style="font-size:25px;">Isaac Sim RTX <span class="badge-no">✕</span></div>
+      <div class="node region grow" style="font-size:25px;">Isaac Lab 3.0 <code>newton_optix</code> <span class="badge-no">✕</span></div>
+      <div class="node a grow" style="font-size:25px;">Isaac Lab 3.0 <code>newton_warp</code> <span class="badge-yes">✓</span></div>
+      <div class="node a grow" style="font-size:25px;">MuJoCo CPU + EGL <span class="badge-yes">✓</span></div>
+    </div>
+  </div>
+  <div class="problem fragment" data-fragment-index="1" style="left:160px; top:595px; width:1600px; padding:34px 52px;">
+    <p class="problem-head"><b>Problem 2：硬件与渲染后端双错配</b></p>
+    <ul>
+      <li>在 B200 上死磕原生 Isaac Sim 5.1 永远无法无痛 Scale</li>
+      <li>必须切到<b>不依赖 RT Cores</b> 的去 Kit 后端（MuJoCo EGL 或 Isaac Lab 3.0 <code>newton_warp</code>）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. AGENDA 2 -->
+<section id="agenda-2">
+  <h2 class="title left">Overview</h2>
+  <div class="agenda">
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">1. 现状与瓶颈：为什么 B200 跑不动原生 RoboUniverse-10K？</p></div>
+    <div class="agenda-item"><div class="dot ink"></div><p>2. 1,795 份源码实测：到底多少环境能直接迁到 MuJoCo？</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">3. 架构破局与视觉评估：MuJoCo CPU vs Isaac Lab 3.0 &amp; 渲染差距</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">4. 自动化迁移管线与 B200 落地结论</p></div>
+  </div>
+</section>
+
+<!-- 9. AUDIT HEADLINE -->
+<section id="audit-headline">
+  <h2 class="title">源码实测：~95%–96% 物理层可直接迁 MuJoCo</h2>
+  <p class="lead" style="font-size:35px;">HTTP Range 实时扫描 <b>1,795 / 10,807</b> 份真实源码（0 报错；含 Heldout-500 全量 500/500 普查）</p>
+  <div class="col" style="gap:16px; margin-top:12px;">
+    <!-- Pure HTML/CSS stacked bar -->
+    <div style="position:relative; width:100%; padding:14px;">
+      <div class="row" style="gap:0; width:100%; height:96px; border-radius:14px; overflow:hidden; border:2px solid #434343;">
+        <div style="width:72.0%; height:100%; background:#6AA84F; color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700;">A. 纯刚体 72.0% (~7,780)</div>
+        <div style="width:24.3%; height:100%; background:#38761D; color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700;">B. 关节/链 24.3% (~2,624)</div>
+        <div style="width:3.7%; height:100%; background:#FF0000;"></div>
+      </div>
+      <div class="frame-alert" style="position:absolute; left:6px; top:6px; width:95.4%; height:112px; border-radius:16px; pointer-events:none;"></div>
+    </div>
+    <p class="verdict center" style="font-size:36px;">
+      <span class="a-dark">可直接迁 MuJoCo (A + B)：~10,285 – 10,403 / 10,807（95.2% – 96.3%）</span>
+    </p>
+    <p class="muted center" style="font-size:26px;">
+      Heldout-500 精确普查：<b>443 / 500 (88.6%)</b> · <span class="alert"><b>红框外硬阻塞 (C/D/E)：仅 ~3.7%–4.8%</b></span>
+    </p>
+  </div>
+  <div class="row fragment" data-fragment-index="1" style="gap:28px; margin-top:18px; align-items:stretch;">
+    <div class="node a col" style="flex:1; padding:26px 24px; text-align:left; gap:12px;">
+      <p style="font-size:34px;"><b>100% 统一动作空间</b></p>
+      <p class="small"><b>1,795 / 1,795</b> 全部是 <code>joint_position_target</code>，直接对应 MuJoCo <code>&lt;position&gt;</code> 驱动器</p>
+    </div>
+    <div class="node a col" style="flex:1; padding:26px 24px; text-align:left; gap:12px;">
+      <p style="font-size:34px;"><b>98% 纯代码生成几何</b></p>
+      <p class="small">仅 <b>36 / 1,795 (2.0%)</b> 含本地 3D Mesh；其余全是 <code>pxr</code> 原语 + 标准 Franka / Piper</p>
+    </div>
+    <div class="node a col" style="flex:1; padding:26px 24px; text-align:left; gap:12px;">
+      <p style="font-size:34px;"><b>极少特殊物理约束</b></p>
+      <p class="small">仅 <b>2 / 1,795</b> 含吸盘 <code>SurfaceGripper</code>，几乎无“奇技淫巧” API</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. AUDIT TABLE -->
+<section id="audit-table">
+  <h2 class="title">全量 10,807 环境四梯队 Scale 归档表</h2>
+  <table class="ds-table" style="margin-top:10px;">
+    <thead>
+      <tr>
+        <th style="width:270px;">物理梯队</th>
+        <th>Franka (4,132)</th>
+        <th>AgileX (6,675)</th>
+        <th>全集推算 (10,807)</th>
+        <th style="width:450px;">MuJoCo / B200 结论</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="row-pill" style="background:#D9EAD3; color:#38761D;">A. 纯刚体</span></td>
+        <td>~2,251 (54.5%)</td>
+        <td>~5,529 (82.8%)</td>
+        <td class="a-dark"><b>~7,780 (72.0%)</b></td>
+        <td style="text-align:left;">仅 RigidBody + FixedJoint；<b>直接可迁、最稳</b></td>
+      </tr>
+      <tr>
+        <td><span class="row-pill" style="background:#E8F5E9; color:#38761D;">B. 刚体 + 关节 / 链</span></td>
+        <td>~1,544 (37.4%)</td>
+        <td>~1,079 (16.2%)</td>
+        <td class="a-dark"><b>~2,624 (24.3%)</b></td>
+        <td style="text-align:left;">1:1 映射 MJCF <code>hinge/slide/ball</code>，需校 PD</td>
+      </tr>
+      <tr>
+        <td><span class="row-pill" style="background:#FFF2CC; color:#7F6000;">C. 布料 / 粒子流体</span></td>
+        <td>~287 (7.0%)</td>
+        <td>~67–186* (1.0–2.8%)</td>
+        <td style="color:#B45F06;"><b>~355–473 (3.3–4.4%)</b></td>
+        <td style="text-align:left;">PhysX <code>ParticleCloth/System</code> 阻塞，<b>过滤隔离</b></td>
+      </tr>
+      <tr>
+        <td><span class="row-pill" style="background:#F4CCCC; color:#CC0000;">D/E. FEM 软体 / 吸盘</span></td>
+        <td>~50 (1.2%)</td>
+        <td>0 (0.0%)</td>
+        <td class="alert"><b>~50 (0.5%)</b></td>
+        <td style="text-align:left;">FEM 面团 / <code>SurfaceGripper</code> 硬阻塞，<b>直接放弃</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="takeaway" style="margin-top:14px; font-size:31px;">
+    两种口径（AgileX 无偏随机 vs Heldout 家族最保守上限）一致：全集可直接迁 <span class="a-dark"><b>~10,285 – 10,403（95.2%–96.3%）</b></span>
+  </p>
+  <p class="muted center" style="font-size:26px;">* AgileX 随机 500 样本仅 3 个阻塞 (~67)；若按 Heldout 柔性家族 37.2% 阻塞率套用其全类 500 任务，保守上限约 186 个。</p>
+</section>
+
+<!-- 11. AUDIT SURPRISE -->
+<section id="audit-surprise">
+  <h2 class="title long">反直觉实测：看似软体多可迁，硬阻塞高度集中</h2>
+  <div class="row top" style="gap:44px; margin-top:20px; align-items:stretch;">
+    <div class="col" style="flex:1; gap:18px;">
+      <p class="qchip" style="background:#D9EAD3; color:#38761D; border:2px solid #6AA84F; font-weight:700;">意外高可迁（全量 / 分层实测）</p>
+      <div class="node a col" style="flex:1; text-align:left; padding:26px 30px; gap:18px; font-size:30px; line-height:1.45; justify-content:flex-start;">
+        <p>• <code>cable_routing</code> (63/63)：<span class="a-dark"><b>100.0%</b></span><br><span class="small muted">全用 <code>SphericalJoint</code> 球铰链刚体链，0 软体</span></p>
+        <p>• <code>pour_transfer</code> (126/137)：<span class="a-dark"><b>92.0%</b></span><br><span class="small muted">绝大多数倒离散刚体糖果/块，仅 10 个用流体</span></p>
+        <p>• <code>stir_mix</code> (59/65)：<span class="a-dark"><b>90.8%</b></span> · <code>wipe_clean</code>：<span class="a-dark"><b>86.0%</b></span></p>
+        <p>• AgileX 三大非柔性家族（6,175 个）：<br><span class="small muted">Heldout 实测 <b>222 / 222 (100%)</b> 零硬阻塞</span></p>
+      </div>
+    </div>
+    <div class="col" style="flex:1; gap:18px;">
+      <p class="qchip" style="background:#F4CCCC; color:#CC0000; border:2px solid #FF0000; font-weight:700;">硬阻塞重灾区（直接 AST 过滤）</p>
+      <div class="node col" style="flex:1; background:#FFF8F8; border:2px solid #CC0000; text-align:left; padding:26px 30px; gap:18px; font-size:30px; line-height:1.45; justify-content:flex-start;">
+        <p>• <code>dough_deformation</code> (54)：仅 <span class="alert"><b>1.9%</b></span> 可迁<br><span class="small muted">38 个 PhysX FEM 软体 + 14 个粒子，直接舍弃</span></p>
+        <p>• <code>fold_spread</code> (63)：仅 <span class="alert"><b>14.3%</b></span> 可迁<br><span class="small muted">54 / 63 调用了 PhysX <code>ParticleCloth</code></span></p>
+        <p>• <code>sweep</code> (84)：<span class="alert"><b>53.6%</b></span> 可迁<br><span class="small muted">一半是刚体碎屑，另一半 39 个用粒子系统</span></p>
+        <p>• AgileX <code>Co-Deformable</code> (500)：<br><span class="small muted">Heldout 实测 <b>29 / 78 (37.2%)</b> 布料/流体阻塞</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. AGENDA 3 -->
+<section id="agenda-3">
+  <h2 class="title left">Overview</h2>
+  <div class="agenda">
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">1. 现状与瓶颈：为什么 B200 跑不动原生 RoboUniverse-10K？</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">2. 1,795 份源码实测：到底多少环境能直接迁到 MuJoCo？</p></div>
+    <div class="agenda-item"><div class="dot ink"></div><p>3. 架构破局与视觉评估：MuJoCo CPU vs Isaac Lab 3.0 &amp; 渲染差距</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">4. 自动化迁移管线与 B200 落地结论</p></div>
+  </div>
+</section>
+
+<!-- 13. TWO PATHS -->
+<section id="two-paths">
+  <h2 class="title">B200 破局双架构：按 RL 采样形态选型</h2>
+  <div class="row top" style="gap:40px; margin-top:16px; align-items:stretch;">
+    <div class="node a col" style="flex:1; text-align:left; padding:30px 32px; gap:18px; justify-content:flex-start;">
+      <p style="font-size:36px;"><b>路线 1：MuJoCo CPU 进程池 + EGL</b></p>
+      <p class="small a-dark"><b>★ 异构多任务混合 Rollout 主推</b></p>
+      <p class="small" style="line-height:1.5;">
+        • <b>适配形态</b>：单 Batch 同时混跑几百个不同任务场景<br>
+        • <b>节点吞吐</b>：8×B200 宿主机 128–224 核 CPU 轻松起 <b>200–500+ 并发</b>，毫秒冷启动<br>
+        • <b>渲染与显存</b>：无头 EGL 光栅化（<b>0 RT Cores 依赖</b>），释放 <b>95%+ B200 算力</b>给训练与 SGLang 推理
+      </p>
+    </div>
+    <div class="node a col" style="flex:1; background:#F0F7EC; text-align:left; padding:30px 32px; gap:18px; justify-content:flex-start;">
+      <p style="font-size:36px;"><b>路线 2：Isaac Lab 3.0 (Newton + MJWarp)</b></p>
+      <p class="small a-dark"><b>★ 同任务超大 Batch（GRPO / PPO）主推</b></p>
+      <p class="small" style="line-height:1.5;">
+        • <b>适配形态</b>：单任务同时采样 <span class="var"><b>G = 64–512</b></span> 条轨迹或 VLA 策略控制<br>
+        • <b>核心突破</b>：<b>彻底去 Kit 化</b>，<code>physics=newton_mjwarp</code> 吃满 B200 HBM 带宽，单卡可开数千并行环境<br>
+        • <b>避坑要点</b>：<span class="alert"><b>严禁用 <code>newton_optix</code></b></span>（需 RT 核），必须配 CUDA 原生 <code>renderer=newton_warp</code>
+      </p>
+    </div>
+  </div>
+  <p class="takeaway fragment" data-fragment-index="1" style="margin-top:20px; font-size:30px;">
+    选型一句话：<b>异构多任务</b>选 <span class="a-dark"><b>MuJoCo CPU + EGL</b></span>；<b>同任务大 Batch</b> 选 <span class="a-dark"><b>Isaac Lab 3.0 (MJWarp + newton_warp)</b></span>
+  </p>
+</section>
+
+<!-- 14. CHALLENGES LIST -->
+<section id="challenges-list">
+  <h2 class="title">USD → MuJoCo Scale - Design Challenges</h2>
+  <div class="challenges">
+    <p>1. 10,300 个异构 USD 场景怎么批量转换与质检？</p>
+    <p class="a-dark"><span class="badge-ok">✓</span> 通用 <code>pxr → MJCF</code> 转译 + 自带参考轨迹回放</p>
+    <p>2. MuJoCo 渲染图与原 Isaac Sim RTX 差距大吗？</p>
+    <p class="a-dark"><span class="badge-ok">✓</span> Coding Agent 几乎无损；VLA 靠轻量 DR 对齐</p>
+    <p>3. 精密装配 / 摩擦误差会不会污染 RL 训练集？</p>
+    <p class="a-dark"><span class="badge-ok">✓</span> 自带 <code>verify.py</code> 硬门禁，洗出 7,800–8,800+ 净池</p>
+  </div>
+  <p class="takeaway" style="margin-top:56px; font-size:27px;">
+    天然工程红利：每个 RoboUniverse-10K 任务包自带 <code>reference_controller.py</code> 与 <code>verify.py</code>，天然构成自动化迁移回归门禁
+  </p>
+</section>
+
+<!-- 15. RENDERING GAP -->
+<section id="rendering-gap">
+  <h2 class="title long">渲染评估：VLM 在 MuJoCo 里看到的图差多少？</h2>
+  <p class="lead">原图本就是简洁程序化几何 + <code>UsdPreviewSurface</code>，并非电影级写实画面</p>
+  <table class="ds-table" style="font-size:26px;">
+    <thead>
+      <tr>
+        <th style="width:350px;">视觉维度</th>
+        <th>原版 Isaac Sim 5.1 (RTX)</th>
+        <th>MuJoCo (无头 EGL 光栅化)</th>
+        <th style="width:170px;">差距评估</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>几何轮廓 / 颜色 / UV</b></td>
+        <td>清晰、准确</td>
+        <td><b>基本一致</b>（开 4x MSAA 边缘干净）</td>
+        <td class="a-dark"><b>极小</b></td>
+      </tr>
+      <tr>
+        <td><b>软阴影 / 落地感 (AO)</b></td>
+        <td>软阴影 + 环境光遮蔽</td>
+        <td>Shadow Map 硬阴影，单视角略“发飘”</td>
+        <td style="color:#B45F06;"><b>中等</b></td>
+      </tr>
+      <tr>
+        <td><b>透明玻璃 / 金属反射</b></td>
+        <td>真实光追折射与高光</td>
+        <td>Alpha 半透明 + 近似高光，金属偏哑光</td>
+        <td class="alert"><b>较大</b></td>
+      </tr>
+      <tr>
+        <td><b>曝光与色彩一致性</b></td>
+        <td>USD 物理光照 + Tone-mapping</td>
+        <td>直搬 <code>UsdLux</code> 易偏暗，加统一 3 点光修平</td>
+        <td class="a-dark"><b>可修平</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="row fragment" data-fragment-index="1" style="gap:32px; margin-top:8px; align-items:stretch;">
+    <div class="node a" style="flex:1; text-align:left; padding:20px 26px; font-size:28px; line-height:1.45;">
+      <b>Embodied Coding Agent（原论文范式）→ <span class="a-dark">几乎无影响</span></b> <span class="badge-yes">✓</span><br>
+      瓶颈在 3D 运动学与接触控制；多视角 + 腕部相机即可消除无 AO 深度歧义（且论文模型可直接 Zero-shot 迁至 MuJoCo 底层的 LIBERO / RoboCasa）
+    </div>
+    <div class="node n" style="flex:0.85; text-align:left; padding:20px 26px; font-size:28px; line-height:1.45;">
+      <b>端到端像素级 VLA → 有视觉 Gap，但可治</b><br>
+      MuJoCo 内加轻量光照/纹理 Domain Randomization + 5% 真机/RTX Co-training 即可拉平
+    </div>
+  </div>
+</section>
+
+<!-- 16. MIGRATION PIPELINE -->
+<section id="migration-pipeline">
+  <h2 class="title">自动化迁移流水线与务实产出预估</h2>
+  <div class="row" style="gap:18px; margin-top:24px; align-items:stretch;">
+    <div class="node b col" style="flex:0.95; padding:24px 16px; gap:10px; justify-content:center;">
+      <p style="font-size:32px;"><b>1. 原始任务池</b></p>
+      <p class="small"><b>10,807</b> 个 Isaac 包</p>
+    </div>
+    <p style="align-self:center; font-size:38px;">→</p>
+    <div class="node n col" style="flex:1.1; padding:24px 16px; gap:10px; justify-content:center;">
+      <p style="font-size:32px;"><b>2. AST 静态过滤</b></p>
+      <p class="small">剔除 FEM/Cloth/Particle<br>留 <b>~10,300 (95%+)</b></p>
+    </div>
+    <p style="align-self:center; font-size:38px;">→</p>
+    <div class="node n col" style="flex:1.1; padding:24px 16px; gap:10px; justify-content:center;">
+      <p style="font-size:32px;"><b>3. 离线 pxr → MJCF</b></p>
+      <p class="small">98% 纯代码几何导出<br>+ 标准 Franka / Piper</p>
+    </div>
+    <p style="align-self:center; font-size:38px;">→</p>
+    <div class="node a col" style="flex:1.25; padding:24px 16px; gap:10px; justify-content:center;">
+      <p style="font-size:32px;"><b>4. Oracle 自动门禁</b></p>
+      <p class="small">回放 <code>reference_controller</code><br>通过 <code>verify.py</code> 即入库</p>
+    </div>
+  </div>
+  <div class="col fragment" data-fragment-index="1" style="gap:24px; margin-top:28px;">
+    <div class="row" style="gap:32px; align-items:stretch;">
+      <div class="node a" style="flex:1; text-align:left; padding:26px 32px; font-size:30px; line-height:1.45;">
+        <b>纯刚体池 (~7,780)</b> × 首轮自动回放通过率 <b>80%–90%</b><br>
+        ⇒ 预计直接入库：<span class="a-dark" style="font-size:36px;"><b>~6,200 – 7,000 个</b></span>
+      </div>
+      <div class="node a" style="flex:1; text-align:left; padding:26px 32px; font-size:30px; line-height:1.45;">
+        <b>关节 / 装配 / 链 (~2,624)</b> × 首轮自动通过率 <b>60%–75%</b><br>
+        ⇒ 预计直接入库：<span class="a-dark" style="font-size:36px;"><b>~1,600 – 1,950 个</b></span>
+      </div>
+    </div>
+    <p class="takeaway" style="font-weight:700; font-size:30px;">
+      无需人工逐个修场景：首轮全自动预计产出 <span class="a-dark">7,800 – 8,800+</span> 个零 Isaac 依赖、B200 可无限 Scale 的 RL 环境
+    </p>
+  </div>
+</section>
+
+<!-- 17. AGENDA 4 -->
+<section id="agenda-4">
+  <h2 class="title left">Overview</h2>
+  <div class="agenda">
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">1. 现状与瓶颈：为什么 B200 跑不动原生 RoboUniverse-10K？</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">2. 1,795 份源码实测：到底多少环境能直接迁到 MuJoCo？</p></div>
+    <div class="agenda-item"><div class="dot dim"></div><p class="dim">3. 架构破局与视觉评估：MuJoCo CPU vs Isaac Lab 3.0 &amp; 渲染差距</p></div>
+    <div class="agenda-item"><div class="dot ink"></div><p>4. 自动化迁移管线与 B200 落地结论</p></div>
+  </div>
+</section>
+
+<!-- 18. CONCLUSION -->
+<section id="conclusion">
+  <h2 class="title">Conclusion</h2>
+  <ul class="bullets" style="display:flex; flex-direction:column; gap:30px; margin-top:24px; padding-left:44px; font-size:36px; line-height:1.45;">
+    <li><b>现状诊断</b>：原生 RoboUniverse-10K <span class="b"><b>100% 绑死 Isaac Sim 5.1 单容器 + RTX</b></span>，与无 RT Cores 的 B200 硬件双错配，单卡仅 4–8 路。</li>
+    <li><b>实测红利</b>：1,795 份源码审计证实 <span class="a-dark"><b>95.2%–96.3%（~10,300 个）</b></span> 无硬物理阻塞，100% 统一 <code>joint_position_target</code>，98% 纯代码几何。</li>
+    <li><b>B200 破局</b>：异构多任务主推 <span class="a-dark"><b>MuJoCo CPU + EGL</b></span>（释放 95%+ B200 算力）；同任务大 Batch 选 <span class="a-dark"><b>Isaac Lab 3.0 (<code>newton_mjwarp</code> + <code>newton_warp</code>)</b></span>。</li>
+    <li><b>下一步 PoC</b>：抽 10 个跨类别样本跑通 <code>pxr → MJCF</code> + <code>reference_controller</code> 回放，1 天内拿到真实通过率与单节点 FPS 基准。</li>
+  </ul>
+</section>
+
+</main>
+
+<div id="hud">
+  <button id="btn-prev" title="上一页 (←)">←</button>
+  <span id="counter">1 / 18</span>
+  <button id="btn-next" title="下一页 (→ / Space)">→</button>
+  <button id="btn-grid" title="总览目录 (G)">目录</button>
+  <button id="btn-fs" title="全屏 (F)">全屏</button>
+</div>
+
+<div id="grid-overlay">
+  <div style="display:flex; justify-content:space-between; align-items:center; max-width:1400px; margin:0 auto 20px;">
+    <h3 style="font-size:24px;">幻灯片总览（点击跳转）</h3>
+    <button id="btn-close-grid" style="padding:8px 16px; border-radius:8px; border:1px solid #ccc; background:#fff; cursor:pointer; font-size:15px;">关闭 (Esc)</button>
+  </div>
+  <div id="grid-items"></div>
+</div>
+
+<script>
+(function() {
+  const sections = Array.from(document.querySelectorAll('#deck > section'));
+  const counter = document.getElementById('counter');
+  const gridOverlay = document.getElementById('grid-overlay');
+  const gridItems = document.getElementById('grid-items');
+  let cur = 0;
+
+  const params = new URLSearchParams(window.location.search);
+  const showAll = params.get('showAll') === '1';
+  const qaMode = params.get('qa') === '1';
+  if (qaMode) document.body.classList.add('qa-mode');
+
+  if (params.has('slide')) {
+    const idx = parseInt(params.get('slide'), 10);
+    if (!Number.isNaN(idx) && idx >= 1 && idx <= sections.length) cur = idx - 1;
+  }
+
+  function fitScale() {
+    if (qaMode) {
+      sections.forEach(sec => {
+        sec.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+      return;
+    }
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.985;
+    sections.forEach(sec => {
+      sec.style.transform = `translate(-50%, -50%) scale(${s})`;
+    });
+  }
+
+  function getFragments(sec) {
+    return Array.from(sec.querySelectorAll('.fragment'));
+  }
+
+  function renderSlide(idx, revealAllOnSlide) {
+    cur = Math.max(0, Math.min(sections.length - 1, idx));
+    sections.forEach((s, i) => {
+      s.classList.toggle('active', i === cur);
+    });
+    if (showAll || revealAllOnSlide) {
+      getFragments(sections[cur]).forEach(f => f.classList.add('visible'));
+    }
+    counter.textContent = `${cur + 1} / ${sections.length}`;
+  }
+
+  function next() {
+    const frags = getFragments(sections[cur]);
+    const hidden = frags.filter(f => !f.classList.contains('visible'));
+    if (hidden.length > 0) {
+      const nextIdx = hidden[0].getAttribute('data-fragment-index');
+      if (nextIdx !== null) {
+        hidden.filter(f => f.getAttribute('data-fragment-index') === nextIdx)
+              .forEach(f => f.classList.add('visible'));
+      } else {
+        hidden[0].classList.add('visible');
+      }
+      return;
+    }
+    if (cur < sections.length - 1) {
+      getFragments(sections[cur + 1]).forEach(f => f.classList.remove('visible'));
+      renderSlide(cur + 1, false);
+    }
+  }
+
+  function prev() {
+    const frags = getFragments(sections[cur]);
+    const shown = frags.filter(f => f.classList.contains('visible'));
+    if (shown.length > 0 && !showAll) {
+      const last = shown[shown.length - 1];
+      const lastIdx = last.getAttribute('data-fragment-index');
+      if (lastIdx !== null) {
+        shown.filter(f => f.getAttribute('data-fragment-index') === lastIdx)
+             .forEach(f => f.classList.remove('visible'));
+      } else {
+        last.classList.remove('visible');
+      }
+      return;
+    }
+    if (cur > 0) {
+      renderSlide(cur - 1, true);
+    }
+  }
+
+  function toggleGrid() {
+    const open = gridOverlay.classList.toggle('open');
+    if (open) {
+      gridItems.innerHTML = '';
+      sections.forEach((sec, i) => {
+        const titleEl = sec.querySelector('h1, h2');
+        const titleText = titleEl ? titleEl.textContent.trim() : sec.id;
+        const card = document.createElement('div');
+        card.className = 'g-card' + (i === cur ? ' curr' : '');
+        card.innerHTML = `<div class="g-num">第 ${i+1} 页</div><div class="g-title">${titleText}</div>`;
+        card.onclick = () => {
+          gridOverlay.classList.remove('open');
+          renderSlide(i, true);
+        };
+        gridItems.appendChild(card);
+      });
+    }
+  }
+
+  document.getElementById('btn-prev').onclick = prev;
+  document.getElementById('btn-next').onclick = next;
+  document.getElementById('btn-grid').onclick = toggleGrid;
+  document.getElementById('btn-close-grid').onclick = toggleGrid;
+  document.getElementById('btn-fs').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); next();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); prev();
+    } else if (e.key === 'g' || e.key === 'G') {
+      toggleGrid();
+    } else if (e.key === 'f' || e.key === 'F') {
+      document.getElementById('btn-fs').click();
+    } else if (e.key === 'Escape') {
+      gridOverlay.classList.remove('open');
+    }
+  });
+
+  window.addEventListener('resize', fitScale);
+  fitScale();
+  renderSlide(cur, showAll);
+})();
+</script>
+</body>
+</html>

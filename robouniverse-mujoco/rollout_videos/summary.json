@@ -1,0 +1,241 @@
+[
+  {
+    "case": "001808_lid_cover",
+    "embodiment": "franka_panda",
+    "verdict": {
+      "verdict": "failure",
+      "success": false,
+      "thresholds": {
+        "final_window_s": 0.5,
+        "max_sample_gap_s": 0.05,
+        "rim_height_error_m": 0.012,
+        "max_tilt_deg": 12.0,
+        "edge_cover_allowance_m": 0.004,
+        "max_final_speed_m_s": 0.04,
+        "max_final_spin_rad_s": 0.5,
+        "released_hand_clearance_m": 0.1,
+        "hand_contact_force_N": 0.25,
+        "support_force_N": 0.15,
+        "meaningful_motion_m": 0.08,
+        "max_step_speed_m_s": 3.0
+      },
+      "conditions": {
+        "start_unsolved": true,
+        "meaningful_lid_movement": true,
+        "measured_hand_lid_interaction": true,
+        "covers_opening_after_release": false,
+        "released": true,
+        "settled": true,
+        "pot_support_contact": false,
+        "motion_continuity": true
+      },
+      "reasons": [
+        "Unmet conditions: covers_opening_after_release, pot_support_contact"
+      ],
+      "limitations": [
+        "State/contact evidence does not prove absence of every collision or every possible external intervention. Source/stage audit and visual review are recorded separately."
+      ],
+      "measurements": {
+        "final_radial_offset_m": 0.3560277950292105,
+        "final_rim_height_error_m": -0.12499908635972178,
+        "final_tilt_deg": 1.7203062292734435e-05,
+        "max_lid_displacement_m": 0.17883305761067722,
+        "max_hand_lid_force_N": 15.096541492809045,
+        "final_window_mean_pot_support_N": 0.0,
+        "final_window_duration_s": 0.5,
+        "max_sample_gap_s": 0.008333333333334636,
+        "max_lid_speed_m_s": 1.8352345687109337
+      }
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001808_lid_cover.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001808_lid_cover.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001808_lid_cover_storyboard.png",
+      "num_frames": "241"
+    }
+  },
+  {
+    "case": "002760_drawer_slide",
+    "embodiment": "franka_panda",
+    "verdict": {
+      "verdict": "success",
+      "success": true,
+      "reasons": [
+        "The initially open top drawer was physically pushed closed and remains closed with the hand clear."
+      ],
+      "measured": {
+        "initial_opening_m": 0.34,
+        "final_opening_m": 0.0013164552373275446,
+        "closure_m": 0.3386835447626725,
+        "duration_s": 14.666666666666666,
+        "max_transverse_error_m": 0.0,
+        "max_slide_rotation_rad": 0.0,
+        "motion_velocity_residual_max_m": 0.0004236570992782213,
+        "robot_to_drawer_contact_samples": 16,
+        "interaction_impulse_Ns": 0.4794078979819819,
+        "terminal_window_s": 0.40000000000000036,
+        "terminal_max_opening_m": 0.0013164552373275446,
+        "terminal_max_speed_m_s": 0.00012690318008942182,
+        "terminal_min_front_clearance_m": 0.04582314859204972
+      },
+      "thresholds": {
+        "initial_open_min_m": 0.12,
+        "closed_max_gap_m": 0.018,
+        "meaningful_closure_min_m": 0.08,
+        "settled_speed_max_m_s": 0.03,
+        "released_clearance_min_m": 0.008,
+        "terminal_window_s": 0.4,
+        "max_boundary_gap_s": 0.11,
+        "max_physics_gap_s": 0.051,
+        "interaction_force_min_N": 0.1,
+        "interaction_impulse_min_Ns": 0.008,
+        "slide_transverse_error_max_m": 0.006,
+        "slide_rotation_error_max_rad": 0.025,
+        "limit_allowance_m": 0.005
+      },
+      "evidence_integrity": {
+        "passive_target_joint": true,
+        "dynamic_drawer": true,
+        "authored_task_joint_count": 1,
+        "source_hashes_checked": [
+          "env_backend.py",
+          "scene_builder.py",
+          "scene_constants.py",
+          "reference_controller.py",
+          "verify.py",
+          "env_worker.py"
+        ]
+      },
+      "limits": [
+        "Measured contact and stage/source audits support a physical push; they do not prove absence of every interpenetration.",
+        "Visual fidelity and camera usefulness require image inspection; they are not task predicates."
+      ]
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/002760_drawer_slide.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/002760_drawer_slide.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/002760_drawer_slide_storyboard.png",
+      "num_frames": "221"
+    }
+  },
+  {
+    "case": "003881_pick_place",
+    "embodiment": "franka_panda",
+    "verdict": {
+      "verdict": "success",
+      "success": true,
+      "conditions": {
+        "no_unexplained_target_jumps": true,
+        "starts_inside_landfill_bin": true,
+        "on_tabletop": true,
+        "outside_bin": true,
+        "released": true,
+        "settled": true,
+        "physical_robot_interaction": true
+      },
+      "thresholds": {
+        "support_height_tolerance_m": 0.009,
+        "table_center_tolerance_m": 0.004,
+        "tail_window_s": 0.6,
+        "max_tail_gap_s": 0.1,
+        "release_hand_force_max_N": 0.025,
+        "table_support_force_min_N": 0.08,
+        "settled_speed_max_m_s": 0.06,
+        "settled_angular_speed_max_rad_s": 0.8,
+        "initial_cavity_margin_m": 0.008,
+        "motion_contact_min_N": 0.03,
+        "motion_step_slack_m": 0.004
+      },
+      "reasons": [
+        "The carton was physically removed from the bin and released onto the tabletop"
+      ],
+      "limitations": [
+        "Task geometry and measured contacts establish placement and release; they do not certify photorealism or absence of every robot/environment collision.",
+        "Source audit covers exported author sources and stage, not arbitrary unrecorded runtime tampering."
+      ],
+      "source_audit": [],
+      "measurements": {
+        "initial_position_m": [
+          0.43001668401652,
+          0.26991926359547036,
+          0.7837676914384567
+        ],
+        "final_position_m": [
+          0.45442975944541436,
+          0.03775243171122979,
+          0.7718933529172947
+        ],
+        "final_bottom_z_m": 0.7398385281868598,
+        "tail_covered_s": 0.6000000000000014,
+        "tail_table_force_min_N": 0.4414499999996449,
+        "tail_finger_force_max_N": 0.0,
+        "max_finger_contact_N": 38.025930538544365,
+        "max_box_z_m": 1.0184261881910661
+      },
+      "interaction_chain": "robot-carton"
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003881_pick_place.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003881_pick_place.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/003881_pick_place_storyboard.png",
+      "num_frames": "282"
+    }
+  },
+  {
+    "case": "agx8000__ep_41685791e35cf3a88779",
+    "embodiment": "dual_agilex_piper",
+    "verdict": {
+      "verdict": "failure",
+      "conditions": {
+        "not_presolved": true,
+        "assembly_changed": true,
+        "physical_hand_contact_observed": true,
+        "final_arrangement": false,
+        "released": true,
+        "settled": true
+      },
+      "thresholds": {
+        "cube_side_m": 0.044,
+        "surface_z_m": 0.76,
+        "pair_gap_m": [
+          -0.003,
+          0.008
+        ],
+        "transverse_m": 0.01,
+        "support_z_error_m": 0.004,
+        "final_window_s": 0.6,
+        "max_sample_gap_s": 0.15,
+        "release_hand_clearance_m": 0.075,
+        "max_final_speed_m_s": 0.025,
+        "meaningful_motion_m": 0.035,
+        "contact_N": 0.02
+      },
+      "reasons": [
+        "final_arrangement"
+      ],
+      "measurements": {
+        "final_gap_m": 0.0012179196770099945,
+        "final_transverse_m": 0.006617062369434157,
+        "motion_m": [
+          0.22868292616988242,
+          0.23905298955346796
+        ],
+        "final_bottom_z": [
+          0.7598922445793128,
+          0.759892244579002
+        ],
+        "final_window_s": 0.6000000000000014,
+        "contact_observed_each": [
+          true,
+          true
+        ]
+      }
+    },
+    "media": {
+      "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/agx8000__ep_41685791e35cf3a88779.mp4",
+      "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/agx8000__ep_41685791e35cf3a88779.gif",
+      "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/agx8000__ep_41685791e35cf3a88779_storyboard.png",
+      "num_frames": "403"
+    }
+  }
+]

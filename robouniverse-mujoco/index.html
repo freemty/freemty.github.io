@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuJoCo Dynamic Rollout Showcase & verify.py Audit (RoboUniverse-10K)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fafafa;
+      --card: #ffffff;
+      --foreground: #111111;
+      --muted: #f3f4f6;
+      --muted-foreground: #555555;
+      --border: #e5e5e5;
+      --primary: #c6011f;
+      --primary-foreground: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d0f12;
+        --card: #161a20;
+        --foreground: #f3f4f6;
+        --muted: #222730;
+        --muted-foreground: #9ca3af;
+        --border: #2b313c;
+        --primary: #e11d48;
+        --primary-foreground: #ffffff;
+      }
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-idle {
+      background-color: var(--background);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-idle:hover {
+      background-color: var(--muted);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Top Nav -->
+    <nav class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Dynamic Rollouts &amp; verify.py</a>
+        <a href="./gallery/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">10 Embodiments × 100 Tasks Gallery</a>
+        <a href="./slides.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">B200 Scaling Slides</a>
+      </div>
+      <a href="../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">← Homepage</a>
+    </nav>
+
+    <!-- Header -->
+    <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--muted-foreground)] border border-[var(--border)]">
+          MuJoCo 4.1.0 + NVIDIA B200 Hardware EGL · Unmodified Official verify.py
+        </span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)]">
+          2 / 4 Official Pass · 4 / 4 Full Trajectory Rendered
+        </span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
+        RoboUniverse-10K Dynamic Rollout & Official Verifier Audit in MuJoCo
+      </h1>
+      <p class="text-sm text-[var(--muted-foreground)] max-w-4xl">
+        Each scene runs the task's native <code>reference_controller.py</code> through real MuJoCo rigid-body physics (<code>MjData</code> + world-frame <code>mj_contactForce</code>), renders 640×480 external + 200×150 wrist PiP video on B200 EGL, and evaluates trajectories against the unmodified upstream <code>verify.py</code> without state teleporting or threshold relaxation.
+      </p>
+    </header>
+
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Tasks Rolled Out</div>
+        <div class="mt-1 text-2xl font-semibold">4 / 4 Rendered</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">3 Single-Arm Franka · 1 Dual-Arm Piper</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Unmodified verify.py</div>
+        <div class="mt-1 text-2xl font-semibold">2 / 4 PASS</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">002760 Drawer & 003881 Carton passed</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Dual-Arm Alignment</div>
+        <div class="mt-1 text-2xl font-semibold">1.2 mm / 6.6 mm</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">agx gap & transverse pass; ~17° yaw miss</div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Visual Output</div>
+        <div class="mt-1 text-2xl font-semibold">MP4 + GIF + 2×3</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">External EGL + Live Wrist PiP HUD</div>
+      </div>
+    </section>
+
+    <!-- Task Cards Grid -->
+    <section id="cards-container" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></section>
+
+    <!-- Honest Engineering Findings -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+      <h2 class="text-base font-semibold">Objective Sim-to-Sim Findings Uncovered by Dynamic Rollouts</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[var(--muted-foreground)]">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">1. Converter &lt;inertial&gt; Mass Loss (Critical Bug Caught)</div>
+          <p><code>MjSpec.to_xml()</code> with <code>inertiafromgeom="auto"</code> omitted <code>&lt;inertial&gt;</code> tags when serializing <code>scene.xml</code>. Reloading defaulted to <code>1000 kg/m³</code> mesh density (turning a 45 g carton into <strong>17.81 kg</strong>). Injecting USD <code>UsdPhysics.MassAPI</code> weights before compilation immediately unlocked carton lifting (<code>0.4414 N</code> table weight).</p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">2. Prismatic Joint Body-Offset Convention</div>
+          <p>PhysX encodes initial drawer opening in body translation <code>y=-0.34</code> with <code>upperLimit=0</code>, whereas MuJoCo slide joints measure displacement relative to the authored body pose. Moving the offset into initial <code>qpos=-0.34</code> allowed clean closure to <code>0.0013 m</code>.</p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">3. Gripper PD Stiffness & Torsional Friction (condim=4)</div>
+          <p>Menagerie Franka's default tendon gripper gain (<code>kp=100</code>) exerted &lt;1 N pinch vs. Isaac's <code>kp=2500</code>, and <code>condim=3</code> allowed objects to pivot freely. Scaling gripper gain and enabling <code>condim=4</code> soft pads stabilized pick-and-place, though rounded beveled meshes (<code>001808</code> lid knob) still slipped during joint-space swing.</p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">4. Dual-Arm Yaw Tolerance Sensitivity</div>
+          <p>In <code>agx8000__ep_41685791e35cf3a88779</code>, both AgileX Piper arms moved both blocks within <strong>1.2 mm gap</strong>, <strong>6.6 mm transverse offset</strong>, and <strong>0.7599 m table height</strong> (all passing), failing only the <code>cos(θ) &gt; 0.97</code> (~14°) orientation check from a slight finger twist on release.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TASKS = [
+      {
+        case: "002760_drawer_slide",
+        title: "Drawer Slide Close (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        frames: 221,
+        duration_s: "14.7s",
+        summary: "The initially open top drawer was physically pushed closed from 0.340 m to 0.0013 m and remains closed with 45.8 mm hand clearance.",
+        conditions: [
+          { name: "initial_open >= 0.12 m", pass: true, val: "0.340 m" },
+          { name: "final_open <= 0.018 m", pass: true, val: "0.0013 m" },
+          { name: "meaningful_closure >= 0.08 m", pass: true, val: "0.3387 m" },
+          { name: "interaction_impulse >= 0.008 Ns", pass: true, val: "0.4794 Ns (16 samples)" },
+          { name: "settled_speed <= 0.03 m/s", pass: true, val: "0.00013 m/s" },
+          { name: "front_clearance >= 0.008 m", pass: true, val: "0.0458 m" },
+          { name: "stage_source_audit", pass: true, val: "6 hashes + USDA verified" }
+        ],
+        metrics: {
+          "Initial Opening": "0.3400 m",
+          "Final Opening": "0.0013 m",
+          "Closure": "0.3387 m",
+          "Impulse": "0.4794 Ns",
+          "End Speed": "0.0001 m/s",
+          "Clearance": "0.0458 m"
+        }
+      },
+      {
+        case: "003881_pick_place",
+        title: "Carton Pick & Place out of Bin (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        frames: 282,
+        duration_s: "18.8s",
+        summary: "Lifted 45 g carton vertically out of black landfill bin (peak Z = 1.018 m, peak F = 38.0 N), placed onto tabletop outside bin, released & settled.",
+        conditions: [
+          { name: "starts_inside_landfill_bin", pass: true, val: "true" },
+          { name: "physical_robot_interaction", pass: true, val: "robot-carton (38.0 N peak)" },
+          { name: "on_tabletop", pass: true, val: "table force 0.4414 N" },
+          { name: "outside_bin", pass: true, val: "x=0.454, y=0.038" },
+          { name: "released", pass: true, val: "0.000 N finger tail" },
+          { name: "settled", pass: true, val: "true" },
+          { name: "no_unexplained_target_jumps", pass: true, val: "true" }
+        ],
+        metrics: {
+          "Max Box Z": "1.0184 m",
+          "Peak Contact": "38.03 N",
+          "Table Force": "0.4414 N (45 g)",
+          "Final Bottom Z": "0.7398 m",
+          "Final XY": "(0.454, 0.038)",
+          "Chain": "robot-carton"
+        }
+      },
+      {
+        case: "agx8000__ep_41685791e35cf3a88779",
+        title: "Dual-Arm Block Alignment (Dual AgileX Piper)",
+        embodiment: "Dual AgileX Piper (2× 6-DoF)",
+        verdict: "failure",
+        frames: 403,
+        duration_s: "26.9s",
+        summary: "Both arms picked & placed both 44 mm blocks cleanly beside each other (1.2 mm gap, 6.6 mm transverse, 0.7599 m height); missed only the 14° yaw alignment check.",
+        conditions: [
+          { name: "not_presolved", pass: true, val: "true" },
+          { name: "assembly_changed", pass: true, val: "0.229 m / 0.239 m" },
+          { name: "physical_hand_contact_observed", pass: true, val: "both blocks" },
+          { name: "final_arrangement", pass: false, val: "gap/trans OK; yaw > 14°" },
+          { name: "released", pass: true, val: "true" },
+          { name: "settled", pass: true, val: "z = 0.7599 m" }
+        ],
+        metrics: {
+          "Final Gap": "0.0012 m (pass)",
+          "Transverse Err": "0.0066 m (pass)",
+          "Bottom Z": "0.7599 m (pass)",
+          "Motion (L/R)": "0.229 / 0.239 m",
+          "Tail Window": "0.600 s",
+          "Failing Check": "cube yaw <= 14°"
+        }
+      },
+      {
+        case: "001808_lid_cover",
+        title: "Glass Lid Cover onto Pot (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "failure",
+        frames: 241,
+        duration_s: "16.1s",
+        summary: "Gripped beveled lid knob (15.1 N peak) and lifted lid +13 cm off the table, then slipped from rounded Mesh knob geometry during rapid joint-space swing.",
+        conditions: [
+          { name: "start_unsolved", pass: true, val: "true" },
+          { name: "meaningful_lid_movement", pass: true, val: "0.1788 m" },
+          { name: "measured_hand_lid_interaction", pass: true, val: "15.10 N peak" },
+          { name: "covers_opening_after_release", pass: false, val: "offset 0.356 m" },
+          { name: "pot_support_contact", pass: false, val: "0.000 N" },
+          { name: "released", pass: true, val: "true" },
+          { name: "settled", pass: true, val: "true" },
+          { name: "motion_continuity", pass: true, val: "true" }
+        ],
+        metrics: {
+          "Max Lid Disp": "0.1788 m",
+          "Peak Hand Force": "15.10 N",
+          "Radial Offset": "0.3560 m",
+          "Rim Height Err": "-0.1250 m",
+          "Max Lid Speed": "1.835 m/s",
+          "Pot Support": "0.000 N"
+        }
+      }
+    ];
+
+    const container = document.getElementById("cards-container");
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    container.innerHTML = TASKS.map((t, idx) => {
+      const pass = t.verdict === "success";
+      const badgeCls = pass
+        ? "bg-emerald-600/15 text-emerald-500 border-emerald-500/30"
+        : "bg-rose-600/15 text-rose-500 border-rose-500/30";
+      const condHtml = t.conditions.map(c => `
+        <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--border)] last:border-b-0 text-xs">
+          <span class="font-mono truncate ${c.pass ? "text-[var(--foreground)]" : "text-rose-500 font-semibold"}">
+            ${c.pass ? "✓" : "✗"} ${esc(c.name)}
+          </span>
+          <span class="font-mono text-[var(--muted-foreground)] shrink-0">${esc(c.val)}</span>
+        </div>
+      `).join("");
+      const metricsHtml = Object.entries(t.metrics).map(([k, v]) => `
+        <div class="rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5">
+          <div class="text-[10px] text-[var(--muted-foreground)]">${esc(k)}</div>
+          <div class="text-xs font-mono font-semibold text-[var(--foreground)] truncate">${esc(v)}</div>
+        </div>
+      `).join("");
+
+      return `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-[var(--border)] flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-base font-semibold truncate">${esc(t.title)}</h3>
+              </div>
+              <div class="mt-0.5 text-xs text-[var(--muted-foreground)] font-mono">
+                ${esc(t.case)} · ${esc(t.embodiment)} · ${t.frames} frames (${esc(t.duration_s)})
+              </div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-md border text-xs font-semibold uppercase ${badgeCls}">
+              verify.py: ${esc(t.verdict)}
+            </span>
+          </div>
+
+          <!-- Media mode switcher -->
+          <div class="px-4 pt-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5" data-card="${idx}">
+              <button data-mode="mp4" class="mode-btn tab-active px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">MP4 Video</button>
+              <button data-mode="gif" class="mode-btn tab-idle px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">GIF Preview</button>
+              <button data-mode="board" class="mode-btn tab-idle px-2.5 py-1 rounded-md border text-xs font-medium cursor-pointer transition">6-Frame Storyboard</button>
+            </div>
+            <a href="rollout_videos/${encodeURIComponent(t.case)}.mp4" target="_blank" class="text-xs text-[var(--primary)] hover:underline">Open MP4</a>
+          </div>
+
+          <!-- Media viewport -->
+          <div class="p-4 pt-2.5">
+            <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black aspect-[4/3] flex items-center justify-center">
+              <video id="media-mp4-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.mp4" controls loop muted playsinline class="w-full h-full object-contain"></video>
+              <img id="media-gif-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}.gif" alt="${esc(t.case)} GIF" class="hidden w-full h-full object-contain" loading="lazy" />
+              <img id="media-board-${idx}" src="rollout_videos/${encodeURIComponent(t.case)}_storyboard.png" alt="${esc(t.case)} storyboard" class="hidden w-full h-full object-contain" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Summary, Metrics & Conditions -->
+          <div class="px-4 pb-4 space-y-3">
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(t.summary)}</p>
+            <div class="grid grid-cols-3 gap-2">${metricsHtml}</div>
+            <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2" open>
+              <summary class="text-xs font-semibold cursor-pointer select-none">Official verify.py Conditions & Integrity</summary>
+              <div class="mt-2">${condHtml}</div>
+            </details>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.querySelectorAll("[data-card]").forEach(group => {
+      const idx = group.dataset.card;
+      const buttons = group.querySelectorAll(".mode-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.mode;
+          buttons.forEach(b => {
+            b.classList.toggle("tab-active", b === btn);
+            b.classList.toggle("tab-idle", b !== btn);
+          });
+          ["mp4", "gif", "board"].forEach(m => {
+            const el = document.getElementById(`media-${m}-${idx}`);
+            el.classList.toggle("hidden", m !== mode);
+            if (m === "mp4" && m !== mode && typeof el.pause === "function") el.pause();
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
