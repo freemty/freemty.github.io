@@ -119,7 +119,7 @@
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
               <td class="py-2.5 px-2 text-center text-amber-500">Rigid broom only</td>
-              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">84 tasks · 7/11 (63.6%)</span> &mdash; <code>000307_sweep</code> (84.4% kernels displaced via tool contact)</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">84 tasks · 7/11 (63.6%)</span> &mdash; <code>000307_sweep</code> (95.6% kernels displaced, area ratio 0.595)</td>
             </tr>
             <tr>
               <td class="py-2.5 pr-3 font-semibold">Force-Controlled Surface Wiping (Closed-Loop Load)</td>
@@ -127,7 +127,7 @@
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
               <td class="py-2.5 px-2 text-center text-amber-500">Kinematic wipe</td>
-              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">454 tasks · 11/11 (100%)</span> &mdash; <code>003064_wipe_clean</code> (<strong>verify.py PASS</strong>: 4.65s contact, 21.7 N pot load)</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">454 tasks · 11/11 (100%)</span> &mdash; <code>003064_wipe_clean</code> (<strong>verify.py PASS</strong>: 5.05s contact, 22.9 N pot load)</td>
             </tr>
             <tr>
               <td class="py-2.5 pr-3 font-semibold">Multi-Body Pouring &amp; Transfer (Discrete Solids in Cup)</td>
@@ -135,7 +135,7 @@
               <td class="py-2.5 px-2 text-center text-amber-500">Limited</td>
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
               <td class="py-2.5 px-2 text-center text-amber-500">Particle trick</td>
-              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">137 tasks · 10/11 (90.9%)</span> &mdash; <code>001345_pour_transfer</code> (7 fries in cup, 76.2 N grip) &amp; <code>002506</code> (884 bodies)</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">137 tasks · 10/11 (90.9%)</span> &mdash; <code>001345_pour_transfer</code> (7 fries in cup, 136.1 N grip, 581-frame full return) &amp; <code>002506</code> (884 bodies)</td>
             </tr>
             <tr>
               <td class="py-2.5 pr-3 font-semibold">Bilateral Revolute Seal Twisting &amp; Screw-Cap Rotation</td>
@@ -143,7 +143,7 @@
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
               <td class="py-2.5 px-2 text-center text-amber-500">Stove knobs</td>
               <td class="py-2.5 px-2 text-center text-rose-500">None</td>
-              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">87 tasks · 12/12 (100%)</span> &mdash; <code>000831_rotate_twist</code> (both orange seals turned 1.08 / 1.09 rad under contact)</td>
+              <td class="py-2.5 pl-3"><span class="font-mono font-semibold text-emerald-500">87 tasks · 12/12 (100%)</span> &mdash; <code>000831_rotate_twist</code> (<strong>verify.py PASS</strong>: both orange seals turned 1.71 / 1.42 rad)</td>
             </tr>
             <tr>
               <td class="py-2.5 pr-3 font-semibold">Dual-Arm AgileX Piper Bimanual + Articulated Scenes</td>
@@ -173,15 +173,15 @@
             <span class="text-[var(--muted-foreground)]">wipe_clean</span>
           </div>
           <div class="mt-1 text-xs font-semibold">003064_wipe_clean</div>
-          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">4.65 s load wipe &middot; 21.7 N pot contact &middot; Play MP4 &rarr;</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">5.05 s load wipe &middot; 22.9 N pot contact &middot; Play MP4 &rarr;</div>
         </button>
-        <button onclick="openMp4('000001_cable_routing')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+        <button onclick="openMp4('000831_rotate_twist')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
-            <span class="text-amber-500 font-semibold">77-Link Chain</span>
-            <span class="text-[var(--muted-foreground)]">cable_routing</span>
+            <span class="text-emerald-500 font-semibold">verify.py PASS</span>
+            <span class="text-[var(--muted-foreground)]">rotate_twist</span>
           </div>
-          <div class="mt-1 text-xs font-semibold">000001_cable_routing</div>
-          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">0.28 &mu;m joint gap &middot; 11.5 N grip &middot; Play MP4 &rarr;</div>
+          <div class="mt-1 text-xs font-semibold">000831_rotate_twist</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">1.71 / 1.42 rad turn &middot; pot+lid OK &middot; Play MP4 &rarr;</div>
         </button>
         <button onclick="openMp4('000307_sweep')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
@@ -189,7 +189,7 @@
             <span class="text-[var(--muted-foreground)]">sweep</span>
           </div>
           <div class="mt-1 text-xs font-semibold">000307_sweep</div>
-          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">Squeegee tool-use &middot; 84.4% swept &middot; Play MP4 &rarr;</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">95.6% swept &middot; area 0.595 &middot; Play MP4 &rarr;</div>
         </button>
         <button onclick="openMp4('001345_pour_transfer')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
@@ -197,15 +197,15 @@
             <span class="text-[var(--muted-foreground)]">pour_transfer</span>
           </div>
           <div class="mt-1 text-xs font-semibold">001345_pour_transfer</div>
-          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">76.2 N cup grasp &middot; plate transfer &middot; Play MP4 &rarr;</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">136.1 N grip &middot; full return 12.9&deg; &middot; Play MP4 &rarr;</div>
         </button>
-        <button onclick="openMp4('000831_rotate_twist')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
+        <button onclick="openMp4('000001_cable_routing')" class="text-left rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
-            <span class="text-amber-500 font-semibold">2&times; Seals</span>
-            <span class="text-[var(--muted-foreground)]">rotate_twist</span>
+            <span class="text-amber-500 font-semibold">77-Link Chain</span>
+            <span class="text-[var(--muted-foreground)]">cable_routing</span>
           </div>
-          <div class="mt-1 text-xs font-semibold">000831_rotate_twist</div>
-          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">1.08 / 1.09 rad turn &middot; 128M arena &middot; Play MP4 &rarr;</div>
+          <div class="mt-1 text-xs font-semibold">000001_cable_routing</div>
+          <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">0.28 &mu;m joint gap &middot; 9.1 N grip &middot; Play MP4 &rarr;</div>
         </button>
       </div>
     </section>

@@ -122,13 +122,13 @@
     "case": "003881_pick_place",
     "embodiment": "franka_panda",
     "verdict": {
-      "verdict": "failure",
-      "success": false,
+      "verdict": "success",
+      "success": true,
       "conditions": {
         "no_unexplained_target_jumps": true,
         "starts_inside_landfill_bin": true,
-        "on_tabletop": false,
-        "outside_bin": false,
+        "on_tabletop": true,
+        "outside_bin": true,
         "released": true,
         "settled": true,
         "physical_robot_interaction": true
@@ -147,7 +147,7 @@
         "motion_step_slack_m": 0.004
       },
       "reasons": [
-        "End state does not establish on_tabletop, outside_bin"
+        "The carton was physically removed from the bin and released onto the tabletop"
       ],
       "limitations": [
         "Task geometry and measured contacts establish placement and release; they do not certify photorealism or absence of every robot/environment collision.",
@@ -156,21 +156,21 @@
       "source_audit": [],
       "measurements": {
         "initial_position_m": [
-          0.4300170259100986,
-          0.26991938092728124,
-          0.783767694618625
+          0.43001706708240733,
+          0.2699193205936253,
+          0.7837676932010631
         ],
         "final_position_m": [
-          0.44593726756476737,
-          0.2494556405748757,
-          0.7837490096201889
+          0.44693236381643686,
+          0.05001333114260101,
+          0.7709636749657449
         ],
-        "final_bottom_z_m": 0.7516545760145794,
+        "final_bottom_z_m": 0.7399439973793811,
         "tail_covered_s": 0.6000000000000014,
-        "tail_table_force_min_N": 0.0,
+        "tail_table_force_min_N": 0.4414499999999961,
         "tail_finger_force_max_N": 0.0,
-        "max_finger_contact_N": 34.628682499904365,
-        "max_box_z_m": 1.0166272995498165
+        "max_finger_contact_N": 129.02616756059072,
+        "max_box_z_m": 1.0175470444998138
       },
       "interaction_chain": "robot-carton"
     },
@@ -433,10 +433,10 @@
           true
         ],
         "guides_remain_seated_in_final_window": false,
-        "cable_released_in_final_window": true,
-        "observed_finger_cable_force_peak_N": 11.47370465834446,
-        "final_grip_to_cable_separation_m": 0.2067152534608423,
-        "final_window_covered_s": 0.3500000000000014
+        "cable_released_in_final_window": false,
+        "observed_finger_cable_force_peak_N": 9.12684123823649,
+        "final_grip_to_cable_separation_m": 0.006387428850460546,
+        "final_window_covered_s": 0.35000000000000053
       },
       "thresholds": {
         "final_window_s": 0.35,
@@ -447,7 +447,8 @@
         "joint_connection_gap_upper_m": 0.006
       },
       "reasons": [
-        "Cable does not remain routed through all three guides"
+        "Cable does not remain routed through all three guides",
+        "Cable remains supported or contacted by the gripper"
       ],
       "limitations": [
         "Boundary samples cannot rule out every brief collision or interpenetration between samples.",
@@ -456,15 +457,15 @@
       "physical_validity": {
         "actuation_source_audit": true,
         "issues": [],
-        "maximum_passive_joint_gap_m": 2.822525492812151e-07,
-        "lowest_cable_axis_z_m": 0.7235657543478878
+        "maximum_passive_joint_gap_m": 2.822467382679173e-07,
+        "lowest_cable_axis_z_m": 0.7243973048648487
       }
     },
     "media": {
       "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000001_cable_routing.mp4",
       "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000001_cable_routing.gif",
       "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000001_cable_routing_storyboard.png",
-      "num_frames": "233"
+      "num_frames": "147"
     }
   },
   {
@@ -511,15 +512,15 @@
         }
       },
       "measurements": {
-        "wiping_contact_duration_s": 4.654166666666635,
-        "wiping_travel_m": 0.10283444094471886,
-        "max_sponge_lift_m": 0.19391556488670292,
+        "wiping_contact_duration_s": 5.049999999999946,
+        "wiping_travel_m": 0.10676272502552962,
+        "max_sponge_lift_m": 0.19643908022426826,
         "pot_supported_fraction": 1.0,
-        "table_penetration_m": 0.0024140191630522834,
-        "max_pot_contact_N": 21.67866321993732,
-        "max_base_contact_N": 21.722073934111776,
-        "max_finger_contact_N": 29.04869880092657,
-        "wiping_samples": 1224
+        "table_penetration_m": 0.002163932802805024,
+        "max_pot_contact_N": 22.8870390726907,
+        "max_base_contact_N": 22.998752245206465,
+        "max_finger_contact_N": 41.91358095111604,
+        "wiping_samples": 1293
       },
       "limitations": [
         "Rigid foam approximation; no microscopic dirt removal modeled.",
@@ -542,12 +543,13 @@
       "verdict": "failure",
       "reasons": [
         "Unmet condition: green_cup_empty",
+        "Unmet condition: all_fries_on_gray_plate",
         "Unmet condition: cup_upright_supported_and_released"
       ],
       "conditions": {
         "initial_fries_in_green_cup": true,
         "green_cup_empty": false,
-        "all_fries_on_gray_plate": true,
+        "all_fries_on_gray_plate": false,
         "cup_upright_supported_and_released": false,
         "cup_moved": true,
         "measured_robot_cup_interaction_chain": true,
@@ -580,32 +582,32 @@
       },
       "measurements": {
         "initial_contained_count": 7,
-        "final_contained_count": 7,
-        "final_plate_count": 7,
+        "final_contained_count": 3,
+        "final_plate_count": 2,
         "fry_count": 7,
         "fries_final_window_drift_m": [
-          1.1694020694422172e-05,
-          5.029319650913495e-05,
-          5.458891437369852e-06,
-          2.3196094033305464e-05,
-          0.0001671058753617651,
-          9.339795401328855e-06,
-          6.332448453302629e-06
+          0.005448980223825024,
+          0.007233582419785289,
+          0.00012862247889424295,
+          0.00012167078462173769,
+          0.028010438581503365,
+          6.913834908862964e-05,
+          0.00011956463209083643
         ],
-        "cup_displacement_max_m": 0.18440571297761083,
+        "cup_displacement_max_m": 0.45484840351616407,
         "fries_displacement_final_m": [
-          0.06461471891785153,
-          0.09009340996831196,
-          0.06100701556112219,
-          0.10347017963885682,
-          0.11806148035447214,
-          0.09895266092645241,
-          0.08489939999597332
+          0.1597619732431761,
+          0.19248313266681316,
+          0.036343356009432726,
+          0.08552179279296727,
+          0.17515586401288688,
+          0.1308568435094434,
+          0.07738600838712953
         ],
-        "peak_finger_cup_force_N": 76.2496448176819,
-        "final_cup_base_z_m": 0.7790257864303445,
-        "final_cup_tilt_degrees": 87.23281281668388,
-        "final_finger_distance_m": 0.35817708990464353,
+        "peak_finger_cup_force_N": 136.1347679224366,
+        "final_cup_base_z_m": 0.7549494378628173,
+        "final_cup_tilt_degrees": 12.906535682696555,
+        "final_finger_distance_m": 0.47190412518303504,
         "final_window_coverage_s": 0.6166666666666671
       }
     },
@@ -613,7 +615,7 @@
       "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001345_pour_transfer.mp4",
       "gif": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001345_pour_transfer.gif",
       "storyboard": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/001345_pour_transfer_storyboard.png",
-      "num_frames": "252"
+      "num_frames": "581"
     }
   },
   {
@@ -621,11 +623,11 @@
     "embodiment": "franka_panda",
     "beyond_libero": "Bilateral Revolute Seal Twisting",
     "verdict": {
-      "verdict": "failure",
+      "verdict": "success",
       "task_completion": {
         "minimum_final_turn_rad": [
-          1.0783417288186932,
-          1.0915475779277295
+          1.7054188739411364,
+          1.421404541869431
         ],
         "turn_threshold_rad": 0.35,
         "both_visibly_turned": true,
@@ -634,19 +636,19 @@
           true
         ],
         "pot_supported": true,
-        "lid_supported": false,
+        "lid_supported": true,
         "final_window_s": 0.3999999999999986
       },
       "physical_validity": {
         "contact_associated_rotation_rad": [
-          1.048785422342497,
-          1.0874297610029167
+          6.765165734905924,
+          2.6821504635041924
         ],
         "contact_chain_evidenced": true,
-        "maximum_pivot_error_m": 5.91531924417498e-16,
+        "maximum_pivot_error_m": 5.904586930367774e-16,
         "minimum_final_fingertip_clearance_m": [
-          0.4680531628154968,
-          0.36030242055219763
+          0.4992005421723201,
+          0.35507817508289957
         ],
         "scope": "Contact, measured passive rotation and support checks; no claim of exhaustive penetration detection."
       },
@@ -659,9 +661,7 @@
         ],
         "max_sample_gap_s": 0.008333333333336412
       },
-      "reasons": [
-        "Pot or lid did not finish supported"
-      ]
+      "reasons": []
     },
     "media": {
       "mp4": "/home/yuy123/.gemini/antigravity/brain/5cbad25f-9da7-4c2d-a2dd-0b5a8ba5c17f/rollout_videos/000831_rotate_twist.mp4",
@@ -695,27 +695,26 @@
       "conditions": {
         "start_not_already_piled": true,
         "gathered_pile": false,
-        "meaningful_gathering": false,
+        "meaningful_gathering": true,
         "pieces_remain_in_tray": true,
         "squeegee_used": true,
         "squeegee_clear_of_pile": true,
         "pile_resting": true
       },
       "measurements": {
-        "initial_hull_area_m2": 0.04523103973311233,
-        "final_window_max_hull_area_m2": 0.03411768308133199,
-        "area_ratio": 0.7542980060295945,
-        "minimum_connected_fraction": 0.8888888888888888,
-        "moved_fraction": 0.8444444444444444,
-        "tool_clearance_m": 0.24993516410279418,
-        "final_max_speed_m_s": 0.00019919135953100586,
-        "tool_contact_samples": 188,
-        "max_tool_piece_force_N": 0.38074261642831725,
+        "initial_hull_area_m2": 0.04523229185468068,
+        "final_window_max_hull_area_m2": 0.026933741131402917,
+        "area_ratio": 0.5954538235191323,
+        "minimum_connected_fraction": 0.9555555555555556,
+        "moved_fraction": 0.9555555555555556,
+        "tool_clearance_m": 0.604894336510268,
+        "final_max_speed_m_s": 0.0007205067887954366,
+        "tool_contact_samples": 209,
+        "max_tool_piece_force_N": 0.16485019591263708,
         "final_window_coverage_s": 0.5
       },
       "reasons": [
-        "gathered_pile",
-        "meaningful_gathering"
+        "gathered_pile"
       ],
       "physical_validity": {
         "source_audit": {
@@ -725,8 +724,8 @@
           "hashes_match": true,
           "tool_is_free_dynamic": true
         },
-        "minimum_piece_center_z_m": 0.7309207025753175,
-        "max_measured_translation_speed_m_s": 1.2287305256123582
+        "minimum_piece_center_z_m": 0.7365072912608737,
+        "max_measured_translation_speed_m_s": 0.5666245320542198
       },
       "limitations": [
         "Measured contacts establish tool interaction but do not reconstruct every kernel-to-kernel force chain.",

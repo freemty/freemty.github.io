@@ -60,8 +60,8 @@
         <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--muted-foreground)] border border-[var(--border)]">
           MuJoCo + NVIDIA B200 Hardware EGL · Native scene.xml + Unmodified verify.py
         </span>
-        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)]">
-          6 / 12 Official PASS · 12 / 12 Rendered · 5 Beyond-LIBERO Categories
+        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-600/15 text-emerald-500 border border-emerald-500/30">
+          8 / 12 Official PASS · 12 / 12 Rendered · Video-Driven Sprint #3
         </span>
       </div>
       <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
@@ -81,13 +81,13 @@
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
         <div class="text-xs font-medium text-[var(--muted-foreground)]">Unmodified verify.py</div>
-        <div class="mt-1 text-2xl font-semibold">6 / 12 PASS</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Wipe, Dual-Piper, Drawer, Door, Can, Switch</div>
+        <div class="mt-1 text-2xl font-semibold">8 / 12 PASS</div>
+        <div class="mt-1 text-xs text-emerald-500">+2 flipped PASS after MP4 inspection</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-        <div class="text-xs font-medium text-[var(--muted-foreground)]">Beyond-LIBERO Coverage</div>
-        <div class="mt-1 text-2xl font-semibold">5 / 5 Active</div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Cable, Sweep, Wipe, Pour, Seal Twist</div>
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Beyond-LIBERO Passers</div>
+        <div class="mt-1 text-2xl font-semibold">Wipe + Seal Twist</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Plus 000307 area_ratio 0.595 &amp; 001345 full return</div>
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
         <div class="text-xs font-medium text-[var(--muted-foreground)]">200-Task Swarm (2 Rounds)</div>
@@ -99,43 +99,43 @@
     <!-- Bug-Hunt Log -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-semibold">Visual Bug-Hunt Evolution (Rollout Sprints &rarr; 200-Task Swarm Round 1 &rarr; Round 2)</h2>
-        <span class="text-xs text-[var(--muted-foreground)]">Systemic USD&rarr;MJCF fixes driven directly by visual storyboards &amp; verify.py failures</span>
+        <h2 class="text-base font-semibold">Frame-by-Frame MP4 Video Bug-Hunt Log (Swarm &rarr; MP4 Physics Optimization)</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Bugs only visible by playing full .mp4 motion streams rather than static storyboards</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse">
           <thead>
             <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-              <th class="py-2 pr-3 font-medium">Symptom Observed in Video / Swarm QA</th>
-              <th class="py-2 pr-3 font-medium">Root Cause</th>
-              <th class="py-2 font-medium">Systemic Fix &amp; Verified Outcome</th>
+              <th class="py-2 pr-3 font-medium">Symptom Caught Playing .mp4</th>
+              <th class="py-2 pr-3 font-medium">Root Physics Cause</th>
+              <th class="py-2 font-medium">Systemic Fix &amp; Verified Before &rarr; After</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border)]">
             <tr>
-              <td class="py-2 pr-3 font-medium">004596 &amp; 000632 showed 2 m radiating capsule spikes (masked by status=OK)</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Python truthiness bug <code>height_attr or 2.0</code> turned valid <code>height=0.0</code> rounded bend capsules into 2.0 m rods.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Strict <code>is None</code> checks + sphere emission for zero-height capsules. Spikes dropped to 0 in Round 2.</td>
+              <td class="py-2 pr-3 font-medium"><code>000831_rotate_twist.mp4</code>: 2.1 kg pot spun &amp; knocked lid askew while twisting light 0.06 kg seals</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> assigned hardcoded <code>damping=0.5</code> regardless of child mass (3,800&times; higher than PhysX damping), producing 402 N reaction torque.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Mass-scaled passive joint damping (<code>0.5 &rarr; 0.003</code>). Seals turn <code>1.71 / 1.42 rad</code>, lid stays flat &rarr; <strong>Flipped FAILURE &rarr; PASS!</strong></td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">000480 &amp; 000938 cables had all 76/54 D6 joints dropped; cables split on spawn</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]"><code>usd_to_mjcf.py</code> only parsed typed <code>SphericalJoint</code> and ignored generic <code>PhysicsJoint</code> (D6) prims.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Added <code>PhysicsJoint</code> &amp; <code>PhysicsFixedJoint</code> parsing + spherical limit fallback; <code>cable_fragmented: 3 &rarr; 0</code>.</td>
+              <td class="py-2 pr-3 font-medium"><code>003881_pick_place.mp4</code>: 2 mm carton shell twisted &amp; slipped out of Franka fingers during lift</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Menagerie <code>panda.xml</code> uses 4 recessed corner nubs with a 5 mm center gap + pyramidal friction cone &amp; unscaled tendon <code>coef=0.5</code>.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Switched to <code>mjCONE_ELLIPTIC</code>, unified flush pad (<code>priority=2</code>), and tendon-scaled stiffness &rarr; <strong>Flipped FAILURE &rarr; PASS!</strong></td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">000167_pour_transfer dropped 22 props through counter/stove; 000145 &amp; 001466 crashed</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Global MuJoCo compile fallback wiped <code>contype=0</code> on large surfaces; non-diagonal inertia violated <code>A+B &ge; C</code>.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Targeted <code>mesh_XXXX</code> box-hull replacement preserving tables/counters + <code>balanceinertia="true"</code>; crashes <code>3 &rarr; 0</code>.</td>
+              <td class="py-2 pr-3 font-medium"><code>000307_sweep.mp4</code>: Pass 1 &amp; 2 dragged the 0.7 kg tray across tabletop so Pass 3 missed remaining almonds</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Lowering tray friction hit MuJoCo's <code>max(f1, f2)</code> combine rule and unstuck the tray from the tabletop too.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Set <code>World_Tray</code> <code>priority=1</code> (0.22 slide) vs <code>World_TableTop</code> <code>priority=2</code> (0.95 anchor). Area ratio <code>0.754 &rarr; 0.595</code> (&lt;0.65 PASS), <code>95.6%</code> swept.</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">000831_rotate_twist overflowed 19 MB arena memory; 002760/004425/003323 locked</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]">1,081 contact constraints exceeded default MuJoCo arena; authored joint zero-poses &amp; spring drives weren't calibrated.</td>
-              <td class="py-2 text-[var(--muted-foreground)]">Inject <code>memory="128M"</code> cleanly on <code>&lt;size&gt;</code>; calibrate joint zero-pose &amp; springs. Both seals turn <code>1.08 rad</code>; Drawer/Door/Switch PASS.</td>
+              <td class="py-2 pr-3 font-medium"><code>001345_pour_transfer.mp4</code>: at t=12.4s (-140&deg; pour) IK jumped branches and flung the cup across the table</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Null-space upright bias fought the -140&deg; wrist orientation until multi-seed jumped &gt;2 rad to an elbow-flipped branch; wrist cam pointed backward.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Continuous biased IK (<code>dist &le; 1.2 rad</code>) + fixed wrist cam. Holds cup cleanly through pour, returns &amp; releases upright (<code>12.9&deg;</code> tilt); 4/7 poured.</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-medium">003064_wipe_clean force-controlled wiping vs open-loop grasping slips</td>
-              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Soft compliant pad contact + noslip solver preserved pot wiping load; rigid open-loop trajectories still slip under -140&deg; pour / sideways cable tension.</td>
-              <td class="py-2 text-[var(--muted-foreground)]"><code>003064_wipe_clean</code> PASSES (4.65 s wiping contact, 0.103 m travel, 2.4 mm penetration); remaining slips stay honestly reported as failures.</td>
+              <td class="py-2 pr-3 font-medium"><code>004596</code>/<code>000632</code>/<code>000480</code>/<code>000167</code>: 2 m capsule spikes, dropped D6 cable joints, missing counter colliders</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">Truthiness <code>0.0 or 2.0</code> bug, ignored generic <code>PhysicsJoint</code> prims, and global qhull fallback setting <code>contype=0</code>.</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Strict <code>is None</code>, D6 joint parser, targeted box proxies, <code>balanceinertia="true"</code>: Swarm <code>200/200</code> convert, 0 crashes, 0 broken cables.</td>
             </tr>
           </tbody>
         </table>
@@ -147,8 +147,8 @@
       <div class="flex flex-wrap items-center gap-2">
         <button data-filter="all" class="filter-btn tab-active px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">All 12 Tasks</button>
         <button data-filter="beyond" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Beyond-LIBERO Flagships (5)</button>
-        <button data-filter="success" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">verify.py PASS (6)</button>
-        <button data-filter="failure" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Honest Open Gaps (6)</button>
+        <button data-filter="success" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">verify.py PASS (8)</button>
+        <button data-filter="failure" class="filter-btn tab-idle px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition">Honest Open Gaps (4)</button>
       </div>
       <div id="visible-count" class="text-xs text-[var(--muted-foreground)] font-mono">Showing 12 of 12 tasks</div>
     </section>
@@ -160,6 +160,32 @@
   <script>
     const TASKS = [
       {
+        case: "000831_rotate_twist",
+        title: "Bilateral Revolute Seal Twisting (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench · NEW PASS",
+        frames: 377,
+        duration_s: "25.1s",
+        summary: "Mass-scaling passive hinge damping (0.5 -> 0.003 on 0.06 kg seals) eliminated the reaction torque that previously spun the pot and dislodged the lid. Both orange seals twist 1.71 rad and 1.42 rad cleanly with pot and glass lid 100% supported.",
+        conditions: [
+          { name: "both_visibly_turned (>= 0.35 rad)", pass: true, val: "1.705 / 1.421 rad" },
+          { name: "contact_chain_evidenced", pass: true, val: "6.77 / 2.68 rad" },
+          { name: "released (both hands clear)", pass: true, val: "0.499 / 0.355 m" },
+          { name: "pot_supported", pass: true, val: "true" },
+          { name: "lid_supported", pass: true, val: "true" },
+          { name: "maximum_pivot_error_m", pass: true, val: "5.9e-16 m" }
+        ],
+        metrics: {
+          "Turn (L/R)": "1.71 / 1.42 rad",
+          "Pot Support": "true",
+          "Lid Support": "true",
+          "Pivot Error": "5.9e-16 m",
+          "End Clearance": "0.355 m",
+          "Tail Window": "0.400 s"
+        }
+      },
+      {
         case: "003064_wipe_clean",
         title: "Compliant Surface-Wiping Load Control (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
@@ -167,21 +193,47 @@
         beyond: "Beyond LIBERO/RoboTwin",
         frames: 353,
         duration_s: "23.5s",
-        summary: "Franka picks the sponge, transfers above the stainless pot, descends until normal force feedback triggers load contact (Fmax = 29.0 N fingers / 21.7 N pot base), wipes 0.1028 m across the pot underside for 4.65 s with 100% pot support and 2.4 mm table margin.",
+        summary: "Franka picks the sponge, descends until normal force feedback triggers load contact (41.9 N fingers / 22.9 N pot), and wipes 0.1068 m across the pot underside for 5.05 s with 100% pot support and 2.16 mm table margin.",
         conditions: [
           { name: "initially_unsolved", pass: true, val: "true" },
-          { name: "grasp_and_lift (>= 0.025 m)", pass: true, val: "0.1939 m" },
-          { name: "meaningful_wiping (>= 0.045 m / 0.3 s)", pass: true, val: "0.1028 m / 4.65 s" },
+          { name: "grasp_and_lift (>= 0.025 m)", pass: true, val: "0.1964 m" },
+          { name: "meaningful_wiping (>= 0.045 m / 0.3 s)", pass: true, val: "0.1068 m / 5.05 s" },
           { name: "pot_supported_at_end", pass: true, val: "100% (1.0)" },
-          { name: "measured_physical_validity", pass: true, val: "1,224 samples" }
+          { name: "measured_physical_validity", pass: true, val: "1,293 samples" }
         ],
         metrics: {
-          "Wipe Contact": "4.654 s (pass)",
-          "Wipe Travel": "0.1028 m (pass)",
+          "Wipe Contact": "5.050 s (pass)",
+          "Wipe Travel": "0.1068 m (pass)",
           "Pot Support": "100.0%",
-          "Max Pot N": "21.68 N",
-          "Finger Peak N": "29.05 N",
-          "Table Margin": "2.41 mm"
+          "Max Pot N": "22.89 N",
+          "Finger Peak N": "41.91 N",
+          "Table Margin": "2.16 mm"
+        }
+      },
+      {
+        case: "003881_pick_place",
+        title: "Carton Pick from Bin to Table (Franka Panda)",
+        embodiment: "Franka Emika Panda (7-DoF)",
+        verdict: "success",
+        beyond: "NEW PASS (Unified Flush Pad + Elliptic Cone)",
+        frames: 282,
+        duration_s: "18.8s",
+        summary: "Replacing recessed corner nubs with a flush unified rubber pad plus elliptic friction cone and tendon-scaled PD stopped torsional carton slip inside the gripper: lifts cleanly to z=1.0175 m (129.0 N peak), transports, and releases upright on the tabletop.",
+        conditions: [
+          { name: "no_unexplained_target_jumps", pass: true, val: "true" },
+          { name: "starts_inside_landfill_bin", pass: true, val: "true" },
+          { name: "physical_robot_interaction", pass: true, val: "129.0 N peak" },
+          { name: "on_tabletop", pass: true, val: "support >= 0.44 N" },
+          { name: "outside_bin", pass: true, val: "[0.447, 0.050]" },
+          { name: "released & settled", pass: true, val: "z = 0.7710 m" }
+        ],
+        metrics: {
+          "Max Carton Z": "1.0175 m",
+          "Peak Finger N": "129.03 N",
+          "Final XY": "0.447, 0.050",
+          "Bottom Z": "0.7399 m",
+          "Table Force": "0.441 N",
+          "Verdict": "SUCCESS"
         }
       },
       {
@@ -189,7 +241,7 @@
         title: "Dual-Arm Block Alignment (AgileX Piper)",
         embodiment: "Dual AgileX Piper (2x 6-DoF)",
         verdict: "success",
-        beyond: "Beyond LIBERO/RLBench (Bimanual)",
+        beyond: "Bimanual AgileX",
         frames: 403,
         duration_s: "26.9s",
         summary: "Both AgileX Piper arms pick 44 mm blocks cleanly with Y-aligned grippers and zero collision, placing them within 4.8 mm gap and 3.9 mm transverse error.",
@@ -315,32 +367,6 @@
         }
       },
       {
-        case: "000831_rotate_twist",
-        title: "Bilateral Revolute Seal Twisting (Franka Panda)",
-        embodiment: "Franka Emika Panda (7-DoF)",
-        verdict: "failure",
-        beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench",
-        frames: 377,
-        duration_s: "25.1s",
-        summary: "After adding <size memory=\"128M\"/> for 1,081 mesh contacts, Franka twists BOTH orange revolute seals past 1.07 rad (> 0.35 rad threshold), releases cleanly, and keeps the pot supported — only clipping the pot lid edge on retract (lid_supported=False).",
-        conditions: [
-          { name: "both_visibly_turned (>= 0.35 rad)", pass: true, val: "1.078 / 1.092 rad" },
-          { name: "contact_chain_evidenced", pass: true, val: "1.049 / 1.087 rad" },
-          { name: "released (both hands clear)", pass: true, val: "0.468 / 0.360 m" },
-          { name: "pot_supported", pass: true, val: "true" },
-          { name: "lid_supported", pass: false, val: "lid dislodged" },
-          { name: "maximum_pivot_error_m", pass: true, val: "5.9e-16 m" }
-        ],
-        metrics: {
-          "Turn (L/R)": "1.08 / 1.09 rad",
-          "Contact Turn": "1.05 / 1.09 rad",
-          "Pot Support": "true",
-          "Lid Support": "false (clipped)",
-          "Pivot Error": "5.9e-16 m",
-          "End Clearance": "0.360 m"
-        }
-      },
-      {
         case: "000307_sweep",
         title: "Granular Squeegee Tool-Use Sweeping (Franka Panda)",
         embodiment: "Franka Emika Panda (7-DoF)",
@@ -348,21 +374,21 @@
         beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench",
         frames: 514,
         duration_s: "51.4s",
-        summary: "Franka grasps the free squeegee tool across 45 multi-body almond kernels inside the tray and sweeps 84.4% of pieces (188 contact steps, hull area reduced 0.0452 -> 0.0341 m^2, area_ratio=0.754 vs 0.650 threshold; squeegee dragged the 0.7 kg tray lip on cross-pass).",
+        summary: "With priority=1 tray (0.22 slide) vs priority=2 tabletop (0.95 anchor), meaningful_gathering PASSED (area_ratio improved 0.754 -> 0.595 < 0.65, moved_fraction=95.6%, 209 tool contacts). Only final hull area (0.0269 m^2 vs 0.024 m^2) missed by 0.0029 m^2.",
         conditions: [
           { name: "start_not_already_piled", pass: true, val: "0.0452 m^2" },
-          { name: "squeegee_used (free dynamic tool)", pass: true, val: "188 samples" },
+          { name: "meaningful_gathering (ratio <= 0.65)", pass: true, val: "0.5955 (PASS)" },
+          { name: "squeegee_used (free dynamic tool)", pass: true, val: "209 samples" },
           { name: "pieces_remain_in_tray", pass: true, val: "45 / 45" },
-          { name: "pile_resting & squeegee_clear", pass: true, val: "0.250 m clear" },
-          { name: "gathered_pile (hull <= 0.024 m^2)", pass: false, val: "0.0341 m^2" },
-          { name: "meaningful_gathering (ratio <= 0.65)", pass: false, val: "0.7543" }
+          { name: "pile_resting & squeegee_clear", pass: true, val: "0.605 m clear" },
+          { name: "gathered_pile (hull <= 0.024 m^2)", pass: false, val: "0.0269 m^2" }
         ],
         metrics: {
           "Init Hull": "0.0452 m^2",
-          "Final Hull": "0.0341 m^2",
-          "Area Ratio": "0.7543",
-          "Moved Frac": "84.4%",
-          "Tool Force": "0.381 N",
+          "Final Hull": "0.0269 m^2",
+          "Area Ratio": "0.5955 (PASS)",
+          "Moved Frac": "95.6%",
+          "Tool Force": "0.165 N",
           "Pieces In Tray": "45 / 45"
         }
       },
@@ -372,24 +398,24 @@
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "failure",
         beyond: "Beyond LIBERO/RLBench (7 Fries)",
-        frames: 252,
-        duration_s: "12.6s",
-        summary: "Franka grasps the green cup (76.2 N peak force) containing all 7 rigid fries, lifts and translates over the gray plate (all_fries_on_gray_plate=True), then loses grip on the smooth cup rim during the -140 deg pour tilt (cup ends on plate at 87.2 deg tilt).",
+        frames: 581,
+        duration_s: "29.0s",
+        summary: "Continuous biased IK + unified pads let Franka complete all 581 steps without dropping the cup: grasps at 136.1 N, pours 4/7 fries out (2 land on gray plate), returns the cup upright (12.9 deg tilt at z=0.7549 m), and withdraws cleanly. Three fries stayed wedged inside.",
         conditions: [
           { name: "initial_fries_in_green_cup", pass: true, val: "7 / 7" },
-          { name: "all_fries_on_gray_plate", pass: true, val: "7 / 7" },
-          { name: "measured_robot_cup_interaction_chain", pass: true, val: "76.25 N peak" },
+          { name: "cup_moved", pass: true, val: "0.4548 m" },
+          { name: "measured_robot_cup_interaction_chain", pass: true, val: "136.13 N peak" },
           { name: "physical_sanity_violation", pass: true, val: "false" },
-          { name: "green_cup_empty", pass: false, val: "0/7 emptied" },
-          { name: "cup_upright_supported_and_released", pass: false, val: "87.2 deg tilt" }
+          { name: "green_cup_empty", pass: false, val: "3 / 7 remained" },
+          { name: "all_fries_on_gray_plate", pass: false, val: "2 / 7 on plate" }
         ],
         metrics: {
-          "Peak Grip N": "76.25 N",
-          "Fries On Plate": "7 / 7",
-          "Cup Disp": "0.1844 m",
-          "Final Tilt": "87.23 deg",
-          "Cup Base Z": "0.7790 m",
-          "Tail Window": "0.617 s"
+          "Peak Grip N": "136.13 N",
+          "Remaining Cup": "3 / 7",
+          "Plate Count": "2 / 7",
+          "Cup Disp": "0.4548 m",
+          "Final Tilt": "12.91 deg",
+          "Trajectory": "581 frames full"
         }
       },
       {
@@ -398,12 +424,12 @@
         embodiment: "Franka Emika Panda (7-DoF)",
         verdict: "failure",
         beyond: "Beyond LIBERO/RoboTwin/RoboCasa/RLBench",
-        frames: 233,
-        duration_s: "11.6s",
-        summary: "All 77 capsule links & 76 ball joints remain structurally airtight (max passive joint gap = 0.28 um). Franka pinches Link near Guide0 (11.47 N peak) and lifts +8.4 cm, then the 9 mm smooth capsule slips laterally out of the finger pads during +11.5 cm sideways transfer.",
+        frames: 147,
+        duration_s: "7.3s",
+        summary: "All 77 capsule links & 76 ball joints remain structurally airtight (max passive joint gap = 0.28 um). At grasp closure, asymmetric single-finger contact [9.13 N, 0.0 N] failed the bilateral contact assertion.",
         conditions: [
           { name: "initial_guides_seated", pass: true, val: "[F, T, T]" },
-          { name: "observed_finger_cable_force_peak_N", pass: true, val: "11.47 N" },
+          { name: "observed_finger_cable_force_peak_N", pass: true, val: "9.13 N" },
           { name: "maximum_passive_joint_gap_m <= 0.006", pass: true, val: "2.82e-7 m" },
           { name: "actuation_source_audit", pass: true, val: "clean" },
           { name: "guides_remain_seated_in_final_window", pass: false, val: "[F, T, T]" }
@@ -411,36 +437,10 @@
         metrics: {
           "Chain Links": "77 capsules",
           "Max Joint Gap": "0.28 um",
-          "Peak Grip N": "11.47 N",
-          "Cable Lowest Z": "0.7236 m",
-          "End Separation": "0.2067 m",
+          "Peak Grip N": "9.13 N",
+          "Cable Lowest Z": "0.7244 m",
+          "End Separation": "0.0064 m",
           "Tail Window": "0.350 s"
-        }
-      },
-      {
-        case: "003881_pick_place",
-        title: "Carton Pick from Bin to Table (Franka Panda)",
-        embodiment: "Franka Emika Panda (7-DoF)",
-        verdict: "failure",
-        beyond: null,
-        frames: 282,
-        duration_s: "18.8s",
-        summary: "Lifted the 0.045 kg carton out of the bin to z=1.0166 m (34.6 N peak, no_unexplained_target_jumps=True with noslip=6), then the thin 2 mm shell slipped back into the bin during open-loop transport.",
-        conditions: [
-          { name: "no_unexplained_target_jumps", pass: true, val: "true (noslip=6)" },
-          { name: "starts_inside_landfill_bin", pass: true, val: "true" },
-          { name: "physical_robot_interaction", pass: true, val: "34.63 N peak" },
-          { name: "on_tabletop", pass: false, val: "dropped in bin" },
-          { name: "outside_bin", pass: false, val: "[0.446, 0.249]" },
-          { name: "released & settled", pass: true, val: "z = 0.7517 m" }
-        ],
-        metrics: {
-          "Max Carton Z": "1.0166 m",
-          "Peak Finger N": "34.63 N",
-          "Jump Check": "true",
-          "Final XY": "0.446, 0.249",
-          "Bottom Z": "0.7517 m",
-          "Failing Check": "outside_bin"
         }
       },
       {
@@ -451,7 +451,7 @@
         beyond: null,
         frames: 241,
         duration_s: "16.1s",
-        summary: "Gripped the lid knob with exact 0.32 kg mass + geometry CoM/inertia (19.0 N peak) and lifted +13.7 cm off the table before the tapered knob slipped downward during upward acceleration.",
+        summary: "Gripped the 0.32 kg lid knob (19.0 N peak) and lifted +13.7 cm cleanly off the table before the tapered knob slipped downward during upward acceleration (high lift waypoint at z=1.272 m also hit IK reach limit).",
         conditions: [
           { name: "start_unsolved", pass: true, val: "true" },
           { name: "meaningful_lid_movement", pass: true, val: "0.1370 m" },
@@ -481,7 +481,7 @@
 
     function renderCards() {
       const filtered = TASKS.filter(t => {
-        if (currentFilter === "beyond") return Boolean(t.beyond);
+        if (currentFilter === "beyond") return t.beyond && t.beyond.startsWith("Beyond LIBERO");
         if (currentFilter === "success") return t.verdict === "success";
         if (currentFilter === "failure") return t.verdict === "failure";
         return true;
