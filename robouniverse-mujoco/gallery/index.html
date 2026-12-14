@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoboUniverse-10K × 10 MuJoCo Embodiments (100 Tasks)</title>
+  <title>RoboUniverse-10K × MuJoCo · Verified Ground-Truth Videos &amp; 10-Embodiment Gallery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -56,12 +56,102 @@
       <div class="flex flex-wrap items-center gap-2">
         <a href="../" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">Dynamic Rollouts &amp; verify.py (12)</a>
         <a href="../swarm-audit/" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">200-Task Swarm Audit</a>
-        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">10 Embodiments &times; 100 Tasks Gallery</a>
+        <a href="./" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Ground-Truth Videos &amp; 10-Emb Gallery</a>
         <a href="../slides.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--muted)] transition">B200 Scaling Slides</a>
       </div>
       <a href="../../" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">← Homepage</a>
     </nav>
 
+    <!-- View Switcher Tabs -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-3">
+      <button id="tab-gold" data-tab="gold" class="view-tab pill-active px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2">
+        <span>Verified Ground-Truth Trajectories</span>
+        <span id="tab-gold-badge" class="px-2 py-0.5 rounded-full text-[11px] bg-black/20 font-mono">65 MP4</span>
+      </button>
+      <button id="tab-emb" data-tab="emb" class="view-tab pill-idle px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2">
+        <span>10 Embodiments &times; 100 Tasks (Static Renders)</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] bg-[var(--muted)] text-[var(--muted-foreground)] font-mono">100</span>
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: VERIFIED GROUND-TRUTH VIDEOS ==================== -->
+    <div id="view-gold" class="space-y-6">
+      <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-500 border border-emerald-500/30">
+              <span>Unmodified reference_controller.run() + Strict verify.py PASS (MUJOCO_SHIM_MODE=1)</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+              Verified Ground-Truth Trajectory Rollout Videos
+            </h1>
+            <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
+              Every video below is a real MuJoCo EGL rollout of the upstream privileged trajectory (<code>reference_controller.run</code>) executed under our fixed universal shim pipeline with <strong>zero</strong> anti-cheat bypasses and independently re-verified with <code>evaluator_adapter.evaluate() == "success"</code>. Gate-1 no-op holds strictly fail across all tasks (<code>0</code> false positives).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0 text-xs">
+            <a href="gold_manifest.json" target="_blank" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--primary)] font-mono transition">gold_manifest.json</a>
+            <a href="../swarm-audit/#gate-272-funnel" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--primary)] transition">272-Task Gate Funnel →</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Gold KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Verified Tier-1 Gold Videos</div>
+          <div id="gold-kpi-total" class="mt-1 text-2xl font-semibold font-mono text-emerald-500">65 / 65</div>
+          <div class="mt-1 text-xs text-[var(--muted-foreground)]">100% re-verified PASS · H.264 480×360</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Robot Split</div>
+          <div id="gold-kpi-split" class="mt-1 text-xl font-semibold font-mono text-[var(--foreground)]">27 Dual · 38 Franka</div>
+          <div class="mt-1 text-xs text-[var(--muted-foreground)]">Dual AgileX Piper &amp; Single Franka Panda</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Categories Covered</div>
+          <div id="gold-kpi-cats" class="mt-1 text-2xl font-semibold font-mono text-[var(--foreground)]">11</div>
+          <div class="mt-1 text-xs text-[var(--muted-foreground)]">Across 18 RoboUniverse task types</div>
+        </div>
+        <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Gate-1 False Positives</div>
+          <div class="mt-1 text-2xl font-semibold font-mono text-emerald-500">0 / 215</div>
+          <div class="mt-1 text-xs text-[var(--muted-foreground)]">Strict physical contact &amp; pose checks</div>
+        </div>
+      </section>
+
+      <!-- Gold Filters & Search -->
+      <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="gold-robot-filters">
+            <button data-robot="all" class="gold-robot-btn pill-active px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer">All Robots</button>
+            <button data-robot="agilex" class="gold-robot-btn pill-idle px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer">Dual-Arm AgileX Piper</button>
+            <button data-robot="franka" class="gold-robot-btn pill-idle px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer">Single-Arm Franka Panda</button>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+            <select id="gold-cat-select" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs text-[var(--foreground)] outline-none">
+              <option value="all">All Categories</option>
+            </select>
+            <input
+              id="gold-search-input"
+              type="text"
+              placeholder="Search Gold task ID, category, instruction..."
+              class="sm:w-72 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+            <span id="gold-visible-count" class="text-xs font-mono text-[var(--muted-foreground)] whitespace-nowrap">65 shown</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gold Video Grid -->
+      <section id="gold-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+      <div id="gold-empty-state" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-10 text-center text-sm text-[var(--muted-foreground)]">
+        No verified ground-truth videos match the current filters.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 10 EMBODIMENTS STATIC GALLERY ==================== -->
+    <div id="view-emb" class="hidden space-y-6">
     <!-- Header -->
     <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -152,6 +242,46 @@
     <!-- Empty state -->
     <div id="empty-state" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-10 text-center text-sm text-[var(--muted-foreground)]">
       No tasks match the current filters.
+    </div>
+    </div><!-- /#view-emb -->
+  </div>
+
+  <!-- Gold Video Lightbox Modal -->
+  <div id="gold-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="glb-idx" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-semibold font-mono"></span>
+          <span id="glb-case" class="text-sm font-semibold font-mono truncate"></span>
+          <span id="glb-robot" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--muted)] text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="glb-prev" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--muted)] text-xs font-medium cursor-pointer">Prev</button>
+          <button id="glb-next" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--muted)] text-xs font-medium cursor-pointer">Next</button>
+          <button id="glb-close" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--muted)] text-xs font-medium cursor-pointer">Close</button>
+        </div>
+      </div>
+      <div class="overflow-y-auto p-4 space-y-4">
+        <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black flex justify-center">
+          <video id="glb-video" controls autoplay loop muted playsinline class="max-h-[58vh] w-full object-contain"></video>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="md:col-span-2 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+            <div class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wider text-[11px]">Task Instruction</div>
+            <p id="glb-instr" class="text-sm leading-relaxed text-[var(--foreground)]"></p>
+            <div id="glb-reasons" class="pt-1 text-[11px] font-mono text-emerald-500"></div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+            <div class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wider text-[11px]">Verification Info</div>
+            <div class="space-y-1 font-mono">
+              <div><span class="text-[var(--muted-foreground)]">Status:</span> <span class="text-emerald-500 font-semibold">verify.py PASS</span></div>
+              <div><span class="text-[var(--muted-foreground)]">Category:</span> <span id="glb-cat"></span></div>
+              <div><span class="text-[var(--muted-foreground)]">Video Size:</span> <span id="glb-size"></span></div>
+              <div><span class="text-[var(--muted-foreground)]">File:</span> <a id="glb-dl" href="" target="_blank" class="text-[var(--primary)] hover:underline">Open MP4</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -381,6 +511,164 @@
 
     renderEmbPills();
     applyFilters();
+
+    // ==================== GROUND-TRUTH VIDEOS LOGIC ====================
+    const GOLD_VIDEOS = /*__GOLD_VIDEOS_START__*/[{"case": "agx8000__ep_0d398fd2f8900a0c43b5", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_0d398fd2f8900a0c43b5.mp4", "poster": "gold_videos/agx8000__ep_0d398fd2f8900a0c43b5.jpg", "mp4_kb": 114.2, "tier": "tier1_gold", "reasons": [], "instr": "Close the zipper across the top of the black bag with tan handles. Steady the bag as you pull its zipper to the closed end, then let go and leave the bag standing on the table.", "idx": 1}, {"case": "agx8000__ep_1139c7e270c5133beae5", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_1139c7e270c5133beae5.mp4", "poster": "gold_videos/agx8000__ep_1139c7e270c5133beae5.jpg", "mp4_kb": 216.9, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the purple eggplant lying to the right of the black case with the right gripper, and pass it to the left gripper. Then use the left gripper to put the eggplant back on the green tabletop and let go, leaving it resting on the table.", "idx": 2}, {"case": "agx8000__ep_12d6c985f437aa04602d", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_12d6c985f437aa04602d.mp4", "poster": "gold_videos/agx8000__ep_12d6c985f437aa04602d.jpg", "mp4_kb": 220.2, "tier": "tier1_gold", "reasons": [], "instr": "Hold a corner of the clear document pouch with the left gripper and use the right gripper to pull its red zipper across the opening. Set the zipped pouch back on the table and let go of it.", "idx": 3}, {"case": "agx8000__ep_263dd9ce3df4623a6fd1", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_263dd9ce3df4623a6fd1.mp4", "poster": "gold_videos/agx8000__ep_263dd9ce3df4623a6fd1.jpg", "mp4_kb": 175.0, "tier": "tier1_gold", "reasons": [], "instr": "Hold the clear drink bottle steady with one gripper and use the other to twist off its white cap. Put the removed cap on the white tray, then release the bottle and withdraw both grippers, leaving the bottle upright and open on the table.", "idx": 4}, {"case": "agx8000__ep_2ad2ece2e5779e1850e2", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_2ad2ece2e5779e1850e2.mp4", "poster": "gold_videos/agx8000__ep_2ad2ece2e5779e1850e2.jpg", "mp4_kb": 91.8, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the white patterned ball near the two wooden blocks and move it to the left side of the green tabletop, as seen from the external camera. Let go of the ball so it rests on the tabletop.", "idx": 5}, {"case": "agx8000__ep_3f4ef246596d1b81804d", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_3f4ef246596d1b81804d.mp4", "poster": "gold_videos/agx8000__ep_3f4ef246596d1b81804d.jpg", "mp4_kb": 109.9, "tier": "tier1_gold", "reasons": [], "instr": "Put the brown egg from beside the electric cooking pot inside the pot. Replace the lid so it rests properly on the pot, and let go of both the egg and the lid.", "idx": 6}, {"case": "agx8000__ep_41685791e35cf3a88779", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_41685791e35cf3a88779.mp4", "poster": "gold_videos/agx8000__ep_41685791e35cf3a88779.jpg", "mp4_kb": 203.5, "tier": "tier1_gold", "reasons": [], "instr": "Arrange the two loose red and blue blocks together on the table to match the example inside the outlined template. Place them side by side, with the red block on the same side of the blue block as in the example, and their edges lined up. Leave the completed pair resting on the table after releasing it.", "idx": 7}, {"case": "agx8000__ep_4a37ad91c2fe2ab3fc36", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_4a37ad91c2fe2ab3fc36.mp4", "poster": "gold_videos/agx8000__ep_4a37ad91c2fe2ab3fc36.jpg", "mp4_kb": 264.3, "tier": "tier1_gold", "reasons": [], "instr": "Place all the white table-tennis balls scattered on the grid-patterned tabletop into the dark green rectangular tray. Let go of the balls so they remain inside the tray without being held by the robot.", "idx": 8}, {"case": "agx8000__ep_5113624801841fc7c4c4", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_5113624801841fc7c4c4.mp4", "poster": "gold_videos/agx8000__ep_5113624801841fc7c4c4.jpg", "mp4_kb": 137.4, "tier": "tier1_gold", "reasons": [], "instr": "Open the upright clear bottle behind the white tray. Use one gripper to steady the bottle while the other twists its white cap off. Leave the cap on the tray and the open bottle standing on the table, with both grippers released.", "idx": 9}, {"case": "agx8000__ep_5dda85d12bf38d67530a", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_5dda85d12bf38d67530a.mp4", "poster": "gold_videos/agx8000__ep_5dda85d12bf38d67530a.jpg", "mp4_kb": 193.7, "tier": "tier1_gold", "reasons": [], "instr": "Use the left arm to pick up the blue Pepsi can standing behind the blue plate. Pass it to the right arm, then place it upright on the green plate. Let go so the can remains standing on the plate without either hand supporting it.", "idx": 10}, {"case": "agx8000__ep_5ea4d55b39f7bf9b07aa", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_5ea4d55b39f7bf9b07aa.mp4", "poster": "gold_videos/agx8000__ep_5ea4d55b39f7bf9b07aa.jpg", "mp4_kb": 166.1, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the multicolored puzzle cube on the left side of the khaki table with the left gripper, and pass it to the right gripper. Release it from the left gripper so the right gripper takes over holding it. Then use the right gripper to set the cube back on the table and let go.", "idx": 11}, {"case": "agx8000__ep_6520a0b87e55aa5bccb2", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_6520a0b87e55aa5bccb2.mp4", "poster": "gold_videos/agx8000__ep_6520a0b87e55aa5bccb2.jpg", "mp4_kb": 233.3, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the small red-and-green cube beside the blue bath pouf with the right gripper, and pass it to the left gripper. The left gripper should take over supporting the cube after the right gripper lets go. You may then put the cube back on the table.", "idx": 12}, {"case": "agx8000__ep_686f609d8ad5419d19a5", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_686f609d8ad5419d19a5.mp4", "poster": "gold_videos/agx8000__ep_686f609d8ad5419d19a5.jpg", "mp4_kb": 170.4, "tier": "tier1_gold", "reasons": [], "instr": "Hold the clear plastic bottle beside the white tray steady with one gripper, and use the other gripper to twist off its white cap. Leave the removed cap resting on the tray and release the bottle so it remains standing on the table.", "idx": 13}, {"case": "agx8000__ep_6985fac13d8a23c22daa", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_6985fac13d8a23c22daa.mp4", "poster": "gold_videos/agx8000__ep_6985fac13d8a23c22daa.jpg", "mp4_kb": 155.7, "tier": "tier1_gold", "reasons": [], "instr": "Pull open the upper drawer of the brown two-drawer shoebox cabinet on the table so its interior is accessible. Let go and leave the drawer open and supported by the cabinet.", "idx": 14}, {"case": "agx8000__ep_739472c40d3041c885d1", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_739472c40d3041c885d1.mp4", "poster": "gold_videos/agx8000__ep_739472c40d3041c885d1.jpg", "mp4_kb": 484.2, "tier": "tier1_gold", "reasons": [], "instr": "Use both arms to lift the white bag with the blue drawstring rim from the cluttered table and place it on the table to the robot's left, beside the blue basket. Release the bag so that it rests on that table.", "idx": 15}, {"case": "agx8000__ep_791e8890198d358fb2a2", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_791e8890198d358fb2a2.mp4", "poster": "gold_videos/agx8000__ep_791e8890198d358fb2a2.jpg", "mp4_kb": 153.6, "tier": "tier1_gold", "reasons": [], "instr": "Unscrew the white-and-green cap from the clear water bottle. Place the removed cap on the table beside the bottle and let go, leaving the bottle upright on the table.", "idx": 16}, {"case": "agx8000__ep_8267728084addd2bf6d8", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_8267728084addd2bf6d8.mp4", "poster": "gold_videos/agx8000__ep_8267728084addd2bf6d8.jpg", "mp4_kb": 218.6, "tier": "tier1_gold", "reasons": [], "instr": "Use the left arm to pick up the upright blue Pepsi can beside the bottle. Pass the can to the right arm, then use the right arm to set it upright on the green plate and let go so it rests on the plate.", "idx": 17}, {"case": "agx8000__ep_8471e61fb1bc8c0977c6", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_8471e61fb1bc8c0977c6.mp4", "poster": "gold_videos/agx8000__ep_8471e61fb1bc8c0977c6.jpg", "mp4_kb": 142.6, "tier": "tier1_gold", "reasons": [], "instr": "Close the open blue brochure on the green grid cutting mat. Leave its two halves folded together, resting on the mat, and release it with both grippers.", "idx": 18}, {"case": "agx8000__ep_8af177342ac81049001a", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_8af177342ac81049001a.mp4", "poster": "gold_videos/agx8000__ep_8af177342ac81049001a.jpg", "mp4_kb": 168.3, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the small white bottle beside the blue bath pouf with the left gripper and pass it to the right gripper. The right gripper should take over supporting the bottle as the left gripper lets go. Then use the right arm to put the bottle back on the table and release it safely.", "idx": 19}, {"case": "agx8000__ep_947bcef57b781ec16033", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_947bcef57b781ec16033.mp4", "poster": "gold_videos/agx8000__ep_947bcef57b781ec16033.jpg", "mp4_kb": 274.1, "tier": "tier1_gold", "reasons": [], "instr": "Move the capped bottle off the blue ring binder and leave the bottle resting on the table. Lift the blue binder and hand it to the person’s outstretched hand. Let go once the hand supports it, leaving the binder with the person and the bottle on the table.", "idx": 20}, {"case": "agx8000__ep_9fe6320d7a5f6423c37d", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_9fe6320d7a5f6423c37d.mp4", "poster": "gold_videos/agx8000__ep_9fe6320d7a5f6423c37d.jpg", "mp4_kb": 247.2, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the small red-and-white rectangular package in front of the white tray and bring the black handheld camera sensor near its printed face, aimed at the package. Then leave the package resting inside the tray, return the sensor safely to the tabletop, and withdraw the hands.", "idx": 21}, {"case": "agx8000__ep_ab17de24dfb4c521a1ee", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_ab17de24dfb4c521a1ee.mp4", "poster": "gold_videos/agx8000__ep_ab17de24dfb4c521a1ee.jpg", "mp4_kb": 240.2, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the colored cube on the left side of the black-covered table with the left gripper and pass it to the right gripper. The right gripper should take over supporting the cube after the left gripper lets go, then put it back down on the table and release it.", "idx": 22}, {"case": "agx8000__ep_b44a6303e2c0f749bcf5", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_b44a6303e2c0f749bcf5.mp4", "poster": "gold_videos/agx8000__ep_b44a6303e2c0f749bcf5.jpg", "mp4_kb": 210.7, "tier": "tier1_gold", "reasons": [], "instr": "Turn the light brown woven basket so its long sides run across the table rather than diagonally. Put the pale creamy object inside the basket and let go, leaving it resting in the basket.", "idx": 23}, {"case": "agx8000__ep_b593e6c81d03cf8326b7", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_b593e6c81d03cf8326b7.mp4", "poster": "gold_videos/agx8000__ep_b593e6c81d03cf8326b7.jpg", "mp4_kb": 328.0, "tier": "tier1_gold", "reasons": [], "instr": "Put the pens lying on the white table into the blue-gray pen holder. Leave them resting inside the holder, and leave the filled holder standing on the table after releasing it.", "idx": 24}, {"case": "agx8000__ep_d0239794c03d254d4edd", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_d0239794c03d254d4edd.mp4", "poster": "gold_videos/agx8000__ep_d0239794c03d254d4edd.jpg", "mp4_kb": 288.9, "tier": "tier1_gold", "reasons": [], "instr": "Join the scattered wooden slats into an open rectangular frame on the table. Arrange the pieces so neighboring ends overlap and all sides form one connected frame around a clear opening. Leave the finished frame resting on the table and release it with both hands.", "idx": 25}, {"case": "agx8000__ep_d3d26eaf0d5d791d8d09", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_d3d26eaf0d5d791d8d09.mp4", "poster": "gold_videos/agx8000__ep_d3d26eaf0d5d791d8d09.jpg", "mp4_kb": 195.4, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the multicolored puzzle cube beside the bottle with the left gripper and pass it to the right gripper. Let the right gripper take over supporting the cube, then set it down on the table and let go.", "idx": 26}, {"case": "agx8000__ep_dbfe8d0312ab87b6770c", "category": "agx8000", "robot": "agilex", "robot_label": "Dual-Arm AgileX Piper", "mp4": "gold_videos/agx8000__ep_dbfe8d0312ab87b6770c.mp4", "poster": "gold_videos/agx8000__ep_dbfe8d0312ab87b6770c.jpg", "mp4_kb": 233.7, "tier": "tier1_gold", "reasons": [], "instr": "Use the two arms to fit the short black cap over the exposed tip of the longer black pen body. Leave the capped pen resting on the grid mat and withdraw the fingers so the parts stay together without being held.", "idx": 27}, {"case": "000518_door_hinge_or_open_close", "category": "door_hinge_or_open_close", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000518_door_hinge_or_open_close.mp4", "poster": "gold_videos/000518_door_hinge_or_open_close.jpg", "mp4_kb": 89.0, "tier": "tier1_gold", "reasons": [], "instr": "Close the brown cardboard box beside the bowl of blue and green blocks. Fold its hinged lid fully over the opening so the contents are covered, then withdraw the hand and leave the box closed on the table.", "idx": 28}, {"case": "003292_door_hinge_or_open_close", "category": "door_hinge_or_open_close", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003292_door_hinge_or_open_close.mp4", "poster": "gold_videos/003292_door_hinge_or_open_close.jpg", "mp4_kb": 123.4, "tier": "tier1_gold", "reasons": [], "instr": "Open the right-hand door of the far-right lower cabinet, beneath the two black countertop slots. Swing the door outward so the cabinet interior is accessible, then let go and leave it open.", "idx": 29}, {"case": "003320_door_hinge_or_open_close", "category": "door_hinge_or_open_close", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003320_door_hinge_or_open_close.mp4", "poster": "gold_videos/003320_door_hinge_or_open_close.jpg", "mp4_kb": 96.3, "tier": "tier1_gold", "reasons": [], "instr": "Open the white wall cabinet marked “FIRE DEPT. VALVE” using its dark handle. Leave the door open so the valve compartment is accessible, and let go of the door.", "idx": 30}, {"case": "004197_door_hinge_or_open_close", "category": "door_hinge_or_open_close", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/004197_door_hinge_or_open_close.mp4", "poster": "gold_videos/004197_door_hinge_or_open_close.jpg", "mp4_kb": 121.2, "tier": "tier1_gold", "reasons": [], "instr": "Open the blue-and-red book lying on the wooden kitchen counter. Lift its front cover away from the pages so the inside of the book is clearly exposed. The book should remain on the counter; you may hold the cover open.", "idx": 31}, {"case": "004425_door_hinge_or_open_close", "category": "door_hinge_or_open_close", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/004425_door_hinge_or_open_close.mp4", "poster": "gold_videos/004425_door_hinge_or_open_close.jpg", "mp4_kb": 174.5, "tier": "tier1_gold", "reasons": [], "instr": "Close the open silver microwave door above the stove. Leave it shut against its frame, with the robot hand clear of the door.", "idx": 32}, {"case": "004975_door_hinge_or_open_close", "category": "door_hinge_or_open_close", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/004975_door_hinge_or_open_close.mp4", "poster": "gold_videos/004975_door_hinge_or_open_close.jpg", "mp4_kb": 121.6, "tier": "tier1_gold", "reasons": [], "instr": "Open the microwave above the sink by pulling its handle. Leave the door open so the inside is accessible.", "idx": 33}, {"case": "001466_drawer_slide", "category": "drawer_slide", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/001466_drawer_slide.mp4", "poster": "gold_videos/001466_drawer_slide.jpg", "mp4_kb": 50.9, "tier": "tier1_gold", "reasons": [], "instr": "Open the upper drawer beneath the pale cup and saucer, beside the turquoise bowl at the end of the kitchen counter. Leave the drawer open after letting go of its handle.", "idx": 34}, {"case": "001894_drawer_slide", "category": "drawer_slide", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/001894_drawer_slide.mp4", "poster": "gold_videos/001894_drawer_slide.jpg", "mp4_kb": 97.7, "tier": "tier1_gold", "reasons": [], "instr": "Close the open upper gray fabric drawer above the lower drawer, beside the white pad. Push it fully back into its frame so it stays closed.", "idx": 35}, {"case": "002760_drawer_slide", "category": "drawer_slide", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/002760_drawer_slide.mp4", "poster": "gold_videos/002760_drawer_slide.jpg", "mp4_kb": 100.2, "tier": "tier1_gold", "reasons": [], "instr": "Close the open top drawer of the gray cabinet beneath the countertop with the bottles and bowl. Push it fully into the cabinet so its front is aligned with the closed drawers below, then move the hand clear and leave the drawer closed.", "idx": 36}, {"case": "002868_drawer_slide", "category": "drawer_slide", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/002868_drawer_slide.mp4", "poster": "gold_videos/002868_drawer_slide.jpg", "mp4_kb": 96.5, "tier": "tier1_gold", "reasons": [], "instr": "Close the open middle drawer of the stainless-steel cabinet beneath the countertop with the bowl, red can, and black packet. Push it fully back into the cabinet so its front is aligned with the other drawer fronts, then leave it closed without the hand holding it in place.", "idx": 37}, {"case": "000047_insert_remove", "category": "insert_remove", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000047_insert_remove.mp4", "poster": "gold_videos/000047_insert_remove.jpg", "mp4_kb": 201.6, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the red-handled screwdriver lying on the table and put its metal shaft into the end hole of the wooden toolbox nearest the turquoise mug and red book box. Leave the screwdriver standing in that hole, supported by the toolbox, and let go.", "idx": 38}, {"case": "000632_multi_step", "category": "multi_step", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000632_multi_step.mp4", "poster": "gold_videos/000632_multi_step.jpg", "mp4_kb": 56.2, "tier": "tier1_gold", "reasons": [], "instr": "Turn on the white extension power strip using the orange rocker switch beside its cable entry, then turn it off again. Leave the switch off when you finish.", "idx": 39}, {"case": "000109_pick_place", "category": "pick_place", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000109_pick_place.mp4", "poster": "gold_videos/000109_pick_place.jpg", "mp4_kb": 184.4, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the red-orange plush apple from the black ribbed tray and put it on the bare tabletop. Let go of it so it rests on the table outside the tray.", "idx": 40}, {"case": "005961_pick_place", "category": "pick_place", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/005961_pick_place.mp4", "poster": "gold_videos/005961_pick_place.jpg", "mp4_kb": 152.1, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the silver fork lying on the clear side of the wooden table beside the tall dark organizer. Place it on the cream canvas tote beside the blue-rimmed container, and let go so it rests there without support from the robot.", "idx": 41}, {"case": "000617_press_switch", "category": "press_switch", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000617_press_switch.mp4", "poster": "gold_videos/000617_press_switch.jpg", "mp4_kb": 39.9, "tier": "tier1_gold", "reasons": [], "instr": "Press the switch beside the handle of the white electric kettle to turn it off. Leave the kettle standing on its base on the table.", "idx": 42}, {"case": "003007_press_switch", "category": "press_switch", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003007_press_switch.mp4", "poster": "gold_videos/003007_press_switch.jpg", "mp4_kb": 37.5, "tier": "tier1_gold", "reasons": [], "instr": "Turn on the light beneath the range hood above the stove by pressing the front light switch beside the Broan label, to the right of the vent grille. Move your hand away and leave the light on.", "idx": 43}, {"case": "003151_press_switch", "category": "press_switch", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003151_press_switch.mp4", "poster": "gold_videos/003151_press_switch.jpg", "mp4_kb": 86.8, "tier": "tier1_gold", "reasons": [], "instr": "Turn the upper white dial on the microwave, directly below the red indicator, from its off position toward on. Leave that dial turned and let go of it.", "idx": 44}, {"case": "003323_press_switch", "category": "press_switch", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003323_press_switch.mp4", "poster": "gold_videos/003323_press_switch.jpg", "mp4_kb": 85.1, "tier": "tier1_gold", "reasons": [], "instr": "Push the toaster’s right lever all the way down. It is the front lever nearest the paper-towel roll when you face the toaster’s controls.", "idx": 45}, {"case": "003372_press_switch", "category": "press_switch", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003372_press_switch.mp4", "poster": "gold_videos/003372_press_switch.jpg", "mp4_kb": 86.3, "tier": "tier1_gold", "reasons": [], "instr": "Push down the press handle on the front of the black toaster beside the blue-labeled jar, then flick the handle back up to its raised position.", "idx": 46}, {"case": "000093_push_pull", "category": "push_pull", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000093_push_pull.mp4", "poster": "gold_videos/000093_push_pull.jpg", "mp4_kb": 74.4, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the intact tan garlic clove lying beside the white papery scraps on the kitchen counter, and drop it into the open white trash bin beside the counter. Leave the clove inside the bin with the hand no longer holding it.", "idx": 47}, {"case": "000897_push_pull", "category": "push_pull", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000897_push_pull.mp4", "poster": "gold_videos/000897_push_pull.jpg", "mp4_kb": 93.6, "tier": "tier1_gold", "reasons": [], "instr": "Slide the green patterned mug forward along the wooden table, toward the near end of the bench and away from its starting spot. Keep it upright on the tabletop, then let go so it rests on its own.", "idx": 48}, {"case": "000322_push_topple", "category": "push_topple", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000322_push_topple.mp4", "poster": "gold_videos/000322_push_topple.jpg", "mp4_kb": 99.0, "tier": "tier1_gold", "reasons": [], "instr": "Knock over the dark board eraser standing near the front-left edge of the wooden board, in front of the pale rectangular block and the cup. Leave the eraser resting on its side rather than standing upright.", "idx": 49}, {"case": "001714_push_topple", "category": "push_topple", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/001714_push_topple.mp4", "poster": "gold_videos/001714_push_topple.jpg", "mp4_kb": 106.0, "tier": "tier1_gold", "reasons": [], "instr": "Knock over the upright black eraser near the front-left of the wooden table, beside the green bowl. Leave it lying on a broad side on the table.", "idx": 50}, {"case": "002308_push_topple", "category": "push_topple", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/002308_push_topple.mp4", "poster": "gold_videos/002308_push_topple.jpg", "mp4_kb": 110.7, "tier": "tier1_gold", "reasons": [], "instr": "Knock over the small patterned bottle standing between the light mug and the dark bowl. Leave it lying on its side on the wooden table, without the gripper holding or propping it up.", "idx": 51}, {"case": "002418_push_topple", "category": "push_topple", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/002418_push_topple.mp4", "poster": "gold_videos/002418_push_topple.jpg", "mp4_kb": 150.2, "tier": "tier1_gold", "reasons": [], "instr": "Knock over the upright 7UP can beside the snack bag so that it is left resting on its side on the tabletop.", "idx": 52}, {"case": "003583_push_topple", "category": "push_topple", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003583_push_topple.mp4", "poster": "gold_videos/003583_push_topple.jpg", "mp4_kb": 45.5, "tier": "tier1_gold", "reasons": [], "instr": "Knock over the upright orange drink can near the back of the table. Leave it resting on its side, no longer supported by the gripper.", "idx": 53}, {"case": "003613_push_topple", "category": "push_topple", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003613_push_topple.mp4", "poster": "gold_videos/003613_push_topple.jpg", "mp4_kb": 61.3, "tier": "tier1_gold", "reasons": [], "instr": "Knock over the upright orange drinks can behind the loose orange. Leave the can lying on its side on the tabletop.", "idx": 54}, {"case": "000247_rotate_twist", "category": "rotate_twist", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000247_rotate_twist.mp4", "poster": "gold_videos/000247_rotate_twist.jpg", "mp4_kb": 82.1, "tier": "tier1_gold", "reasons": [], "instr": "Turn the tall tan travel mug beside the tissue box and wooden block tray so its side handle faces a noticeably different direction. Leave the mug standing on the table and release it.", "idx": 55}, {"case": "000418_rotate_twist", "category": "rotate_twist", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000418_rotate_twist.mp4", "poster": "gold_videos/000418_rotate_twist.jpg", "mp4_kb": 111.6, "tier": "tier1_gold", "reasons": [], "instr": "Turn the sink’s chrome tap nozzle to the right, toward the orange cup and fruit basket. Leave it turned that way and move the gripper clear of the nozzle.", "idx": 56}, {"case": "000620_rotate_twist", "category": "rotate_twist", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000620_rotate_twist.mp4", "poster": "gold_videos/000620_rotate_twist.jpg", "mp4_kb": 87.8, "tier": "tier1_gold", "reasons": [], "instr": "Twist the black star-shaped knob on the small black base beside the red-lined white mug. Turn the knob noticeably on its spindle, then let go and move the hand clear, leaving the knob in its turned position.", "idx": 57}, {"case": "000831_rotate_twist", "category": "rotate_twist", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000831_rotate_twist.mp4", "poster": "gold_videos/000831_rotate_twist.jpg", "mp4_kb": 163.1, "tier": "tier1_gold", "reasons": [], "instr": "Turn both orange seals on the black side handles of the pot. Leave each seal visibly turned from its starting position, then release it, leaving the pot and lid supported on the stove.", "idx": 58}, {"case": "000916_rotate_twist", "category": "rotate_twist", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000916_rotate_twist.mp4", "poster": "gold_videos/000916_rotate_twist.jpg", "mp4_kb": 88.2, "tier": "tier1_gold", "reasons": [], "instr": "Turn the lower of the two white knobs on the mini oven clockwise, as viewed from the front of the oven. It is the second knob down on the narrow panel beside the open oven door. Let go after turning it and leave it in the new setting.", "idx": 59}, {"case": "000324_stack_unstack", "category": "stack_unstack", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000324_stack_unstack.mp4", "poster": "gold_videos/000324_stack_unstack.jpg", "mp4_kb": 111.2, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the solid green rectangular block that starts beside the orange block and place it on top of the green block with the arched underside. Let go so the upper block stays supported by the lower green block.", "idx": 60}, {"case": "002568_stack_unstack", "category": "stack_unstack", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/002568_stack_unstack.mp4", "poster": "gold_videos/002568_stack_unstack.jpg", "mp4_kb": 164.7, "tier": "tier1_gold", "reasons": [], "instr": "Pick up the small leopard-patterned toy lying between the stove burners and put it inside the metal pot in the sink. Let go so the toy stays in the pot on its own.", "idx": 61}, {"case": "000098_sweep", "category": "sweep", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000098_sweep.mp4", "poster": "gold_videos/000098_sweep.jpg", "mp4_kb": 126.9, "tier": "tier1_gold", "reasons": [], "instr": "Use the hand brush to sweep the scattered white paper scraps a little closer to the edge of the round table on the orange-chair side. Leave the scraps on the tabletop, then put the brush down safely on the table and let go.", "idx": 62}, {"case": "000307_sweep", "category": "sweep", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/000307_sweep.mp4", "poster": "gold_videos/000307_sweep.jpg", "mp4_kb": 443.8, "tier": "tier1_gold", "reasons": [], "instr": "Use the metal squeegee to sweep the scattered brown pieces together into a pile on the white tray. Keep the pieces in the tray, and move the squeegee clear of the gathered pile when you finish.", "idx": 63}, {"case": "003154_wipe_clean", "category": "wipe_clean", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003154_wipe_clean.mp4", "poster": "gold_videos/003154_wipe_clean.jpg", "mp4_kb": 104.2, "tier": "tier1_gold", "reasons": [], "instr": "Use the white sponge with the dark blue scrubbing face beside the orange bowl to wipe across the wooden tabletop. Slide the sponge along the table while keeping it in contact with the surface.", "idx": 64}, {"case": "003459_wipe_clean", "category": "wipe_clean", "robot": "franka", "robot_label": "Single-Arm Franka Panda", "mp4": "gold_videos/003459_wipe_clean.mp4", "poster": "gold_videos/003459_wipe_clean.jpg", "mp4_kb": 184.8, "tier": "tier1_gold", "reasons": [], "instr": "Use the tan eraser lying near the front-right edge of the table to wipe the inside bottom of the green tray. Rub it across the tray surface so that a meaningful part of the tray is wiped, keeping the tray on the table.", "idx": 65}]/*__GOLD_VIDEOS_END__*/;
+    let activeGoldRobot = "all";
+    let activeGoldCat = "all";
+    let goldSearchQuery = "";
+    let filteredGold = [...GOLD_VIDEOS];
+    let currentGlbIdx = 0;
+
+    function switchTab(tab) {
+      const isGold = (tab === "gold");
+      document.getElementById("view-gold").classList.toggle("hidden", !isGold);
+      document.getElementById("view-emb").classList.toggle("hidden", isGold);
+      document.getElementById("tab-gold").classList.toggle("pill-active", isGold);
+      document.getElementById("tab-gold").classList.toggle("pill-idle", !isGold);
+      document.getElementById("tab-emb").classList.toggle("pill-active", !isGold);
+      document.getElementById("tab-emb").classList.toggle("pill-idle", isGold);
+    }
+    document.getElementById("tab-gold").addEventListener("click", () => switchTab("gold"));
+    document.getElementById("tab-emb").addEventListener("click", () => switchTab("emb"));
+
+    function initGoldUI() {
+      const total = GOLD_VIDEOS.length;
+      const nAgx = GOLD_VIDEOS.filter(g => g.robot === "agilex").length;
+      const nFrk = GOLD_VIDEOS.filter(g => g.robot === "franka").length;
+      const cats = Array.from(new Set(GOLD_VIDEOS.map(g => g.category))).sort();
+      document.getElementById("tab-gold-badge").textContent = `${total} MP4`;
+      document.getElementById("gold-kpi-total").textContent = `${total} / ${total}`;
+      document.getElementById("gold-kpi-split").textContent = `${nAgx} Dual · ${nFrk} Franka`;
+      document.getElementById("gold-kpi-cats").textContent = `${cats.length}`;
+
+      const btns = document.querySelectorAll(".gold-robot-btn");
+      btns.forEach(b => {
+        const r = b.dataset.robot;
+        if (r === "all") b.textContent = `All Robots (${total})`;
+        else if (r === "agilex") b.textContent = `Dual-Arm AgileX Piper (${nAgx})`;
+        else if (r === "franka") b.textContent = `Single-Arm Franka Panda (${nFrk})`;
+      });
+
+      const catSel = document.getElementById("gold-cat-select");
+      catSel.innerHTML = `<option value="all">All Categories (${cats.length})</option>` + cats.map(c => {
+        const cnt = GOLD_VIDEOS.filter(g => g.category === c).length;
+        return `<option value="${esc(c)}">${esc(c)} (${cnt})</option>`;
+      }).join("");
+    }
+
+    function applyGoldFilters() {
+      filteredGold = GOLD_VIDEOS.filter(g => {
+        if (activeGoldRobot !== "all" && g.robot !== activeGoldRobot) return false;
+        if (activeGoldCat !== "all" && g.category !== activeGoldCat) return false;
+        if (goldSearchQuery) {
+          const hay = `${g.idx} ${g.case} ${g.category} ${g.robot_label} ${g.instr || ""} ${(g.reasons || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(goldSearchQuery)) return false;
+        }
+        return true;
+      });
+      document.getElementById("gold-visible-count").textContent = `${filteredGold.length} shown`;
+      const grid = document.getElementById("gold-cards-grid");
+      const empty = document.getElementById("gold-empty-state");
+      if (filteredGold.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      grid.innerHTML = filteredGold.map((g, i) => `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover:border-[var(--primary)] transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-black overflow-hidden">
+            <video controls muted loop playsinline preload="none" poster="${esc(g.poster)}" class="w-full h-full object-cover">
+              <source src="${esc(g.mp4)}" type="video/mp4" />
+            </video>
+            <span class="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white text-[11px] font-mono font-semibold">#${g.idx}</span>
+            <span class="pointer-events-none absolute top-2 right-2 px-2 py-0.5 rounded bg-emerald-600/90 text-white text-[10px] font-mono font-semibold">verify.py PASS</span>
+          </div>
+          <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-semibold text-[var(--primary)] truncate">${esc(g.robot_label)}</span>
+                <span class="font-mono text-[var(--muted-foreground)] shrink-0">${g.mp4_kb} KB</span>
+              </div>
+              <div class="text-xs font-mono font-semibold text-[var(--foreground)] truncate">${esc(g.case)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] line-clamp-2 leading-snug">${esc(g.instr || "Verified upstream privileged trajectory rollout.")}</p>
+            </div>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-[var(--muted)] text-[var(--muted-foreground)] font-mono truncate">${esc(g.category)}</span>
+              <button data-gfidx="${i}" class="gold-expand-btn px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)] font-medium cursor-pointer shrink-0">Expand →</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".gold-expand-btn").forEach(btn => {
+        btn.addEventListener("click", () => openGoldLightbox(Number(btn.dataset.gfidx)));
+      });
+    }
+
+    const goldLb = document.getElementById("gold-lightbox");
+    function openGoldLightbox(fidx) {
+      if (filteredGold.length === 0) return;
+      currentGlbIdx = (fidx + filteredGold.length) % filteredGold.length;
+      const g = filteredGold[currentGlbIdx];
+      document.getElementById("glb-idx").textContent = `#${g.idx}`;
+      document.getElementById("glb-case").textContent = g.case;
+      document.getElementById("glb-robot").textContent = g.robot_label;
+      const vid = document.getElementById("glb-video");
+      vid.pause();
+      vid.poster = g.poster || "";
+      vid.src = g.mp4;
+      vid.load();
+      vid.play().catch(() => {});
+      document.getElementById("glb-instr").textContent = g.instr || "Verified upstream privileged trajectory rollout.";
+      document.getElementById("glb-reasons").textContent = (g.reasons && g.reasons.length) ? `Verifier note: ${g.reasons.join(" · ")}` : "All offline verify.py physical checks passed.";
+      document.getElementById("glb-cat").textContent = g.category;
+      document.getElementById("glb-size").textContent = `${g.mp4_kb} KB (H.264 480×360)`;
+      document.getElementById("glb-dl").href = g.mp4;
+      goldLb.classList.remove("hidden");
+      goldLb.classList.add("flex");
+    }
+    function closeGoldLightbox() {
+      const vid = document.getElementById("glb-video");
+      vid.pause();
+      vid.removeAttribute("src");
+      goldLb.classList.add("hidden");
+      goldLb.classList.remove("flex");
+    }
+    document.getElementById("glb-prev").addEventListener("click", () => openGoldLightbox(currentGlbIdx - 1));
+    document.getElementById("glb-next").addEventListener("click", () => openGoldLightbox(currentGlbIdx + 1));
+    document.getElementById("glb-close").addEventListener("click", closeGoldLightbox);
+    goldLb.addEventListener("click", (e) => { if (e.target === goldLb) closeGoldLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (goldLb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeGoldLightbox();
+      if (e.key === "ArrowLeft") openGoldLightbox(currentGlbIdx - 1);
+      if (e.key === "ArrowRight") openGoldLightbox(currentGlbIdx + 1);
+    });
+
+    document.querySelectorAll(".gold-robot-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeGoldRobot = btn.dataset.robot;
+        document.querySelectorAll(".gold-robot-btn").forEach(b => {
+          b.classList.toggle("pill-active", b.dataset.robot === activeGoldRobot);
+          b.classList.toggle("pill-idle", b.dataset.robot !== activeGoldRobot);
+        });
+        applyGoldFilters();
+      });
+    });
+    document.getElementById("gold-cat-select").addEventListener("change", (e) => {
+      activeGoldCat = e.target.value;
+      applyGoldFilters();
+    });
+    document.getElementById("gold-search-input").addEventListener("input", (e) => {
+      goldSearchQuery = e.target.value.trim().toLowerCase();
+      applyGoldFilters();
+    });
+
+    initGoldUI();
+    applyGoldFilters();
+    if (window.location.hash === "#embodiments") switchTab("emb");
   </script>
 </body>
 </html>
