@@ -3344,6 +3344,22 @@
     "idx": 215
   },
   {
+    "case": "002732_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002732_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/002732_door_hinge_or_open_close.jpg",
+    "mp4_kb": 91.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The lid was physically opened from closed and remains open with the cube supported and hand withdrawn"
+    ],
+    "instr": "Open the wooden shape-sorter cube beside the tan bottles by sliding its perforated top aside, exposing the inside of the cube. Leave the top open and the cube resting on the table when you withdraw the hand.",
+    "idx": 216
+  },
+  {
     "case": "002849_door_hinge_or_open_close",
     "category": "door_hinge_or_open_close",
     "robot": "franka",
@@ -3357,7 +3373,23 @@
       "Unmet conditions: robot_interaction, meaningful_transfer, marker_inside_mug, marker_supported_by_mug"
     ],
     "instr": "Pick up the green-capped marker lying on the black table and put it into the yellow mug. Let go of the marker and move the hand clear, leaving the marker resting inside the upright mug.",
-    "idx": 216
+    "idx": 217
+  },
+  {
+    "case": "002948_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002948_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/002948_door_hinge_or_open_close.jpg",
+    "mp4_kb": 147.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Box opened by physical robot interaction and left open on the table."
+    ],
+    "instr": "Open the turquoise cardboard box on the white round table by folding its lid back so the inside is accessible. Let go and leave the box open on the table.",
+    "idx": 218
   },
   {
     "case": "002984_door_hinge_or_open_close",
@@ -3373,7 +3405,7 @@
       "Unmet conditions: lid_moved, open_at_end, measured_physical_interaction_chain"
     ],
     "instr": "Take the white lid off the clear container holding the colored blocks, beside the stacked paper cups. Set the lid down beside the container and let go, leaving the container open.",
-    "idx": 217
+    "idx": 219
   },
   {
     "case": "003065_door_hinge_or_open_close",
@@ -3389,7 +3421,7 @@
       "Lid still overlaps the box opening or retaining rails at the end"
     ],
     "instr": "Remove the perforated wooden sliding lid from the shape-sorting box beside the blue book. Pull it clear of the box so the top is open. You may keep holding the lid once it is removed.",
-    "idx": 218
+    "idx": 220
   },
   {
     "case": "003146_door_hinge_or_open_close",
@@ -3403,7 +3435,39 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the clear storage container beside the blue medical textbook and pump bottle. Remove its white lid so the yellow bottle inside is accessible, then leave the lid resting on the table and move the gripper clear.",
-    "idx": 219
+    "idx": 221
+  },
+  {
+    "case": "003163_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003163_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003163_door_hinge_or_open_close.jpg",
+    "mp4_kb": 180.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Bucket opened through measured hand contact and remained open, standing and clear of the hand"
+    ],
+    "instr": "Open the green hinged lid on the cream bucket beside the mug and saucepan. Leave the bucket standing on the table with its opening exposed, then let go and move the hand clear so the lid stays open on its own.",
+    "idx": 222
+  },
+  {
+    "case": "003264_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003264_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003264_door_hinge_or_open_close.jpg",
+    "mp4_kb": 121.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct initially closed leaf opened through measured robot contact and remained open after release"
+    ],
+    "instr": "Open the right-hand door of the upper cabinet directly above the stainless range hood. Pull it outward so the cabinet interior is accessible, then let go and leave the door open.",
+    "idx": 223
   },
   {
     "case": "003292_door_hinge_or_open_close",
@@ -3417,7 +3481,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the right-hand door of the far-right lower cabinet, beneath the two black countertop slots. Swing the door outward so the cabinet interior is accessible, then let go and leave it open.",
-    "idx": 220
+    "idx": 224
   },
   {
     "case": "003320_door_hinge_or_open_close",
@@ -3431,7 +3495,151 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the white wall cabinet marked “FIRE DEPT. VALVE” using its dark handle. Leave the door open so the valve compartment is accessible, and let go of the door.",
-    "idx": 221
+    "idx": 225
+  },
+  {
+    "case": "003327_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003327_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003327_door_hinge_or_open_close.jpg",
+    "mp4_kb": 53.1,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Left cabinet leaf opened by measured contact and remained open after release."
+    ],
+    "instr": "Open the left door of the pair of white wall cabinets above the dark counter—the door farther from the first-aid refrigerator. Pull it open so the cabinet interior is accessible, then let go and leave it open.",
+    "idx": 226
+  },
+  {
+    "case": "003334_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003334_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003334_door_hinge_or_open_close.jpg",
+    "mp4_kb": 107.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Correct target opened through physical contact and remained open after release"
+    ],
+    "instr": "Open the rightmost upper cabinet door, above the narrow rectangular opening in the counter. Pull its metal handle so the cabinet interior is clearly accessible, then let go and leave the door open.",
+    "idx": 227
+  },
+  {
+    "case": "003418_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003418_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003418_door_hinge_or_open_close.jpg",
+    "mp4_kb": 110.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The middle right door opens through contact and remains open after the hand releases it"
+    ],
+    "instr": "Open the right-hand door of the middle compartment of the cream cabinet on the round table. Pull it far enough open to expose the compartment, then let go and leave it open.",
+    "idx": 228
+  },
+  {
+    "case": "003424_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003424_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003424_door_hinge_or_open_close.jpg",
+    "mp4_kb": 112.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Packet moved from the counter into the open cabinet and remains supported on its shelf after release."
+    ],
+    "instr": "Put the yellow and brown snack packet from the counter into the open upper cabinet above it. Let go of the packet so it rests on the cabinet shelf.",
+    "idx": 229
+  },
+  {
+    "case": "003466_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003466_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003466_door_hinge_or_open_close.jpg",
+    "mp4_kb": 206.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The target physically opened, returned closed, and remained closed after the hand withdrew."
+    ],
+    "instr": "Open the left wooden door of the wall cabinet—the door beside the open mug shelf—so the cabinet interior is clearly accessible. Then close that same door again and let go, leaving it closed beside the right door.",
+    "idx": 230
+  },
+  {
+    "case": "003484_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003484_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003484_door_hinge_or_open_close.jpg",
+    "mp4_kb": 96.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct, initially closed door was physically opened and remained open at the end"
+    ],
+    "instr": "Open the right-hand upper cabinet door above the stove, using its round chrome knob. Leave the door open so the cabinet interior is accessible.",
+    "idx": 231
+  },
+  {
+    "case": "003532_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003532_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003532_door_hinge_or_open_close.jpg",
+    "mp4_kb": 156.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct door opened through measured robot contact and remained open after release"
+    ],
+    "instr": "Open the upper cabinet door farther from the stove, the left door of the pair with round silver knobs. Let go and leave the door open so the shelves inside are accessible.",
+    "idx": 232
+  },
+  {
+    "case": "003610_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003610_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003610_door_hinge_or_open_close.jpg",
+    "mp4_kb": 191.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct filter basket opens through measured hand interaction and stays accessible after release, with the appliance supported."
+    ],
+    "instr": "Open the swing-out filter basket on the pale-blue coffee maker beside the toaster oven. Leave the coffee maker resting on the table with the basket swung out and its filter compartment accessible. Let go and move the hand clear.",
+    "idx": 233
+  },
+  {
+    "case": "003708_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003708_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003708_door_hinge_or_open_close.jpg",
+    "mp4_kb": 112.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The door opened through measured handle interaction and remained open after the hand cleared it"
+    ],
+    "instr": "Open the glass shower door by its vertical metal handle. Leave the door visibly open after letting go and moving the hand clear.",
+    "idx": 234
   },
   {
     "case": "003720_door_hinge_or_open_close",
@@ -3448,7 +3656,7 @@
       "remains_open_after_release"
     ],
     "instr": "Open the white cabinet door with the black handle and “FIRE DEPT. VALVE” label so the valve inside is clearly exposed. Let go and leave the door open.",
-    "idx": 222
+    "idx": 235
   },
   {
     "case": "003724_door_hinge_or_open_close",
@@ -3464,7 +3672,55 @@
       "Door does not finish meaningfully open"
     ],
     "instr": "Open the white paneled door using its silver lever handle. Press the handle down and push the door far enough open to leave a clear gap into the room beyond.",
-    "idx": 223
+    "idx": 236
+  },
+  {
+    "case": "003732_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003732_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003732_door_hinge_or_open_close.jpg",
+    "mp4_kb": 121.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially closed right dryer door opened through measured robot contact and remains open with the drum accessible"
+    ],
+    "instr": "Open the upper right dryer door, the one whose handle is next to the seam between the two dryers. Swing it outward so the drum is clearly accessible, and leave it open.",
+    "idx": 237
+  },
+  {
+    "case": "003752_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003752_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003752_door_hinge_or_open_close.jpg",
+    "mp4_kb": 129.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially closed oven was physically opened and remains open with the hand released and clear."
+    ],
+    "instr": "Open the door of the cream toaster oven on the tiled counter beside the wooden rolling pin. Leave the door open so the oven interior is accessible, then let go and move the hand clear of the door.",
+    "idx": 238
+  },
+  {
+    "case": "003772_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003772_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003772_door_hinge_or_open_close.jpg",
+    "mp4_kb": 81.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured robot contact pushed the passive faucet handle backward, and it remained in that position at the end."
+    ],
+    "instr": "Push the metal handle on top of the sink faucet backwards, toward the backsplash, to open the tap. Leave the handle in its pushed-back position.",
+    "idx": 239
   },
   {
     "case": "003820_door_hinge_or_open_close",
@@ -3480,7 +3736,37 @@
       "Unmet measured conditions: pen_outside_mug_at_end, rests_on_laptop, pen_released"
     ],
     "instr": "Take the black pen out of the white mug with the orange rim and handle. Set it down on the closed silver laptop beside the mug and let go, leaving the pen resting outside the mug.",
-    "idx": 224
+    "idx": 240
+  },
+  {
+    "case": "003852_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003852_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003852_door_hinge_or_open_close.jpg",
+    "mp4_kb": 173.3,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Open the hinged lid of the stainless waffle maker on the granite counter, beside the toaster. Let go of the handle and leave the lid open so the lower cooking plate is exposed.",
+    "idx": 241
+  },
+  {
+    "case": "003891_door_hinge_or_open_close",
+    "category": "door_hinge_or_open_close",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003891_door_hinge_or_open_close.mp4",
+    "poster": "gold_videos/003891_door_hinge_or_open_close.jpg",
+    "mp4_kb": 72.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially closed microwave door was physically opened and left open"
+    ],
+    "instr": "Open the stainless-steel microwave beneath the stacked dishes. Swing its door away from the front so the inside is accessible, and leave the door open.",
+    "idx": 242
   },
   {
     "case": "003990_door_hinge_or_open_close",
@@ -3496,7 +3782,7 @@
       "Paper moved from the table into the open grey bin and remained there after release"
     ],
     "instr": "Pick up the crumpled white paper from the small white table and put it into the open grey waste bin beside the recycling bins. Let go so the paper stays inside the bin.",
-    "idx": 225
+    "idx": 243
   },
   {
     "case": "004032_door_hinge_or_open_close",
@@ -3512,7 +3798,7 @@
       "The initially open door was physically pushed shut and remained shut after the gripper withdrew"
     ],
     "instr": "Close the open microwave door above the sink. Push it fully shut, then move the gripper away so the door stays closed on its own.",
-    "idx": 226
+    "idx": 244
   },
   {
     "case": "004035_door_hinge_or_open_close",
@@ -3528,7 +3814,7 @@
       "No measured robot contact supporting the observed closure"
     ],
     "instr": "Close the open silver oven door with the long black handle, next to the wooden drawers. Leave the door shut against the oven frame and move the gripper clear so it is no longer holding or pushing the door.",
-    "idx": 227
+    "idx": 245
   },
   {
     "case": "004107_door_hinge_or_open_close",
@@ -3542,7 +3828,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the red hardcover book on the wooden counter beside the sink, lifting its front cover until the inside pages are clearly exposed. Keep the book supported on the counter; the cover may remain held open.",
-    "idx": 228
+    "idx": 246
   },
   {
     "case": "004197_door_hinge_or_open_close",
@@ -3556,7 +3842,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the blue-and-red book lying on the wooden kitchen counter. Lift its front cover away from the pages so the inside of the book is clearly exposed. The book should remain on the counter; you may hold the cover open.",
-    "idx": 229
+    "idx": 247
   },
   {
     "case": "004221_door_hinge_or_open_close",
@@ -3572,7 +3858,7 @@
       "Open lid physically closed; kettle remains upright and supported with a settled closed lid"
     ],
     "instr": "Close the open black lid on the stainless steel kettle standing on the white board. Leave the kettle upright on the board with its lid resting shut over the opening.",
-    "idx": 230
+    "idx": 248
   },
   {
     "case": "004227_door_hinge_or_open_close",
@@ -3588,7 +3874,7 @@
       "No measured robot contact associated with closing the target"
     ],
     "instr": "Close the open gray cupboard door beneath the sink, beside the toy oven. Leave the door shut against the cabinet after moving the gripper away; the lower open cubby can stay as it is.",
-    "idx": 231
+    "idx": 249
   },
   {
     "case": "004269_door_hinge_or_open_close",
@@ -3602,7 +3888,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Close the open silver microwave door above the stove. Leave it shut against the wooden cabinet, then move the gripper clear so the door stays closed on its own.",
-    "idx": 232
+    "idx": 250
   },
   {
     "case": "004347_door_hinge_or_open_close",
@@ -3618,7 +3904,7 @@
       "No measured physical interaction chain from robot, directly or through a movable prop, to the moving door"
     ],
     "instr": "Close the open microwave door above the sink. Let go of it and leave it shut against its frame.",
-    "idx": 233
+    "idx": 251
   },
   {
     "case": "004425_door_hinge_or_open_close",
@@ -3632,7 +3918,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Close the open silver microwave door above the stove. Leave it shut against its frame, with the robot hand clear of the door.",
-    "idx": 234
+    "idx": 252
   },
   {
     "case": "004495_door_hinge_or_open_close",
@@ -3648,7 +3934,7 @@
       "The initially closed microwave door was physically opened and left accessible."
     ],
     "instr": "Open the microwave above the sink by pulling its gray handle. Leave the door open so the inside of the microwave is accessible.",
-    "idx": 235
+    "idx": 253
   },
   {
     "case": "004587_door_hinge_or_open_close",
@@ -3664,7 +3950,7 @@
       "Door physically closes and remains shut after the hand withdraws"
     ],
     "instr": "Close the open silver cabinet door beneath the vented panel, to the left of the oven. Leave it shut against the cabinet and move the hand clear so the door stays closed on its own.",
-    "idx": 236
+    "idx": 254
   },
   {
     "case": "004767_door_hinge_or_open_close",
@@ -3680,7 +3966,7 @@
       "The initially closed microwave was physically opened and its entrance remains accessible"
     ],
     "instr": "Open the microwave above the sink by pulling its gray handle. Leave the door open so the inside of the microwave is accessible.",
-    "idx": 237
+    "idx": 255
   },
   {
     "case": "004837_door_hinge_or_open_close",
@@ -3696,7 +3982,7 @@
       "The initially closed microwave was opened by measured robot contact and its cavity remains accessible."
     ],
     "instr": "Open the silver microwave door above the sink by pulling its vertical handle. Leave the door open so the blue bowl inside is accessible.",
-    "idx": 238
+    "idx": 256
   },
   {
     "case": "004849_door_hinge_or_open_close",
@@ -3712,7 +3998,7 @@
       "Door moved from open to shut through recorded contact and remained shut"
     ],
     "instr": "Close the open silver fridge door beside the wood-fronted drawers so it sits shut against the fridge cabinet.",
-    "idx": 239
+    "idx": 257
   },
   {
     "case": "004975_door_hinge_or_open_close",
@@ -3726,7 +4012,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the microwave above the sink by pulling its handle. Leave the door open so the inside is accessible.",
-    "idx": 240
+    "idx": 258
   },
   {
     "case": "000122_drawer_slide",
@@ -3742,7 +4028,7 @@
       "The initially open drawer moved through measured robot contact and finishes against the cabinet stop."
     ],
     "instr": "Push the open top drawer immediately to the left of the stove closed, so its wooden front sits flush with the cabinet.",
-    "idx": 241
+    "idx": 259
   },
   {
     "case": "000255_drawer_slide",
@@ -3758,7 +4044,7 @@
       "The initially open target was physically pushed shut and remains shut with the hand withdrawn"
     ],
     "instr": "Close the open pale wooden cabinet door above the stainless range hood. Leave it shut and withdraw the gripper so the door stays closed on its own.",
-    "idx": 242
+    "idx": 260
   },
   {
     "case": "000771_drawer_slide",
@@ -3774,7 +4060,7 @@
       "Unmet: drawer_shut, physical_push_observed"
     ],
     "instr": "Close the open top drawer of the dark wooden dresser beneath the shoes. Leave the drawer shut after moving the hand away.",
-    "idx": 243
+    "idx": 261
   },
   {
     "case": "000991_drawer_slide",
@@ -3790,7 +4076,7 @@
       "Marker transferred, released and supported inside the bowl"
     ],
     "instr": "Pick up the green-capped marker lying on the wooden worktop and put it inside the small patterned bowl behind it. Let go of the marker and move the hand clear, leaving the marker resting in the bowl.",
-    "idx": 244
+    "idx": 262
   },
   {
     "case": "001023_drawer_slide",
@@ -3806,7 +4092,7 @@
       "Screwdriver picked up and left supported in the yellow bowl after release."
     ],
     "instr": "Pick up the black-and-yellow screwdriver lying on the wooden counter and put it into the yellow bowl. Let go so the screwdriver is left resting in the bowl without support from the gripper.",
-    "idx": 245
+    "idx": 263
   },
   {
     "case": "001071_drawer_slide",
@@ -3822,7 +4108,7 @@
       "The initially closed target drawer was physically pulled open and remains accessible at the end"
     ],
     "instr": "Open the top drawer immediately to the left of the stove, beneath the granite counter. Pull it out so the inside is accessible and leave it open.",
-    "idx": 246
+    "idx": 264
   },
   {
     "case": "001087_drawer_slide",
@@ -3838,7 +4124,7 @@
       "The initially closed target drawer was opened through measured robot contact and remains accessible on its slides."
     ],
     "instr": "Open the wide top white drawer directly beneath the black tool organizer on the wooden worktop. Pull it out far enough to expose and access the tape rolls inside, and leave it open.",
-    "idx": 247
+    "idx": 265
   },
   {
     "case": "001211_drawer_slide",
@@ -3854,7 +4140,7 @@
       "The initially closed right door opened through measured physical interaction and remained open with the hand released and clear"
     ],
     "instr": "Open the right-hand door of the upper wooden cupboard, above the fruit bowl and onion tray. It is the closed door beside the already open left door. Leave it open enough to access the dishes, then let go and move the hand clear.",
-    "idx": 248
+    "idx": 266
   },
   {
     "case": "001226_drawer_slide",
@@ -3870,7 +4156,7 @@
       "The initially closed target glass door was opened through finger contact and remains open after release"
     ],
     "instr": "Open the glass cabinet door beside the wooden side cabinet, using its vertical silver handle. Leave it visibly open so the shelves can be accessed, and let go of the handle.",
-    "idx": 249
+    "idx": 267
   },
   {
     "case": "001326_drawer_slide",
@@ -3886,7 +4172,7 @@
       "The correct drawer moved farther open through measured contact and its wooden interior remains accessible at the end."
     ],
     "instr": "Open the wide white drawer directly below the books and small turquoise box on the countertop. Pull it farther out from its slightly ajar starting position so the wooden interior is clearly accessible.",
-    "idx": 250
+    "idx": 268
   },
   {
     "case": "001382_drawer_slide",
@@ -3902,7 +4188,7 @@
       "Hand still contacts or supports the drawer"
     ],
     "instr": "Open the wide top drawer beneath the white countertop, immediately beside the stainless refrigerator. Pull it out far enough to expose and access its contents, then let go and leave it open.",
-    "idx": 251
+    "idx": 269
   },
   {
     "case": "001466_drawer_slide",
@@ -3916,7 +4202,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the upper drawer beneath the pale cup and saucer, beside the turquoise bowl at the end of the kitchen counter. Leave the drawer open after letting go of its handle.",
-    "idx": 252
+    "idx": 270
   },
   {
     "case": "001508_drawer_slide",
@@ -3932,7 +4218,7 @@
       "The initially closed top drawer was physically pulled open and left open after release"
     ],
     "instr": "Open the top drawer beneath the dish-drying rack, next to the sink. Pull it out far enough to expose its interior, then let go and leave it open.",
-    "idx": 253
+    "idx": 271
   },
   {
     "case": "001894_drawer_slide",
@@ -3946,7 +4232,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Close the open upper gray fabric drawer above the lower drawer, beside the white pad. Push it fully back into its frame so it stays closed.",
-    "idx": 254
+    "idx": 272
   },
   {
     "case": "002172_drawer_slide",
@@ -3962,7 +4248,7 @@
       "Upper drawer physically opened from a closed start and remains supported with accessible interior"
     ],
     "instr": "Open the gray fabric drawer directly above the lowest drawer, beside the white foam pad. Pull it outward so its open interior is readily accessible, leaving it supported by the organizer.",
-    "idx": 255
+    "idx": 273
   },
   {
     "case": "002272_drawer_slide",
@@ -3976,7 +4262,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Close the open lower drawer of the gray cabinet so its front sits back against the cabinet.",
-    "idx": 256
+    "idx": 274
   },
   {
     "case": "002392_drawer_slide",
@@ -3992,7 +4278,7 @@
       "The initially open red drawer was physically closed and remained shut after the gripper withdrew"
     ],
     "instr": "Close the open drawer with the red front and black handle on the cream cabinet. Leave it closed and withdraw the gripper so the drawer stays shut on its own.",
-    "idx": 257
+    "idx": 275
   },
   {
     "case": "002412_drawer_slide",
@@ -4008,7 +4294,7 @@
       "Bottom drawer was physically pushed closed and remained shut after the hand moved away."
     ],
     "instr": "Close the open bottom drawer of the metal cabinet beneath the bowl and green sponge. Push it back into the cabinet so it stays shut when the hand moves away.",
-    "idx": 258
+    "idx": 276
   },
   {
     "case": "002442_drawer_slide",
@@ -4024,7 +4310,7 @@
       "Upper drawer moved from closed to open through measured hand contact and remains supported."
     ],
     "instr": "Open the upper gray fabric drawer in the metal rack. Pull it outward by its fabric loop so the open interior is accessible, leaving the drawer supported by the rack.",
-    "idx": 259
+    "idx": 277
   },
   {
     "case": "002502_drawer_slide",
@@ -4040,7 +4326,41 @@
       "Drawer leaves its passive rail envelope"
     ],
     "instr": "Open the upper drawer of the gray cabinet beside the cream pad. Pull it outward so the inside of the drawer is accessible, and leave it open.",
-    "idx": 260
+    "idx": 278
+  },
+  {
+    "case": "002589_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002589_drawer_slide.mp4",
+    "poster": "gold_videos/002589_drawer_slide.jpg",
+    "mp4_kb": 137.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially open lower drawer closed through measured robot contact and remained flush and settled."
+    ],
+    "instr": "Close the open lower gray drawer in the cabinet beside the white work pad. Push it fully back into the cabinet so its front sits flush with the cabinet and the drawer stays closed.",
+    "idx": 279
+  },
+  {
+    "case": "002616_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002616_drawer_slide.mp4",
+    "poster": "gold_videos/002616_drawer_slide.jpg",
+    "mp4_kb": 86.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Passive guide, collision surfaces and arm-drive source checked; no general penetration proof",
+      "Satisfied mechanism_and_actuation",
+      "Satisfied initially_closed"
+    ],
+    "instr": "Open the red-front drawer with the black handle in the pale wooden box on the counter, so its wooden interior is clearly exposed. Leave the drawer open.",
+    "idx": 280
   },
   {
     "case": "002688_drawer_slide",
@@ -4054,7 +4374,39 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Open the top drawer directly beneath the metal countertop, the one above the two lower drawer fronts. Pull it outward so that its empty interior is clearly exposed, and leave it open.",
-    "idx": 261
+    "idx": 281
+  },
+  {
+    "case": "002706_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002706_drawer_slide.mp4",
+    "poster": "gold_videos/002706_drawer_slide.jpg",
+    "mp4_kb": 107.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Drawer physically closed and remains seated with the hand clear"
+    ],
+    "instr": "Close the open drawer with the red front and black loop handle in the small wooden cabinet. Leave it closed after moving the hand clear of the handle.",
+    "idx": 282
+  },
+  {
+    "case": "002733_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002733_drawer_slide.mp4",
+    "poster": "gold_videos/002733_drawer_slide.jpg",
+    "mp4_kb": 89.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Middle drawer was physically opened and remains open at the end"
+    ],
+    "instr": "Open the middle drawer of the steel cabinet—the drawer between the upper and lower black-handled drawers. Pull it out so its interior is clearly accessible, and leave it open.",
+    "idx": 283
   },
   {
     "case": "002760_drawer_slide",
@@ -4068,7 +4420,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Close the open top drawer of the gray cabinet beneath the countertop with the bottles and bowl. Push it fully into the cabinet so its front is aligned with the closed drawers below, then move the hand clear and leave the drawer closed.",
-    "idx": 262
+    "idx": 284
   },
   {
     "case": "002787_drawer_slide",
@@ -4084,7 +4436,7 @@
       "The initially open middle drawer moved inward through measured physical contact and remained seated."
     ],
     "instr": "Close the open middle drawer of the metal kitchen cabinet, beneath the partly open top drawer. Push it back into the cabinet until its front is seated in the closed position.",
-    "idx": 263
+    "idx": 285
   },
   {
     "case": "002796_drawer_slide",
@@ -4100,7 +4452,23 @@
       "The initially closed bottom drawer was physically pulled open and its interior remained accessible at the end"
     ],
     "instr": "Open the bottom drawer of the stainless steel cabinet beneath the countertop. Pull it out far enough that its interior is clearly accessible, and leave it open.",
-    "idx": 264
+    "idx": 286
+  },
+  {
+    "case": "002859_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002859_drawer_slide.mp4",
+    "poster": "gold_videos/002859_drawer_slide.jpg",
+    "mp4_kb": 101.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Top drawer physically opened and remains accessible"
+    ],
+    "instr": "Open the top drawer of the metal cabinet, directly beneath the worktop with the bowl and green snack bag. Pull it outward so that its interior is clearly accessible, and leave it open.",
+    "idx": 287
   },
   {
     "case": "002868_drawer_slide",
@@ -4114,7 +4482,39 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Close the open middle drawer of the stainless-steel cabinet beneath the countertop with the bowl, red can, and black packet. Push it fully back into the cabinet so its front is aligned with the other drawer fronts, then leave it closed without the hand holding it in place.",
-    "idx": 265
+    "idx": 288
+  },
+  {
+    "case": "002931_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002931_drawer_slide.mp4",
+    "poster": "gold_videos/002931_drawer_slide.jpg",
+    "mp4_kb": 140.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially open top drawer moved closed on its passive slide through measured robot contact"
+    ],
+    "instr": "Close the open top drawer beneath the stainless counter with the bowl and remote on it. Push it back into the cabinet until its front is aligned with the closed drawers below.",
+    "idx": 289
+  },
+  {
+    "case": "002949_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002949_drawer_slide.mp4",
+    "poster": "gold_videos/002949_drawer_slide.jpg",
+    "mp4_kb": 173.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The originally open top drawer physically moved closed and remained flush and settled in its slide."
+    ],
+    "instr": "Close the open top drawer of the gray-brown cabinet, beneath the tabletop with the orange, small tin and dark packet. Leave the drawer shut, with its front aligned with the cabinet.",
+    "idx": 290
   },
   {
     "case": "002958_drawer_slide",
@@ -4130,7 +4530,7 @@
       "Middle drawer closed and settled after the hand withdrew; measured contact accounts for closure."
     ],
     "instr": "Close the open middle drawer of the gray cabinet beneath the beige counter, below the shallow upper drawer. Push it back into the cabinet so its front is shut, then move the hand clear and leave the drawer closed.",
-    "idx": 266
+    "idx": 291
   },
   {
     "case": "002967_drawer_slide",
@@ -4146,7 +4546,55 @@
       "The initially open middle drawer was physically pushed closed and left seated with the gripper clear"
     ],
     "instr": "Close the open middle drawer of the stainless-steel cabinet between the two sinks. It is the drawer beneath the shallow upper drawer and above the bottom drawer. Leave its front seated against the cabinet, with the gripper clear of the drawer.",
-    "idx": 267
+    "idx": 292
+  },
+  {
+    "case": "002976_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002976_drawer_slide.mp4",
+    "poster": "gold_videos/002976_drawer_slide.jpg",
+    "mp4_kb": 109.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct initially open drawer was physically pushed closed and left resting without hand contact"
+    ],
+    "instr": "Close the widely open middle drawer of the metal cabinet, directly below the partly open upper drawer and above the closed bottom drawer. Push it back into the cabinet until its front is closed, then leave it resting closed without the hand pressing on it.",
+    "idx": 293
+  },
+  {
+    "case": "003021_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003021_drawer_slide.mp4",
+    "poster": "gold_videos/003021_drawer_slide.jpg",
+    "mp4_kb": 163.9,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially open drawer physically slid shut and remained at rest in its cabinet"
+    ],
+    "instr": "Close the open drawer in the cream-colored tabletop cabinet, using its black loop handle or front. Leave the drawer shut.",
+    "idx": 294
+  },
+  {
+    "case": "003030_drawer_slide",
+    "category": "drawer_slide",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003030_drawer_slide.mp4",
+    "poster": "gold_videos/003030_drawer_slide.jpg",
+    "mp4_kb": 175.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured open drawer closed through robot contact and remained closed with the hand clear"
+    ],
+    "instr": "Close the open drawer in the small cream cabinet with the red drawer front and black loop handle. Leave the drawer closed after moving the gripper away.",
+    "idx": 295
   },
   {
     "case": "000142_fold_spread",
@@ -4162,7 +4610,7 @@
       "Coral bowl lifted by physical hand contact, then left upright supported on the black bowl with the hand clear."
     ],
     "instr": "Lift the coral-colored bowl and stack it upright on the black bowl. Let go and move the hand clear, leaving the bowls resting together on the table.",
-    "idx": 268
+    "idx": 296
   },
   {
     "case": "001313_fold_spread",
@@ -4178,7 +4626,7 @@
       "Pineapple transferred from saucepan and resting released inside basket"
     ],
     "instr": "Move the yellow toy pineapple with green leaves out of the black saucepan and into the orange-and-white checked fruit basket. Leave the pineapple resting in the basket with the other toy fruit, and let go of it.",
-    "idx": 269
+    "idx": 297
   },
   {
     "case": "000612_hang_unhang",
@@ -4194,7 +4642,7 @@
       "The initially open drawer was closed through measured robot contact and remained seated after the hand withdrew"
     ],
     "instr": "Close the open white drawer with the silver handle in the tall black cabinet. Leave its front seated in the cabinet, then move the hand clear so the drawer stays closed on its own.",
-    "idx": 270
+    "idx": 298
   },
   {
     "case": "000047_insert_remove",
@@ -4208,7 +4656,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the red-handled screwdriver lying on the table and put its metal shaft into the end hole of the wooden toolbox nearest the turquoise mug and red book box. Leave the screwdriver standing in that hole, supported by the toolbox, and let go.",
-    "idx": 271
+    "idx": 299
   },
   {
     "case": "000239_lid_cover",
@@ -4224,7 +4672,7 @@
       "Lid transferred by measured contact and remains supported around the flask mouth after hand withdrawal"
     ],
     "instr": "Pick up the black handled lid lying beside the white flask and put it on the flask’s open mouth. Let go so the lid remains seated on the flask.",
-    "idx": 272
+    "idx": 300
   },
   {
     "case": "000296_lid_cover",
@@ -4240,7 +4688,7 @@
       "Green lid covers the correct bottle mouth and remains supported after the hand withdraws."
     ],
     "instr": "Pick up the green lid lying on the table beside the clear bottle near the mugs. Put it over that bottle’s open mouth so it covers the opening, then let go and move the hand clear, leaving the lid supported on the bottle.",
-    "idx": 273
+    "idx": 301
   },
   {
     "case": "000467_lid_cover",
@@ -4256,7 +4704,7 @@
       "Unsatisfied conditions: nozzle_covered_through_final_window, supported_by_bottle_through_final_window"
     ],
     "instr": "Pick up the clear plastic cap lying beside the blue spray bottle near the wooden shape-sorter box. Put it over the bottle’s white spray nozzle, then let go so the cap stays on the bottle.",
-    "idx": 274
+    "idx": 302
   },
   {
     "case": "000523_lid_cover",
@@ -4272,7 +4720,7 @@
       "nut_fully_inside_target_at_end"
     ],
     "instr": "Pick up the small metal nut from the wooden table and put it inside the upright blue cup. Release it so it rests inside the cup, then move the hand clear.",
-    "idx": 275
+    "idx": 303
   },
   {
     "case": "000541_lid_cover",
@@ -4288,7 +4736,7 @@
       "Measured pickup, nozzle coverage, bottle support and released stable finish"
     ],
     "instr": "Put the clear cap onto the upright blue spray bottle beside the textbook and taped parcel. Leave the cap covering the white spray head and supported by the bottle after letting go.",
-    "idx": 276
+    "idx": 304
   },
   {
     "case": "000613_lid_cover",
@@ -4304,7 +4752,7 @@
       "No lid has the sustained covering, support and release relationship."
     ],
     "instr": "Take one purple lid from the stack on the wooden table and place it over the opening of the stacked clear lunch boxes beside the rice cooker. Leave the lid resting on the top container, covering its opening, and release it so the container supports it.",
-    "idx": 277
+    "idx": 305
   },
   {
     "case": "000631_lid_cover",
@@ -4322,7 +4770,7 @@
       "opening_covered_at_end"
     ],
     "instr": "Put the red lid on the clear food container beside it so that it covers the opening. Let go of the lid and leave it resting on the container.",
-    "idx": 278
+    "idx": 306
   },
   {
     "case": "000685_lid_cover",
@@ -4338,7 +4786,7 @@
       "Correct lid moved through measured finger contact and remains released, covering and supported on the bowl rim"
     ],
     "instr": "Pick up the small shiny lid lying beside the red bowl of beans and place it on the empty steel bowl with two side handles next to the frying pan. Leave the bowl covered, with the lid resting on its rim, and let go of the lid.",
-    "idx": 279
+    "idx": 307
   },
   {
     "case": "000739_lid_cover",
@@ -4354,7 +4802,7 @@
       "The cap is not seated over the bottle nozzle throughout the released end window"
     ],
     "instr": "Put the clear cap lying beside the remote onto the white nozzle of the blue-and-white bottle, leaving the bottle covered. Then pick up the yellow triangular block beside the small blue block and yellow arch and put it inside the dark-and-white patterned bowl. Leave both objects released and supported in their destinati",
-    "idx": 280
+    "idx": 308
   },
   {
     "case": "000757_lid_cover",
@@ -4370,7 +4818,7 @@
       "The lid covers the opening and remains supported by the bowl after finger withdrawal"
     ],
     "instr": "Put the off-center white lid onto the rectangular plastic bowl beside the gold bottle. Adjust it so it covers the bowl's opening, then leave it resting on the bowl without the robot holding or supporting it.",
-    "idx": 281
+    "idx": 309
   },
   {
     "case": "000961_lid_cover",
@@ -4386,7 +4834,7 @@
       "The original lid has not meaningfully left its starting position"
     ],
     "instr": "Take the lid off the black saucepan and place it on top of the orange cup beside the turquoise pot. Let go of the lid so it rests on the cup, leaving the black saucepan uncovered.",
-    "idx": 282
+    "idx": 310
   },
   {
     "case": "001244_lid_cover",
@@ -4402,7 +4850,7 @@
       "Supported lid transfer and release established"
     ],
     "instr": "Take the black lid off the deep pot on the stove and place it over the shallow silver pan beside the sink. Leave the pot uncovered and let go of the lid so it rests on the pan.",
-    "idx": 283
+    "idx": 311
   },
   {
     "case": "001329_lid_cover",
@@ -4418,7 +4866,7 @@
       "The intended lid was lifted by measured robot contact, covers the pan, and remains released and supported on it."
     ],
     "instr": "Pick up the larger silver lid with the raised bar handle, initially beside the gray shaker and separate from the smaller round lid. Place it over the opening of the shallow silver pan with the long wire handle, and let go so the lid rests on the pan.",
-    "idx": 284
+    "idx": 312
   },
   {
     "case": "001586_lid_cover",
@@ -4434,7 +4882,7 @@
       "Lid covers the opening and rests on the rim after release."
     ],
     "instr": "Cover the large gray pot with the glass lid resting on the neighboring burner. Place the lid over the pot’s opening, then let go and leave it resting securely on the rim.",
-    "idx": 285
+    "idx": 313
   },
   {
     "case": "001676_lid_cover",
@@ -4450,7 +4898,7 @@
       "The moved lid covers the pot and remains supported by its rim after the hand withdraws"
     ],
     "instr": "Put the loose glass lid from the white counter onto the turquoise pot on the black cooktop. Leave the lid covering the pot’s opening and resting on its rim, then let go and move the hand clear so the lid stays on the pot by itself.",
-    "idx": 286
+    "idx": 314
   },
   {
     "case": "001786_lid_cover",
@@ -4466,7 +4914,7 @@
       "The glass lid covers the pot and remains settled on its rim after the hand releases it."
     ],
     "instr": "Close the open black pot beside the frying pan with the glass lid lying on the counter. Leave the lid resting securely over the pot's opening, and release it so the pot supports it.",
-    "idx": 287
+    "idx": 315
   },
   {
     "case": "001808_lid_cover",
@@ -4482,7 +4930,7 @@
       "Unmet conditions: covers_opening_after_release, released, pot_support_contact"
     ],
     "instr": "Pick up the glass lid with the black knob from beside the pot and put it on the black pot. Let go of the lid so it stays resting on the pot and covers the opening.",
-    "idx": 288
+    "idx": 316
   },
   {
     "case": "002006_lid_cover",
@@ -4498,7 +4946,7 @@
       "Glass lid covers the pot, rests on its rim, and remains stable after the hand releases and withdraws"
     ],
     "instr": "Place the glass lid with the black knob over the open black pot with two side handles. Leave the lid resting on the pot's rim so it covers the opening, then let go and move the hand clear.",
-    "idx": 289
+    "idx": 317
   },
   {
     "case": "002204_lid_cover",
@@ -4514,7 +4962,7 @@
       "The moved lid covers the pot and remains supported after release."
     ],
     "instr": "Pick up the glass lid with the black knob from the counter and put it on the black pot. Leave the lid resting over the pot’s opening and let go of it.",
-    "idx": 290
+    "idx": 318
   },
   {
     "case": "002234_lid_cover",
@@ -4530,7 +4978,7 @@
       "The moved lid covers the pot and remains supported after physical release."
     ],
     "instr": "Cover the black pot beside the toaster with the loose glass lid lying beside the sink. Leave the lid resting over the pot’s opening and let go of it.",
-    "idx": 291
+    "idx": 319
   },
   {
     "case": "002444_lid_cover",
@@ -4546,7 +4994,103 @@
       "The correct lid was physically removed and is resting on the table; the bottle remains upright and open."
     ],
     "instr": "Remove the black loop-handled lid from the white bottle with the red tree emblem. Leave the bottle open and upright, and set the lid down on the table so it rests without the gripper supporting it.",
-    "idx": 292
+    "idx": 320
+  },
+  {
+    "case": "002454_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002454_lid_cover.mp4",
+    "poster": "gold_videos/002454_lid_cover.jpg",
+    "mp4_kb": 70.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured cap loosened through robot contact, returned to its closed seat, and remained closed on the upright supported bottle after release."
+    ],
+    "instr": "Slightly loosen the small cap on the tall tan bottle beside the wooden shape sorter and the tray of colored blocks, then close it again. Leave the cap seated on the bottle and let go, with the bottle standing on the table.",
+    "idx": 321
+  },
+  {
+    "case": "002464_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002464_lid_cover.mp4",
+    "poster": "gold_videos/002464_lid_cover.jpg",
+    "mp4_kb": 148.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Target cap removed from the pump, released, and stably supported by the table."
+    ],
+    "instr": "Remove the clear protective cap from the upright purple-and-green spray bottle beside the tissue box and green drink can. Put the cap down on the table and let go, leaving the bottle uncovered.",
+    "idx": 322
+  },
+  {
+    "case": "002494_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002494_lid_cover.mp4",
+    "poster": "gold_videos/002494_lid_cover.jpg",
+    "mp4_kb": 122.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Cover removed from the correct bottle, released, and resting on the tabletop throughout the final observation window"
+    ],
+    "instr": "Remove the round silver cover from the glass shaker bottle beside the black mug. Put the cover down on the table and let go, leaving the bottle uncovered and the cover resting on the tabletop.",
+    "idx": 323
+  },
+  {
+    "case": "002534_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002534_lid_cover.mp4",
+    "poster": "gold_videos/002534_lid_cover.jpg",
+    "mp4_kb": 121.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially covering cap was physically removed and rests released on the table, clear of the nozzle"
+    ],
+    "instr": "Take the clear cap off the blue-and-green spray bottle beside the bowl of colored blocks and wooden sticks. Leave the bottle uncapped and put the cap down on the table, letting go of it.",
+    "idx": 324
+  },
+  {
+    "case": "002582_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002582_lid_cover.mp4",
+    "poster": "gold_videos/002582_lid_cover.jpg",
+    "mp4_kb": 133.9,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Lid physically removed, opening uncovered, lid supported and hand withdrawn"
+    ],
+    "instr": "Open the clear bowl containing the small labelled vials on the purple mat. Remove its clear lid and leave it resting beside or behind the bowl so the opening is uncovered, then withdraw the gripper.",
+    "idx": 325
+  },
+  {
+    "case": "002681_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002681_lid_cover.mp4",
+    "poster": "gold_videos/002681_lid_cover.jpg",
+    "mp4_kb": 99.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially seated lid was physically moved clear of the mug and remains held or supported away from its opening"
+    ],
+    "instr": "Remove the silver lid from the white mug on the purple mat, leaving the mug uncovered.",
+    "idx": 326
   },
   {
     "case": "002825_lid_cover",
@@ -4562,7 +5106,39 @@
       "The original lid was removed by physical contact and left released on the counter, with the jug upright and open."
     ],
     "instr": "Remove the red lid from the tall white jug on the kitchen counter. Leave the jug open and upright, and set the lid down on the counter so it is supported and no longer held by the robot.",
-    "idx": 293
+    "idx": 327
+  },
+  {
+    "case": "002870_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002870_lid_cover.mp4",
+    "poster": "gold_videos/002870_lid_cover.jpg",
+    "mp4_kb": 146.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Lid removed from pot, supported by the small wooden piece, and released in a settled state."
+    ],
+    "instr": "Lift the dark lid off the gray pot and place it on the small two-hole wooden rack beside the loose silver bolt. Leave the lid resting on that wooden piece and release it so the pot stays uncovered.",
+    "idx": 328
+  },
+  {
+    "case": "002888_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002888_lid_cover.mp4",
+    "poster": "gold_videos/002888_lid_cover.jpg",
+    "mp4_kb": 224.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct assembly was moved into the central group and left resting on the tabletop after release."
+    ],
+    "instr": "Move the joined green-and-blue block assembly nearest the open front edge of the table into the central group of loose blocks. Set the assembly down on the tabletop and release it so it rests there on its own.",
+    "idx": 329
   },
   {
     "case": "002897_lid_cover",
@@ -4578,7 +5154,23 @@
       "The lid moved safely inward, rests on the counter, and remains released and settled"
     ],
     "instr": "Move the small round glass-and-metal lid with the dark knob from the narrow front edge of the counter beside the sink onto a wider part of the counter, safely away from the edge. Leave it resting on the counter and release it.",
-    "idx": 294
+    "idx": 330
+  },
+  {
+    "case": "002906_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002906_lid_cover.mp4",
+    "poster": "gold_videos/002906_lid_cover.jpg",
+    "mp4_kb": 74.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The saucepan is open and its lid rests released on the table."
+    ],
+    "instr": "Uncover the small white saucepan beside the green bottle. Take its glass lid off and set the lid down on the table, leaving the pot open and the lid released and supported.",
+    "idx": 331
   },
   {
     "case": "002987_lid_cover",
@@ -4594,7 +5186,7 @@
       "The lid was physically removed and remains released on the stove, clear of the supported pot opening."
     ],
     "instr": "Remove the glass lid from the gray pot with orange handles on the stove. Leave the pot uncovered, set the lid down safely on the stove beside the pot, and let go of it.",
-    "idx": 295
+    "idx": 332
   },
   {
     "case": "003068_lid_cover",
@@ -4610,7 +5202,55 @@
       "The lid was physically moved clear and rests on the table with the pot open and hand withdrawn."
     ],
     "instr": "Uncover the small dark pot beside the toy hamburger on the blue plate. Remove its lid and leave it resting on the table so the pot stays open, then move the hand clear.",
-    "idx": 296
+    "idx": 333
+  },
+  {
+    "case": "003131_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003131_lid_cover.mp4",
+    "poster": "gold_videos/003131_lid_cover.jpg",
+    "mp4_kb": 247.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct lid was physically moved aside and left supported after release, uncovering the pot."
+    ],
+    "instr": "Remove the glass lid with the black knob from the large, deep black pot beside the frying pan. Leave the pot uncovered and set the lid down safely beside it, then let go.",
+    "idx": 334
+  },
+  {
+    "case": "003244_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003244_lid_cover.mp4",
+    "poster": "gold_videos/003244_lid_cover.jpg",
+    "mp4_kb": 202.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The lid is removed, supported by the counter and released in a settled state."
+    ],
+    "instr": "Remove the glass lid from the black pot in front of the kettle and toaster so the pot is open. Set the lid down on the counter beside the pot and let go, leaving it resting safely on the counter.",
+    "idx": 335
+  },
+  {
+    "case": "003300_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003300_lid_cover.mp4",
+    "poster": "gold_videos/003300_lid_cover.jpg",
+    "mp4_kb": 160.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The pot is uncovered and the lid is released and resting beside it"
+    ],
+    "instr": "Remove the glass lid from the black pot on the round white table. Set the lid down safely beside the pot and let go, leaving the pot open.",
+    "idx": 336
   },
   {
     "case": "003328_lid_cover",
@@ -4626,7 +5266,39 @@
       "The lid was physically moved off the initially covered pot and left supported on the counter, with the hand clear."
     ],
     "instr": "Remove the glass lid from the black two-handled pot. Put the lid down on the counter beside the pot and let go, leaving the pot open and the lid resting safely on the counter.",
-    "idx": 297
+    "idx": 337
+  },
+  {
+    "case": "003425_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003425_lid_cover.mp4",
+    "poster": "gold_videos/003425_lid_cover.jpg",
+    "mp4_kb": 169.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The lid was physically lifted from the pot and rests released on the counter near the brush; the pot is open."
+    ],
+    "instr": "Lift the silver lid off the pot and set it down on the wooden counter near the yellow brush. Leave the pot open and release the lid so it rests on the counter.",
+    "idx": 338
+  },
+  {
+    "case": "003479_lid_cover",
+    "category": "lid_cover",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003479_lid_cover.mp4",
+    "poster": "gold_videos/003479_lid_cover.jpg",
+    "mp4_kb": 188.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The lid was removed and rests on the left counter, with the pot open and hand released."
+    ],
+    "instr": "Remove the lid from the silver pot beside the stove. Put the lid on the left side of the wooden counter, near the yellow cloth, leaving the pot open and the lid resting on the counter after you let go.",
+    "idx": 339
   },
   {
     "case": "003515_lid_cover",
@@ -4642,7 +5314,7 @@
       "Pot is open; the released lid rests on the counter throughout the final observation window"
     ],
     "instr": "Remove the lid from the small silver pot beside the red and orange utensils. Set the lid down on the counter and leave the pot open.",
-    "idx": 298
+    "idx": 340
   },
   {
     "case": "000107_multi_step",
@@ -4658,7 +5330,7 @@
       "The door closed from an open start, reopened through measured robot contact, and remained open after release"
     ],
     "instr": "Close the glass shower door with the chrome pull handle beside the towel-covered chair, then open it again. Finish with the door visibly open and the robot letting go of the handle.",
-    "idx": 299
+    "idx": 341
   },
   {
     "case": "000126_multi_step",
@@ -4674,7 +5346,7 @@
       "Measured door closed, reopened, and remained ajar after the hand withdrew"
     ],
     "instr": "Close the slightly open white paneled door with the chrome lever, then open it again. Let go of the lever and move the hand away, leaving the door visibly ajar.",
-    "idx": 300
+    "idx": 342
   },
   {
     "case": "000354_multi_step",
@@ -4690,7 +5362,7 @@
       "The correct cupboard opened through measured robot contact, then remained closed after the hand withdrew."
     ],
     "instr": "Open the tall upper cupboard door immediately beside the right end of the stainless range hood, using its vertical metal handle. Then close that same door again and move the hand clear, leaving the cupboard closed.",
-    "idx": 301
+    "idx": 343
   },
   {
     "case": "000411_multi_step",
@@ -4706,7 +5378,7 @@
       "Cupboard physically opened, then closed and released in a settled state"
     ],
     "instr": "Open the upper wooden cupboard door above the metal drinks appliance, next to the pale end panel. Then close that same door again and let go, leaving it shut.",
-    "idx": 302
+    "idx": 344
   },
   {
     "case": "000632_multi_step",
@@ -4720,7 +5392,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn on the white extension power strip using the orange rocker switch beside its cable entry, then turn it off again. Leave the switch off when you finish.",
-    "idx": 303
+    "idx": 345
   },
   {
     "case": "000393_other",
@@ -4736,7 +5408,7 @@
       "The selected bottle changed from lying down to upright and remains on its base, supported by the counter without robot contact."
     ],
     "instr": "Stand the clear bottle with the dark blue label and blue cap upright on the granite counter. It is the lying bottle farther from the raised bar ledge, beside the lighter-labelled bottle. Let go so it stays standing on its base without the gripper supporting it.",
-    "idx": 304
+    "idx": 346
   },
   {
     "case": "000431_other",
@@ -4752,7 +5424,7 @@
       "The can was physically reoriented and remains upright, supported and released."
     ],
     "instr": "Put the dented yellow-green drink can beside the black desk mat upright on the desk. Let go of it so it remains standing on its base.",
-    "idx": 305
+    "idx": 347
   },
   {
     "case": "000011_pick_place",
@@ -4768,7 +5440,7 @@
       "The correct red toy moved from the table into the basket and remained there after release."
     ],
     "instr": "Pick up the rounded red toy with the blue circular label that starts beside the pineapple and blue toaster oven. Put it inside the gingham-lined basket with the other toy food, and let go so it stays in the basket.",
-    "idx": 306
+    "idx": 348
   },
   {
     "case": "000109_pick_place",
@@ -4782,7 +5454,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the red-orange plush apple from the black ribbed tray and put it on the bare tabletop. Let go of it so it rests on the table outside the tray.",
-    "idx": 307
+    "idx": 349
   },
   {
     "case": "000242_pick_place",
@@ -4798,7 +5470,7 @@
       "The target was moved by robot contact and remains released, settled and supported on the chair"
     ],
     "instr": "Move the white paper bag with black writing from the clothing-filled box onto the adjacent tan chair seat. Let go of the bag so that the chair supports it.",
-    "idx": 308
+    "idx": 350
   },
   {
     "case": "000261_pick_place",
@@ -4814,7 +5486,7 @@
       "The previously separate tea pouch was moved by measured hand contact and remains released inside the mug"
     ],
     "instr": "Pick up the tea bag from the wooden counter and put it inside the white coffee mug on the cardboard box. Let go of the tea bag so that it stays in the mug.",
-    "idx": 309
+    "idx": 351
   },
   {
     "case": "000705_pick_place",
@@ -4830,7 +5502,7 @@
       "The ball is not stably contained and released at the end"
     ],
     "instr": "Pick up the green spiky ball from the tiled counter and put it inside the clear cup with the green band. Let go of the ball so it stays in the cup.",
-    "idx": 310
+    "idx": 352
   },
   {
     "case": "000792_pick_place",
@@ -4846,7 +5518,7 @@
       "Green ball transferred from bowl and rests released on the plate"
     ],
     "instr": "Take the green ball out of the cream bowl and put it on the white plate that starts with the purple ball. Let go so the green ball rests on the plate.",
-    "idx": 311
+    "idx": 353
   },
   {
     "case": "000826_pick_place",
@@ -4862,7 +5534,7 @@
       "The banded ball moved from the table and remains supported on the yellow plate after release"
     ],
     "instr": "Put the small white ball with the black band onto the yellow plate. Let go so the ball rests on the plate without being held by the gripper.",
-    "idx": 312
+    "idx": 354
   },
   {
     "case": "000962_pick_place",
@@ -4878,7 +5550,7 @@
       "Unmet final relations: outside_bowl, supported_at_table_height, table_support_contact"
     ],
     "instr": "Take the small green spiked ball out of the olive-colored bowl beside the decorated plate and put it on the table. Let go of the ball so it rests on the tablecloth outside the bowl.",
-    "idx": 313
+    "idx": 355
   },
   {
     "case": "001027_pick_place",
@@ -4894,7 +5566,7 @@
       "The tennis ball was physically lifted and is resting on the window sill after release"
     ],
     "instr": "Pick up the yellow-green tennis ball beside the tissues and books on the white counter. Put it on the raised window sill and let go, leaving it resting there without support from the robot.",
-    "idx": 314
+    "idx": 356
   },
   {
     "case": "001123_pick_place",
@@ -4910,7 +5582,7 @@
       "Conditions not met: drawer_pushed_after_placement, banana_inside_after_release"
     ],
     "instr": "Put the peeled banana toy from the counter into the open wooden drawer beside the refrigerator, which is the first drawer from the right when facing the cabinets. Leave the banana resting inside with the other toy food, then push the drawer back inward.",
-    "idx": 315
+    "idx": 357
   },
   {
     "case": "001185_pick_place",
@@ -4926,7 +5598,7 @@
       "Banana moved out of the basket and rests, released, on the bare tabletop"
     ],
     "instr": "Take the banana toy out of the checkered basket and put it on the bare tabletop. Let go so that the banana rests on the table without being held by the gripper.",
-    "idx": 316
+    "idx": 358
   },
   {
     "case": "001288_pick_place",
@@ -4942,7 +5614,7 @@
       "Box moved toward backsplash and remained supported, loaded and released."
     ],
     "instr": "Move the open red-and-white checked box of toy fruit farther onto the counter, toward the backsplash. Leave the box resting on the counter with its contents inside, and let go of it.",
-    "idx": 317
+    "idx": 359
   },
   {
     "case": "001611_pick_place",
@@ -4958,7 +5630,7 @@
       "The loose green target was picked up and left supported inside the bowl after release"
     ],
     "instr": "Pick up the short green octagonal block resting beside the blue book and the blue-and-white patterned bowl. Put it inside that bowl and let go, leaving it resting there.",
-    "idx": 318
+    "idx": 360
   },
   {
     "case": "001743_pick_place",
@@ -4974,7 +5646,7 @@
       "The numbered cube passed through the square opening and remains released and supported inside the sorter."
     ],
     "instr": "Pick up the pale wooden cube marked “4” from the patterned bowl and put it inside the wooden shape-sorting box through the square opening. Let go so the cube remains inside the box.",
-    "idx": 319
+    "idx": 361
   },
   {
     "case": "001798_pick_place",
@@ -4990,7 +5662,7 @@
       "Connected blocks moved from the interior shelf and rest released on the cabinet top"
     ],
     "instr": "Move the connected yellow and green toy blocks from the open shelf to the top of the white cabinet. Leave the blocks resting on the cabinet top and release them.",
-    "idx": 320
+    "idx": 362
   },
   {
     "case": "002325_pick_place",
@@ -5006,7 +5678,7 @@
       "Blue ring was removed from its peg and is resting freely on the tabletop beside the platform"
     ],
     "instr": "Remove the blue ring from the peg on the numbered wooden platform and put it on the tabletop beside the platform. Let go of the ring so it rests on the table.",
-    "idx": 321
+    "idx": 363
   },
   {
     "case": "002335_pick_place",
@@ -5022,7 +5694,55 @@
       "Pen was physically extracted and is released, supported and settled on the counter outside the mug"
     ],
     "instr": "Take the black pen out of the white mug with the orange interior and handle. Place the pen on the countertop and let go, leaving it resting on the counter outside the mug.",
-    "idx": 322
+    "idx": 364
+  },
+  {
+    "case": "002405_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002405_pick_place.mp4",
+    "poster": "gold_videos/002405_pick_place.jpg",
+    "mp4_kb": 70.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The selected mushroom moved from the board and remains released inside the saucepan"
+    ],
+    "instr": "Pick up the large brown mushroom beside the wooden spatula on the white cutting board and put it inside the open white saucepan on the stove. Let go so the mushroom remains in the pot without the gripper supporting it.",
+    "idx": 365
+  },
+  {
+    "case": "002445_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002445_pick_place.mp4",
+    "poster": "gold_videos/002445_pick_place.jpg",
+    "mp4_kb": 121.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Book was physically moved into the container and remains supported there after release"
+    ],
+    "instr": "Pick up the orange-and-white book standing on the desk and put it inside the open black container beside it. Let go of the book so it remains supported in the container.",
+    "idx": 366
+  },
+  {
+    "case": "002475_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002475_pick_place.mp4",
+    "poster": "gold_videos/002475_pick_place.jpg",
+    "mp4_kb": 165.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Notebook was physically lifted and remains released and supported inside the box"
+    ],
+    "instr": "Pick up the dark spiral notebook resting on the mustard sofa’s arm and put it inside the open cardboard box containing clothes. Let go so the notebook stays supported in the box.",
+    "idx": 367
   },
   {
     "case": "002682_pick_place",
@@ -5039,7 +5759,7 @@
       "supported_by_bag_at_end"
     ],
     "instr": "Pick up the yellow thermos standing beside the floral shopping bag and put it inside that bag. Let go of the thermos so it stays supported inside the bag.",
-    "idx": 323
+    "idx": 368
   },
   {
     "case": "002700_pick_place",
@@ -5055,7 +5775,7 @@
       "Bottle moved from the tabletop and remained upright, released and supported by the book"
     ],
     "instr": "Move the white bottle from the black tabletop onto the blue Machine Learning book. Leave the bottle standing on the book and let go so it rests there on its own.",
-    "idx": 324
+    "idx": 369
   },
   {
     "case": "002763_pick_place",
@@ -5071,7 +5791,7 @@
       "The identified loose bottle moved into the clear tray and remained supported after release."
     ],
     "instr": "Put the loose white-labelled bottle lying beside the clear container, on the side nearest the power strip, into that container with the other bottles. Let go so that the bottle stays supported inside the container.",
-    "idx": 325
+    "idx": 370
   },
   {
     "case": "002808_pick_place",
@@ -5087,7 +5807,7 @@
       "The loose target was lifted by finger contact and remained supported inside the bowl after release"
     ],
     "instr": "Pick up the loose white-labeled bottle lying on the table beside the clear round lid, and put it into the clear bowl that already holds other bottles. Let go so the bottle stays in the bowl without the gripper supporting it.",
-    "idx": 326
+    "idx": 371
   },
   {
     "case": "002817_pick_place",
@@ -5103,7 +5823,71 @@
       "Both designated bottles are not resting inside the clear container"
     ],
     "instr": "Take the two neighboring green- and purple-banded bottles at the end of the crowded compartment of the wooden tray and put them inside the clear container on the purple mat. Leave both bottles released and resting in the container.",
-    "idx": 327
+    "idx": 372
+  },
+  {
+    "case": "002889_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002889_pick_place.mp4",
+    "poster": "gold_videos/002889_pick_place.jpg",
+    "mp4_kb": 101.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Bottle moved from the armrest and rests released inside the clothing-filled box"
+    ],
+    "instr": "Put the clear bottle with the blue cap from the chair armrest into the open cardboard box containing dark clothing. Let go of the bottle and leave it resting inside the box.",
+    "idx": 373
+  },
+  {
+    "case": "002916_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002916_pick_place.mp4",
+    "poster": "gold_videos/002916_pick_place.jpg",
+    "mp4_kb": 168.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Green bottle remains inside the carton, supported inside after gripper release."
+    ],
+    "instr": "Put the green tea bottle into the open white printed carton at the back of the table. Release it so it stays inside the carton without the gripper supporting it.",
+    "idx": 374
+  },
+  {
+    "case": "002979_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002979_pick_place.mp4",
+    "poster": "gold_videos/002979_pick_place.jpg",
+    "mp4_kb": 139.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Target bottle is resting on the can after physical manipulation and release"
+    ],
+    "instr": "Pick up the clear bottle with the blue cap next to the black soda can, and put it on top of the can. Let go so the bottle remains supported by the can.",
+    "idx": 375
+  },
+  {
+    "case": "002997_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002997_pick_place.mp4",
+    "poster": "gold_videos/002997_pick_place.jpg",
+    "mp4_kb": 103.1,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Bottle was physically picked up and remains inside the mug, supported after release and hand clearance"
+    ],
+    "instr": "Pick up the slim green-and-yellow bottle standing on the black table beside the pale-yellow mug, and put the bottle into the mug. Let go so the mug holds the bottle, and move the hand clear.",
+    "idx": 376
   },
   {
     "case": "003105_pick_place",
@@ -5117,7 +5901,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Put the silver tube with the red cap into the black purse on the adjoining small table. It is the tube lying beside the white, dark-blue-capped tube and the green packet. Let go so the tube stays inside the purse.",
-    "idx": 328
+    "idx": 377
   },
   {
     "case": "003174_pick_place",
@@ -5133,7 +5917,7 @@
       "No measured gripper-object interaction"
     ],
     "instr": "Put the green bottle with the white cap from the counter onto the top of the microwave. Let go so the bottle rests on the microwave without the gripper supporting it.",
-    "idx": 329
+    "idx": 378
   },
   {
     "case": "003413_pick_place",
@@ -5149,7 +5933,7 @@
       "The specified bottle moved from the cabinet shelf to the counter through measured hand contact and remained supported after release."
     ],
     "instr": "Take the blue lens-cleaner bottle next to the blue box out of the open cabinet and put it on the countertop below. Let go of the bottle so it stays supported on the counter.",
-    "idx": 330
+    "idx": 379
   },
   {
     "case": "003420_pick_place",
@@ -5165,7 +5949,7 @@
       "Unmet conditions: contained_at_end, supported_by_mug_at_end"
     ],
     "instr": "Pick up the dark blue pen lying on the table beside the blue bag and put it into the white mug. Let go so the pen stays inside the mug without the robot supporting it.",
-    "idx": 331
+    "idx": 380
   },
   {
     "case": "003570_pick_place",
@@ -5181,7 +5965,7 @@
       "Unmet conditions: bowl_on_shelf, case_inside_bowl, meaningful_bowl_motion"
     ],
     "instr": "Move the dark blue bowl from the white plate onto the extended wooden shelf beside the cabinet. Then put the small white earbud case from the windowsill inside the bowl. Leave both objects resting there after letting go.",
-    "idx": 332
+    "idx": 381
   },
   {
     "case": "003648_pick_place",
@@ -5197,7 +5981,7 @@
       "The pot is not fully inside the microwave at the end"
     ],
     "instr": "Put the gray pot with dark side grips into the open microwave. Let go and leave the pot resting inside the microwave, with the gripper clear of it.",
-    "idx": 333
+    "idx": 382
   },
   {
     "case": "003797_pick_place",
@@ -5213,7 +5997,7 @@
       "One or more measured placement, release, starting-state or contact conditions failed."
     ],
     "instr": "Pick up the purple bowl beside the yellow bowl and orange toy car, and put it on the raised windowsill. Let go of the bowl so it rests on the sill without the robot supporting it.",
-    "idx": 334
+    "idx": 383
   },
   {
     "case": "003801_pick_place",
@@ -5231,7 +6015,7 @@
       "toward_near_edge"
     ],
     "instr": "Take the green tube with yellow end caps out of the yellow mug and place it upright on the table in front of the mug, toward the near edge. Let go so the tube stands on its own.",
-    "idx": 335
+    "idx": 384
   },
   {
     "case": "003837_pick_place",
@@ -5247,7 +6031,37 @@
       "Target released and supported inside the drawer"
     ],
     "instr": "Put the blue Ziploc box with the orange-red end panel, lying on the counter beside the green bottle, into the open drawer below. Let go of it so it rests inside the drawer with the other packages.",
-    "idx": 336
+    "idx": 385
+  },
+  {
+    "case": "003857_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003857_pick_place.mp4",
+    "poster": "gold_videos/003857_pick_place.jpg",
+    "mp4_kb": 225.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The correct carton moved from the bowl and remains contained and supported inside the black pot after release"
+    ],
+    "instr": "Pick up the small brown chocolate carton resting in the cream bowl near the light-blue oven. Put it inside the open black pot beside the large gray plate, and let go so the carton stays in the pot without being held by the robot.",
+    "idx": 386
+  },
+  {
+    "case": "003865_pick_place",
+    "category": "pick_place",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003865_pick_place.mp4",
+    "poster": "gold_videos/003865_pick_place.jpg",
+    "mp4_kb": 217.4,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Pick up the open yellow basket with the red-and-white checked lining and toy fruit beside the sink. Put the basket inside the sink, then let go so it rests there without the robot holding it.",
+    "idx": 387
   },
   {
     "case": "003881_pick_place",
@@ -5263,7 +6077,7 @@
       "The carton was physically removed from the bin and released onto the tabletop"
     ],
     "instr": "Take the silver-gray carton out of the black bin labeled “LANDFILL ONLY” and put it on the table. Let go of the carton so it rests on the tabletop outside the bin.",
-    "idx": 337
+    "idx": 388
   },
   {
     "case": "003892_pick_place",
@@ -5279,7 +6093,7 @@
       "The loaded tray was physically lifted and released onto the bare table with its jar retained and supported."
     ],
     "instr": "Pick up the shallow grey tray resting on the yellow cloth over the black box and place it on the bare tabletop. Keep the green jar in the tray, then let go so the tray rests on the table without the robot supporting it.",
-    "idx": 338
+    "idx": 389
   },
   {
     "case": "003910_pick_place",
@@ -5295,7 +6109,7 @@
       "The correct jar moved from the bin to the table, was released, and remains independently supported."
     ],
     "instr": "Pick up the clear container with the green lid that is leaning out of the grey bin beside the cardboard tube and drink can. Put it on the wooden table outside the bin, and let go so that it rests on the table by itself.",
-    "idx": 339
+    "idx": 390
   },
   {
     "case": "003970_pick_place",
@@ -5311,7 +6125,7 @@
       "One or more task conditions were not met"
     ],
     "instr": "Open the initially closed wooden door on the left side of the cabinet directly above the stove hood. Pull its metal handle so that the cabinet opening is accessible, then let go and move the hand clear, leaving the door open. The neighboring door is already open and is not the target.",
-    "idx": 340
+    "idx": 391
   },
   {
     "case": "004057_pick_place",
@@ -5327,7 +6141,7 @@
       "Final released and supported cabinet placement was not sustained: whole_can_inside, rests_on_shelf"
     ],
     "instr": "Put the red soda can from the counter inside the open upper cabinet. Let go of the can so it rests on the cabinet shelf.",
-    "idx": 341
+    "idx": 392
   },
   {
     "case": "004063_pick_place",
@@ -5341,7 +6155,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Put both tall drink cans standing on top of the white coffee maker into the green trash bin beside it. Let go of the cans so they remain inside the bin, then close its lid.",
-    "idx": 342
+    "idx": 393
   },
   {
     "case": "004548_pick_place",
@@ -5357,7 +6171,7 @@
       "The correct mug was physically moved, released, and rests inside the drawer"
     ],
     "instr": "Put the orange-red mug beside the sink into the open white drawer. Let go of it so it rests inside the drawer, and move the hand clear.",
-    "idx": 343
+    "idx": 394
   },
   {
     "case": "004596_pick_place",
@@ -5373,7 +6187,7 @@
       "Unsatisfied conditions: contained_after_release, released_from_hand"
     ],
     "instr": "Put the grey cylindrical piece beside the sink into the orange handled cup next to it. Let go so the grey piece stays in the cup.",
-    "idx": 344
+    "idx": 395
   },
   {
     "case": "004620_pick_place",
@@ -5389,7 +6203,7 @@
       "The cup did not move meaningfully from the sofa seat."
     ],
     "instr": "Move the black measuring cup from the orange throw on the sofa seat onto the sofa's left armrest, beside the silver appliance and ribbed hose. Let go of the cup so it rests on the armrest without the robot supporting it.",
-    "idx": 345
+    "idx": 396
   },
   {
     "case": "004780_pick_place",
@@ -5405,7 +6219,7 @@
       "Neither initially-tabletop fork meets transfer, containment and stable release conditions"
     ],
     "instr": "Pick up one of the white forks lying on the table and put it in the black utensil box. Let go so the fork stays supported inside the box.",
-    "idx": 346
+    "idx": 397
   },
   {
     "case": "004972_pick_place",
@@ -5421,7 +6235,7 @@
       "The knife was picked up and remains released and supported inside the tray."
     ],
     "instr": "Pick up the red-handled butter knife lying on the orange couch beside the wooden spoon and scattered silver utensils. Put it inside the wooden cutlery tray on the gray crate, and let go so that the knife remains supported by the tray.",
-    "idx": 347
+    "idx": 398
   },
   {
     "case": "004990_pick_place",
@@ -5437,7 +6251,7 @@
       "Knife is removed and rests released on the holder"
     ],
     "instr": "Take the silver butter knife out of the green thermos and place it on the wooden cutlery holder. Let go of the knife so it rests on the holder.",
-    "idx": 348
+    "idx": 399
   },
   {
     "case": "005325_pick_place",
@@ -5453,7 +6267,7 @@
       "Purse moved through measured robot contact and remains released inside backpack"
     ],
     "instr": "Put the yellow banana-shaped purse into the black backpack. Let go of the purse so it stays inside the backpack without being held by the robot.",
-    "idx": 349
+    "idx": 400
   },
   {
     "case": "005513_pick_place",
@@ -5469,7 +6283,7 @@
       "The spoon was picked up and is released, settled and supported with its scoop inside the bowl."
     ],
     "instr": "Pick up the loose metal spoon from the lemon-print tablecloth and put it in the small beige bowl beside the drink can. Let go so its scoop rests inside the bowl; its handle may extend over the rim.",
-    "idx": 350
+    "idx": 401
   },
   {
     "case": "005961_pick_place",
@@ -5483,7 +6297,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the silver fork lying on the clear side of the wooden table beside the tall dark organizer. Place it on the cream canvas tote beside the blue-rimmed container, and let go so it rests there without support from the robot.",
-    "idx": 351
+    "idx": 402
   },
   {
     "case": "000395_pour_transfer",
@@ -5499,7 +6313,7 @@
       "Fries transferred to the supported white plate; green bowl returned to table and released"
     ],
     "instr": "Pour the yellow fries from the green bowl onto the shallow white plate beside it, near the blue oven. Leave the fries resting on the plate, then put the empty green bowl back on the table and let go of it.",
-    "idx": 352
+    "idx": 403
   },
   {
     "case": "000526_pour_transfer",
@@ -5515,7 +6329,7 @@
       "Bowl moved right through physical contact and was released upright on the table."
     ],
     "instr": "Move the green handled bowl to the right on the wooden table, toward the open space beside the robot and away from the white drawers. Set it down upright and let go, leaving it resting on the table.",
-    "idx": 353
+    "idx": 404
   },
   {
     "case": "000562_pour_transfer",
@@ -5531,7 +6345,7 @@
       "Paper transferred into bin and empty bowl released on table"
     ],
     "instr": "Pick up the red bowl beside the striped tissue holder and pour its white paper contents into the lined bin. Set the empty bowl back on the table and let go of it.",
-    "idx": 354
+    "idx": 405
   },
   {
     "case": "000598_pour_transfer",
@@ -5547,7 +6361,7 @@
       "Cereal was physically transferred into the glass bowl; the carton was returned upright and released"
     ],
     "instr": "Pour some cereal from the upright pink cereal box into the clear glass bowl beside it. Leave the cereal in the bowl and return the box upright on the table before letting go.",
-    "idx": 355
+    "idx": 406
   },
   {
     "case": "001722_pour_transfer",
@@ -5565,7 +6379,7 @@
       "empty_cup_supported_and_released"
     ],
     "instr": "Pick up the orange cup beside the black tray and pour its contents into the tray. Leave the poured objects resting in the tray, then put the empty cup back on the table and let go.",
-    "idx": 356
+    "idx": 407
   },
   {
     "case": "001997_pour_transfer",
@@ -5581,7 +6395,7 @@
       "Mug relocated through measured hand contact, then left upright, supported and clear of the hand"
     ],
     "instr": "Move the green mug a short distance into the clear area toward the middle of the wooden table. Leave it upright on the tabletop, let go, and move the hand clear of it.",
-    "idx": 357
+    "idx": 408
   },
   {
     "case": "002085_pour_transfer",
@@ -5597,7 +6411,7 @@
       "No meaningful portion was poured through the jug mouth and retained in the target bowl"
     ],
     "instr": "Pour some of the dark contents from the small jug beside the open blue box into the large orange-red bowl at the center of the table. Leave the poured contents in that bowl and return the jug upright to the tabletop, letting go of it.",
-    "idx": 358
+    "idx": 409
   },
   {
     "case": "000282_press_switch",
@@ -5613,7 +6427,7 @@
       "The button started released, physically depressed through its switch point by the measured contact chain, and returned after withdrawal"
     ],
     "instr": "Press the small button in the center of the shiny circular top of the black coffee machine. Depress it far enough to operate the switch, then lift the fingers away so the button can return.",
-    "idx": 359
+    "idx": 410
   },
   {
     "case": "000396_press_switch",
@@ -5629,7 +6443,7 @@
       "The physically moved cover closes the aperture and remains closed after withdrawal, with the mug supported."
     ],
     "instr": "Close the drinking opening on the white travel mug standing on the purple mat by pressing and moving its black sliding lid cover. Leave the cover closed and withdraw the hand, with the mug still standing on the mat.",
-    "idx": 360
+    "idx": 411
   },
   {
     "case": "000472_press_switch",
@@ -5645,7 +6459,7 @@
       "Raised tap handle was physically pressed into its lowered position"
     ],
     "instr": "Push the raised chrome handle on the tap behind the sink down into its lowered position.",
-    "idx": 361
+    "idx": 412
   },
   {
     "case": "000617_press_switch",
@@ -5659,7 +6473,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Press the switch beside the handle of the white electric kettle to turn it off. Leave the kettle standing on its base on the table.",
-    "idx": 362
+    "idx": 413
   },
   {
     "case": "000760_press_switch",
@@ -5675,7 +6489,7 @@
       "The main Enter key was physically actuated and then released to spring back"
     ],
     "instr": "Press the wide Enter key at the right edge of the keyboard’s main typing block, beside the navigation keys. Depress it enough to register a keypress, then lift the fingers so the key can spring back up.",
-    "idx": 363
+    "idx": 414
   },
   {
     "case": "000879_press_switch",
@@ -5691,7 +6505,7 @@
       "Multiple keyboard keys physically depressed and returned after release"
     ],
     "instr": "Press some of the keys on the black keyboard on the desk's upper shelf, beside the yellow tape roll. Release the keys afterward so they can return.",
-    "idx": 364
+    "idx": 415
   },
   {
     "case": "000964_press_switch",
@@ -5707,7 +6521,7 @@
       "Measured lid closure and released standing cup satisfy the instruction."
     ],
     "instr": "Press down the small raised lid on top of the tall silver travel cup to close its drinking opening. Move the hand clear afterward, leaving the lid closed and the cup standing on the table.",
-    "idx": 365
+    "idx": 416
   },
   {
     "case": "001061_press_switch",
@@ -5723,7 +6537,7 @@
       "The target button was physically depressed through its switch threshold and returned after the hand withdrew"
     ],
     "instr": "Press the Stop/Reset button on the microwave’s control panel, beside the Start button and just above the large silver door-release button. Push it enough to register a press, then move the hand away so the button can return.",
-    "idx": 366
+    "idx": 417
   },
   {
     "case": "001232_press_switch",
@@ -5740,7 +6554,7 @@
       "hinge_consistent"
     ],
     "instr": "Press the orange main switch on the white extension adapter beside the purple mat to turn it off. Leave the switch off and withdraw the hand from the adapter.",
-    "idx": 367
+    "idx": 418
   },
   {
     "case": "001811_press_switch",
@@ -5756,7 +6570,7 @@
       "Physical button press released basket; basket remained open after withdrawal."
     ],
     "instr": "Press the small round button on top of the pale blue breakfast maker, beside the yellow warning label, to release its coffee filter basket. Move your hand away and leave the basket swung open.",
-    "idx": 368
+    "idx": 419
   },
   {
     "case": "001833_press_switch",
@@ -5772,7 +6586,7 @@
       "The initially unpressed target button was depressed through its actuation point by physical contact"
     ],
     "instr": "Press the small pale-blue button on top of the breakfast station’s right-hand coffee-maker section, beside the yellow warning label.",
-    "idx": 369
+    "idx": 420
   },
   {
     "case": "001855_press_switch",
@@ -5788,7 +6602,7 @@
       "A measured contact chain depressed the correct pump, then the hand withdrew and the upright supported bottle pump returned"
     ],
     "instr": "Press down the white pump nozzle on the clear soap bottle beside the faucet at the back of the sink. Then lift the hand away, leaving the bottle upright on the counter and the pump free to return.",
-    "idx": 370
+    "idx": 421
   },
   {
     "case": "002031_press_switch",
@@ -5804,7 +6618,87 @@
       "Correct first button compressed past its mechanical selection point through measured finger contact"
     ],
     "instr": "Press the first white heat-selection button on the lower washing-machine panel beside the number 3 marker. It is the upper-left button in the group, farthest from the green Start button. Push it far enough to activate the selection.",
-    "idx": 371
+    "idx": 422
+  },
+  {
+    "case": "002620_press_switch",
+    "category": "press_switch",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002620_press_switch.mp4",
+    "poster": "gold_videos/002620_press_switch.jpg",
+    "mp4_kb": 108.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured physical cancel press switched the toaster off; it remains supported on the counter"
+    ],
+    "instr": "Turn off the cream-and-chrome toaster beside the paper cup by pressing its illuminated cancel button. Leave the toaster switched off on the counter.",
+    "idx": 423
+  },
+  {
+    "case": "002629_press_switch",
+    "category": "press_switch",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002629_press_switch.mp4",
+    "poster": "gold_videos/002629_press_switch.jpg",
+    "mp4_kb": 74.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured cancel-button contact released the lowered left carriage; it remains raised after withdrawal."
+    ],
+    "instr": "Press the cancel button for the lowered left carriage on the stainless four-slot toaster, so that the left lever springs up. Leave the lever raised after moving the hand away from the toaster.",
+    "idx": 424
+  },
+  {
+    "case": "002719_press_switch",
+    "category": "press_switch",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002719_press_switch.mp4",
+    "poster": "gold_videos/002719_press_switch.jpg",
+    "mp4_kb": 65.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Top button was physically pressed from off; the coffee maker remains on after the hand withdraws"
+    ],
+    "instr": "Turn on the black coffee maker by pressing the round button in the silver ring on its top. Leave the coffee maker switched on when you move your hand away.",
+    "idx": 425
+  },
+  {
+    "case": "002755_press_switch",
+    "category": "press_switch",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002755_press_switch.mp4",
+    "poster": "gold_videos/002755_press_switch.jpg",
+    "mp4_kb": 143.9,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Physical interaction opened the correct valve, and it remained open after the hand moved away"
+    ],
+    "instr": "Turn on the sink faucet using the chrome lever beside the blue dish-soap bottle. Leave the water running after moving your hand away from the lever.",
+    "idx": 426
+  },
+  {
+    "case": "002971_press_switch",
+    "category": "press_switch",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002971_press_switch.mp4",
+    "poster": "gold_videos/002971_press_switch.jpg",
+    "mp4_kb": 81.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially-off rocker was physically pressed on and remained on with the hand clear."
+    ],
+    "instr": "Turn on the desk lamp by pressing the black inline switch on its braided cord, between the two strips of tape on the wooden table. Leave the switch on and move the hand clear so the lamp stays lit without being held down.",
+    "idx": 427
   },
   {
     "case": "003007_press_switch",
@@ -5818,7 +6712,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn on the light beneath the range hood above the stove by pressing the front light switch beside the Broan label, to the right of the vent grille. Move your hand away and leave the light on.",
-    "idx": 372
+    "idx": 428
   },
   {
     "case": "003151_press_switch",
@@ -5832,7 +6726,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn the upper white dial on the microwave, directly below the red indicator, from its off position toward on. Leave that dial turned and let go of it.",
-    "idx": 373
+    "idx": 429
   },
   {
     "case": "003323_press_switch",
@@ -5846,7 +6740,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Push the toaster’s right lever all the way down. It is the front lever nearest the paper-towel roll when you face the toaster’s controls.",
-    "idx": 374
+    "idx": 430
   },
   {
     "case": "003372_press_switch",
@@ -5860,7 +6754,21 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Push down the press handle on the front of the black toaster beside the blue-labeled jar, then flick the handle back up to its raised position.",
-    "idx": 375
+    "idx": 431
+  },
+  {
+    "case": "003393_press_switch",
+    "category": "press_switch",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003393_press_switch.mp4",
+    "poster": "gold_videos/003393_press_switch.jpg",
+    "mp4_kb": 65.3,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Turn on the stainless-steel toaster beside the green bottle by pressing its front lever down. Leave the toaster switched on, with the lever down and its blue indicator lit, after moving your hand clear.",
+    "idx": 432
   },
   {
     "case": "000093_push_pull",
@@ -5874,7 +6782,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the intact tan garlic clove lying beside the white papery scraps on the kitchen counter, and drop it into the open white trash bin beside the counter. Leave the clove inside the bin with the hand no longer holding it.",
-    "idx": 376
+    "idx": 433
   },
   {
     "case": "000112_push_pull",
@@ -5888,7 +6796,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pull the black mesh chair nearest the robot backward, away from the round wooden table. Leave it standing on the floor with more room between its seat and the table, then let go of the chair.",
-    "idx": 377
+    "idx": 434
   },
   {
     "case": "000264_push_pull",
@@ -5904,7 +6812,7 @@
       "Green target was not lower and supported after hand withdrawal throughout the final window"
     ],
     "instr": "Press the green two-stud block on top of the tall blue stack down so it sits lower on the stack. Leave the green block supported on the stack when you move the hand away.",
-    "idx": 378
+    "idx": 435
   },
   {
     "case": "000321_push_pull",
@@ -5920,7 +6828,7 @@
       "The can did not finish upright and supported on the desk"
     ],
     "instr": "Slide the yellow Lysol can with the pink octopus on top to the left, toward the open space in front of the mouse. Leave the can upright on the desk and move the hand clear when finished.",
-    "idx": 379
+    "idx": 436
   },
   {
     "case": "000340_push_pull",
@@ -5936,7 +6844,7 @@
       "The bowl slid forward and remained upright, supported, and free of the hand."
     ],
     "instr": "Slide the black-lidded silver bowl beside the raised wooden utensil tray forward, toward the open front corner of the table and away from the tray. Leave it upright and resting on the tabletop when the hand moves away.",
-    "idx": 380
+    "idx": 437
   },
   {
     "case": "000359_push_pull",
@@ -5952,7 +6860,7 @@
       "Bowl moved a small visible distance right, remained upright with its contents on the table, and was left clear of the hand."
     ],
     "instr": "Slide the green bowl of nuts a little to the right, toward the snack bag beside the tall snack container. Leave the bowl upright on the table with the nuts inside, and move the hand clear when finished.",
-    "idx": 381
+    "idx": 438
   },
   {
     "case": "000546_push_pull",
@@ -5968,7 +6876,7 @@
       "table_supported_slide"
     ],
     "instr": "Slide the black-and-white hand brush with the orange handle opening to the left, toward the chair draped with the coral jacket. Leave the brush resting on the wooden tabletop and let go of it.",
-    "idx": 382
+    "idx": 439
   },
   {
     "case": "000761_push_pull",
@@ -5984,7 +6892,7 @@
       "Towel slid backwards, remains supported, and the hand withdrew"
     ],
     "instr": "Slide the folded blue towel backwards across the wooden tabletop, toward the raised rear rail and away from the front edge. Leave it resting on the table and lift the hand clear when finished.",
-    "idx": 383
+    "idx": 440
   },
   {
     "case": "000795_push_pull",
@@ -6000,7 +6908,7 @@
       "The towel moved left and rests on the table with the hand clear."
     ],
     "instr": "Move the folded yellow towel to the left, toward the open side of the wooden table and away from the orange bowl and yellow toy. Leave the towel resting on the tabletop and move the hand clear of it.",
-    "idx": 384
+    "idx": 441
   },
   {
     "case": "000897_push_pull",
@@ -6014,7 +6922,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Slide the green patterned mug forward along the wooden table, toward the near end of the bench and away from its starting spot. Keep it upright on the tabletop, then let go so it rests on its own.",
-    "idx": 385
+    "idx": 442
   },
   {
     "case": "000914_push_pull",
@@ -6032,7 +6940,7 @@
       "released"
     ],
     "instr": "Move the upright green cup toward the right, closer to the grey bowl with the black lid. Leave the cup upright on the tabletop beside the bowl and let go of it.",
-    "idx": 386
+    "idx": 443
   },
   {
     "case": "001046_push_pull",
@@ -6048,7 +6956,7 @@
       "Mug moved meaningfully left, remained on the desktop and finished upright after release"
     ],
     "instr": "Slide the green-and-white mug to the left across the wooden desktop, toward the keyboard side. Leave it upright and resting on the desk when you let go.",
-    "idx": 387
+    "idx": 444
   },
   {
     "case": "001110_push_pull",
@@ -6062,7 +6970,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Push the black gooseneck lamp beside the monitor to your left, moving its head toward the open desk area beside the monitor. Leave the lamp standing on the desk after the push.",
-    "idx": 388
+    "idx": 445
   },
   {
     "case": "001188_push_pull",
@@ -6078,7 +6986,7 @@
       "Basket physically pushed inward, aligned in its cubby, supported and clear of the hand."
     ],
     "instr": "Push the protruding black woven basket beneath the white cabinet doors back into its cubby. Leave it resting on the shelf with its front roughly aligned with the cabinet frame, and move the hand clear.",
-    "idx": 389
+    "idx": 446
   },
   {
     "case": "001218_push_pull",
@@ -6092,7 +7000,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Roll the wooden rolling pin back and forth on the tiled counter using its near handle. Make the barrel roll against the counter, then let go and leave the pin resting on the counter.",
-    "idx": 390
+    "idx": 447
   },
   {
     "case": "001614_push_pull",
@@ -6108,7 +7016,7 @@
       "Unmet: aligned, physical_push_measured"
     ],
     "instr": "Push the red T-shaped block across the white tabletop until it lines up with the faint T-shaped outline. Match the crossbar and stem to the outline, then move the pusher clear and leave the block resting on the table.",
-    "idx": 391
+    "idx": 448
   },
   {
     "case": "001658_push_pull",
@@ -6124,7 +7032,7 @@
       "Evidence/physical validity conditions failed: meaningful_motion, contact_driven_motion"
     ],
     "instr": "Push the red T-shaped block across the white table onto the pale blue T outline. Match the direction of the outline so the crossbar and stem lie over their marked positions. Leave the block resting on the table and move the pushing tip clear of it.",
-    "idx": 392
+    "idx": 449
   },
   {
     "case": "001702_push_pull",
@@ -6140,7 +7048,7 @@
       "The physically pushed T covers the target and rests flat on the table"
     ],
     "instr": "Push the red T-shaped block across the white table until it covers the outlined T target, with its crossbar and stem lined up with the outline. Leave the block resting flat on the table at the target.",
-    "idx": 393
+    "idx": 450
   },
   {
     "case": "000035_push_topple",
@@ -6156,7 +7064,7 @@
       "The initially upright cream bottle was physically knocked over and finished resting on its side"
     ],
     "instr": "Knock over the small cream-colored bottle standing near the front of the wooden board, beside the red bottle lying down. Leave the cream-colored bottle resting on its side.",
-    "idx": 394
+    "idx": 451
   },
   {
     "case": "000113_push_topple",
@@ -6173,7 +7081,7 @@
       "Measured upright-to-side change, surface support and clear hand evaluated independently of the controller"
     ],
     "instr": "Knock over the upright orange can beside the green snack bag. Leave the can resting on its side after the hand moves clear.",
-    "idx": 395
+    "idx": 452
   },
   {
     "case": "000284_push_topple",
@@ -6189,7 +7097,7 @@
       "Target penetrates the worktop beyond tolerance"
     ],
     "instr": "Knock over the green drink can that starts upright behind the clear water bottle. Leave the can lying on its side on the work surface, no longer held by the gripper.",
-    "idx": 396
+    "idx": 453
   },
   {
     "case": "000322_push_topple",
@@ -6203,7 +7111,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the dark board eraser standing near the front-left edge of the wooden board, in front of the pale rectangular block and the cup. Leave the eraser resting on its side rather than standing upright.",
-    "idx": 397
+    "idx": 454
   },
   {
     "case": "000417_push_topple",
@@ -6219,7 +7127,7 @@
       "The initially upright eraser was physically knocked over and is lying supported on the tabletop"
     ],
     "instr": "Knock over the dark upright eraser beside the orange carrot-shaped object, leaving it lying on the wooden tabletop.",
-    "idx": 398
+    "idx": 455
   },
   {
     "case": "000455_push_topple",
@@ -6235,7 +7143,7 @@
       "Upright bottle toppled by measured contact and left resting sideways on the counter without hand support"
     ],
     "instr": "Knock over the upright water bottle in front of the apple on the counter. Leave it lying on its side on the counter, no longer held or propped up by the gripper.",
-    "idx": 399
+    "idx": 456
   },
   {
     "case": "000529_push_topple",
@@ -6249,7 +7157,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the small upright patterned bottle beside the red bowl and behind the pale cup. Leave the bottle lying on its side, no longer held or propped up by the robot.",
-    "idx": 400
+    "idx": 457
   },
   {
     "case": "000709_push_topple",
@@ -6265,7 +7173,7 @@
       "Initially upright bottle is physically toppled and rests on its side without hand support."
     ],
     "instr": "Knock over the upright patterned bottle near the front of the wooden table, in front of the green bowl and small tools. Leave the bottle resting on its side without the gripper holding it up.",
-    "idx": 401
+    "idx": 458
   },
   {
     "case": "000727_push_topple",
@@ -6281,7 +7189,7 @@
       "The initially upright target was physically knocked over and rests on its side free of the robot."
     ],
     "instr": "Knock over the shorter water bottle standing in front of the tall bottle on the metal worktop. Leave it resting on its side, free of the gripper.",
-    "idx": 402
+    "idx": 459
   },
   {
     "case": "000949_push_topple",
@@ -6297,7 +7205,7 @@
       "The initially standing eraser was physically knocked over and rests on its side on the tabletop"
     ],
     "instr": "Knock over the dark board eraser standing in front of the green bowl. Leave it resting on its side on the tabletop.",
-    "idx": 403
+    "idx": 460
   },
   {
     "case": "000999_push_topple",
@@ -6313,7 +7221,7 @@
       "Silver can changed from upright to resting on its side on the cabinet after physical interaction and release"
     ],
     "instr": "Knock over the slim silver Red Bull can, which starts upright between the green can and the red can on the metal cabinet. Leave it resting on its side on the cabinet, free of the gripper.",
-    "idx": 404
+    "idx": 461
   },
   {
     "case": "001079_push_topple",
@@ -6329,7 +7237,7 @@
       "The green can was physically knocked over and rests on the tabletop with the hand clear"
     ],
     "instr": "Knock over the green beverage can on the metal cart so it lies on its side on the tabletop. Move the hand clear and leave the can resting there.",
-    "idx": 405
+    "idx": 462
   },
   {
     "case": "001111_push_topple",
@@ -6345,7 +7253,7 @@
       "The initially upright eraser was physically knocked over and rests sideways on the tabletop with the hand clear."
     ],
     "instr": "Knock over the black board eraser standing behind and to the left of the green bowl. Leave it lying on the tabletop after your hand moves clear of it.",
-    "idx": 406
+    "idx": 463
   },
   {
     "case": "001159_push_topple",
@@ -6361,7 +7269,7 @@
       "Upright can was physically contacted and now rests on its side without hand support"
     ],
     "instr": "Knock over the upright silver 7UP can on the worktop, beside the green sponge and behind the dark remote. Leave the can resting on its side.",
-    "idx": 407
+    "idx": 464
   },
   {
     "case": "001204_push_topple",
@@ -6377,7 +7285,7 @@
       "Bottle started upright, was physically knocked over, and remains on its side on a physical support without hand support."
     ],
     "instr": "Knock over the small pale bottle with dark markings between the mug and the orange bowl. Leave it lying on its side, no longer supported by the gripper.",
-    "idx": 408
+    "idx": 465
   },
   {
     "case": "001219_push_topple",
@@ -6393,7 +7301,7 @@
       "The initially upright target was physically knocked over and remains unheld on its side on the table."
     ],
     "instr": "Knock over the tall pale blue plastic bottle with the white cap and light label, standing in front of the red bottle. Leave it lying on its side on the tabletop, without the gripper holding it up.",
-    "idx": 409
+    "idx": 466
   },
   {
     "case": "001292_push_topple",
@@ -6409,7 +7317,7 @@
       "The correct bottle was physically knocked over and rests unheld on its side on the table."
     ],
     "instr": "Knock over the tall, white-capped plastic bottle with the pale blue and white label, standing behind the dark drink can and beside the orange. Leave the bottle resting on its side on the table, without the gripper holding it up.",
-    "idx": 410
+    "idx": 467
   },
   {
     "case": "001362_push_topple",
@@ -6425,7 +7333,7 @@
       "The initially upright target was physically tipped and left resting on its side, free of the hand"
     ],
     "instr": "Knock over the short clear water bottle near the front of the metal cart, in front of the taller bottle and slim can. Leave it resting on its side on the cart, free of the gripper.",
-    "idx": 411
+    "idx": 468
   },
   {
     "case": "001474_push_topple",
@@ -6441,7 +7349,7 @@
       "The originally upright eraser was physically knocked over and is resting on the tabletop."
     ],
     "instr": "Knock over the upright black board eraser on the wooden table, beside the reddish cup. Leave the eraser lying on the tabletop rather than standing on its end.",
-    "idx": 412
+    "idx": 469
   },
   {
     "case": "001542_push_topple",
@@ -6457,7 +7365,7 @@
       "The initially upright eraser was physically knocked over and is resting on its side on the tabletop."
     ],
     "instr": "Knock over the upright green-gray board eraser behind the black bowl. Leave it resting on its side on the tabletop.",
-    "idx": 413
+    "idx": 470
   },
   {
     "case": "001648_push_topple",
@@ -6473,7 +7381,7 @@
       "The initially upright orange can was physically knocked over and remains on its side, supported by the worktop and clear of the hand."
     ],
     "instr": "Knock over the upright orange can in front of the snack packets. Leave it resting on its side on the worktop, no longer supported by the gripper.",
-    "idx": 414
+    "idx": 471
   },
   {
     "case": "001714_push_topple",
@@ -6487,7 +7395,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the upright black eraser near the front-left of the wooden table, beside the green bowl. Leave it lying on a broad side on the table.",
-    "idx": 415
+    "idx": 472
   },
   {
     "case": "001769_push_topple",
@@ -6503,7 +7411,7 @@
       "The initially upright eraser was physically pushed and came to rest on its side on the table."
     ],
     "instr": "Knock over the dark eraser standing near the front-left corner of the wooden table, in front of the bottle. Leave it resting on its side on the table.",
-    "idx": 416
+    "idx": 473
   },
   {
     "case": "001802_push_topple",
@@ -6519,7 +7427,7 @@
       "Initially upright target can was physically knocked over and rests on its side, supported by table and free of robot contact"
     ],
     "instr": "Knock over the red Coke can standing to the left of the green snack bag. Leave the can resting on its side on the table, free of the gripper.",
-    "idx": 417
+    "idx": 474
   },
   {
     "case": "001857_push_topple",
@@ -6535,7 +7443,7 @@
       "Can rests on its side on the table after physical interaction."
     ],
     "instr": "Knock the upright green drink can over so that it comes to rest on its side on the table.",
-    "idx": 418
+    "idx": 475
   },
   {
     "case": "001956_push_topple",
@@ -6551,7 +7459,7 @@
       "The upright target was physically tipped and finishes released, resting on its side on the cart."
     ],
     "instr": "Knock over the tall blue-tinted plastic bottle with the white label near the front of the cart. Leave it lying on its side on the cart, released from the gripper.",
-    "idx": 419
+    "idx": 476
   },
   {
     "case": "001989_push_topple",
@@ -6567,7 +7475,7 @@
       "The initially upright eraser was physically knocked over and rests on its side on the wooden surface."
     ],
     "instr": "Knock over the upright dark board eraser beside the white cup so that it falls onto its side on the wooden work surface.",
-    "idx": 420
+    "idx": 477
   },
   {
     "case": "002088_push_topple",
@@ -6583,7 +7491,7 @@
       "The initially upright target was physically contacted and is now resting on its side on the worktop, released and settled."
     ],
     "instr": "Knock over the orange-labelled drink can standing beside the green cloth. Leave the can resting on its side on the worktop, free of the gripper.",
-    "idx": 421
+    "idx": 478
   },
   {
     "case": "002168_push_topple",
@@ -6599,7 +7507,7 @@
       "The initially upright target was physically knocked over and rests on its side on the tabletop with no hand support."
     ],
     "instr": "Knock over the tall blue-and-white plastic bottle standing behind the orange, to the right of the green can. Leave it resting on its side on the tabletop, with the hand clear of it.",
-    "idx": 422
+    "idx": 479
   },
   {
     "case": "002198_push_topple",
@@ -6615,7 +7523,7 @@
       "The initially edge-resting eraser was physically toppled and rests unsupported by the hand on a broad face on the table."
     ],
     "instr": "Knock over the black eraser with the pale stripes near the front-left corner of the wooden table. Leave it lying on a broad face on the tabletop, no longer propped on its narrow edge or supported by the gripper.",
-    "idx": 423
+    "idx": 480
   },
   {
     "case": "002248_push_topple",
@@ -6631,7 +7539,7 @@
       "The initially upright target was physically contacted through the robot, toppled, and rested freely on its side on the table"
     ],
     "instr": "Knock over the upright black board eraser beside the blue sponge on the wooden table. Leave the eraser resting on its side on the table, without the gripper holding or propping it up.",
-    "idx": 424
+    "idx": 481
   },
   {
     "case": "002298_push_topple",
@@ -6647,7 +7555,7 @@
       "Goal conditions not met: robot_contact_chain_to_target"
     ],
     "instr": "Knock over the light-colored board eraser with the printed back, standing on its narrow edge beside the brown scissors and to the right of the orange bowl. Leave it lying on the tabletop without the gripper holding it up.",
-    "idx": 425
+    "idx": 482
   },
   {
     "case": "002308_push_topple",
@@ -6661,7 +7569,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the small patterned bottle standing between the light mug and the dark bowl. Leave it lying on its side on the wooden table, without the gripper holding or propping it up.",
-    "idx": 426
+    "idx": 483
   },
   {
     "case": "002328_push_topple",
@@ -6677,7 +7585,7 @@
       "The initially upright 7UP can was physically knocked over and is resting on its side on the workbench without gripper support."
     ],
     "instr": "Knock over the silver-and-green 7UP can that starts upright near the back right of the gray workbench, beside the darker green can. Leave it resting on its side on the workbench, no longer supported by the gripper.",
-    "idx": 427
+    "idx": 484
   },
   {
     "case": "002408_push_topple",
@@ -6693,7 +7601,7 @@
       "The originally upright target was physically toppled and rests on its side on the cart without gripper support"
     ],
     "instr": "Knock over the tall blue-and-white plastic bottle standing near the back of the metal cart, behind the drink can. Leave the bottle lying on its side on the cart, no longer supported by the gripper.",
-    "idx": 428
+    "idx": 485
   },
   {
     "case": "002418_push_topple",
@@ -6707,7 +7615,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the upright 7UP can beside the snack bag so that it is left resting on its side on the tabletop.",
-    "idx": 429
+    "idx": 486
   },
   {
     "case": "002458_push_topple",
@@ -6723,7 +7631,39 @@
       "The initially upright bottle was physically tipped and rests on its side on the worktop, clear of robot contact."
     ],
     "instr": "Knock over the upright clear water bottle behind and to the right of the apple. Leave the bottle resting on its side on the metal worktop, with the gripper clear of it.",
-    "idx": 430
+    "idx": 487
+  },
+  {
+    "case": "002538_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002538_push_topple.mp4",
+    "poster": "gold_videos/002538_push_topple.jpg",
+    "mp4_kb": 111.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The edge-standing eraser toppled through physical contact and rests on a broad face on the tabletop"
+    ],
+    "instr": "Knock over the dark board eraser standing on its narrow edge near the white rectangular sponge, to the right of the green dish. Leave the eraser resting on a broad face on the wooden tabletop.",
+    "idx": 488
+  },
+  {
+    "case": "002548_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002548_push_topple.mp4",
+    "poster": "gold_videos/002548_push_topple.jpg",
+    "mp4_kb": 87.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright bottle was physically knocked over and remains resting on its side after the hand cleared it"
+    ],
+    "instr": "Knock over the upright clear bottle with the cream label beside the black bowl. Leave it lying on its side, no longer held or propped up by the gripper.",
+    "idx": 489
   },
   {
     "case": "002558_push_topple",
@@ -6739,7 +7679,55 @@
       "The initially upright bottle was physically toppled and is resting on its side with passive surface support."
     ],
     "instr": "Knock over the tall blue-tinted plastic bottle standing behind the snack bag. Let the bottle come to rest on its side.",
-    "idx": 431
+    "idx": 490
+  },
+  {
+    "case": "002648_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002648_push_topple.mp4",
+    "poster": "gold_videos/002648_push_topple.jpg",
+    "mp4_kb": 90.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Bottle was physically toppled and rests on its side on the worktop, free of the gripper"
+    ],
+    "instr": "Knock over the tall blue-tinted plastic bottle standing behind the red drink can, to the left of the green-and-yellow sponge. Leave the bottle lying on its side on the worktop, free of the gripper.",
+    "idx": 491
+  },
+  {
+    "case": "002675_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002675_push_topple.mp4",
+    "poster": "gold_videos/002675_push_topple.jpg",
+    "mp4_kb": 79.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright eraser was physically knocked over and rests on its side on the table without robot support"
+    ],
+    "instr": "Knock over the upright cream-colored eraser just behind the green bowl. Leave it lying on its side on the tabletop, without the gripper holding or propping it up.",
+    "idx": 492
+  },
+  {
+    "case": "002720_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002720_push_topple.mp4",
+    "poster": "gold_videos/002720_push_topple.jpg",
+    "mp4_kb": 80.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright eraser was physically knocked over and remained lying freely on the tabletop"
+    ],
+    "instr": "Knock over the upright black board eraser near the middle of the wooden table, between the red plate and the clear cup. Leave it lying on the tabletop without the gripper holding or propping it up.",
+    "idx": 493
   },
   {
     "case": "002747_push_topple",
@@ -6755,7 +7743,197 @@
       "The target changed from upright to resting on its side on the tabletop after physical contact and is free of the gripper."
     ],
     "instr": "Knock over the gold-orange patterned can, which starts upright to the left of the red can on the metal cabinet. Leave it resting on its side on the tabletop, free of the gripper.",
-    "idx": 432
+    "idx": 494
+  },
+  {
+    "case": "002810_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002810_push_topple.mp4",
+    "poster": "gold_videos/002810_push_topple.jpg",
+    "mp4_kb": 78.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Upright bottle was physically knocked over and rests on its side without hand support"
+    ],
+    "instr": "Knock over the upright pale bottle beside the terracotta bowl. Leave the bottle resting on its side on the wooden work surface, without the gripper holding or propping it up.",
+    "idx": 495
+  },
+  {
+    "case": "002855_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002855_push_topple.mp4",
+    "poster": "gold_videos/002855_push_topple.jpg",
+    "mp4_kb": 104.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Initially upright bottle was physically toppled and remains on its side on the tabletop, free of the hand"
+    ],
+    "instr": "Knock over the upright bottle next to the black bowl. Leave the bottle lying on its side on the wooden table, free of the gripper.",
+    "idx": 496
+  },
+  {
+    "case": "002864_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002864_push_topple.mp4",
+    "poster": "gold_videos/002864_push_topple.jpg",
+    "mp4_kb": 150.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright bottle was physically toppled and rests freely on its side"
+    ],
+    "instr": "Knock over the upright blue-tinted plastic bottle behind the green snack bag. Leave the bottle lying on its side, resting freely rather than held by the gripper.",
+    "idx": 497
+  },
+  {
+    "case": "002873_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002873_push_topple.mp4",
+    "poster": "gold_videos/002873_push_topple.jpg",
+    "mp4_kb": 223.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright green can is resting on its side on the table, free of the gripper."
+    ],
+    "instr": "Knock over the green drink can beside the blue snack wrapper. Leave the can resting on its side on the tabletop, free of the gripper.",
+    "idx": 498
+  },
+  {
+    "case": "002954_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002954_push_topple.mp4",
+    "poster": "gold_videos/002954_push_topple.jpg",
+    "mp4_kb": 126.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright target is now lying on its side, released and resting on the counter after measured physical interaction."
+    ],
+    "instr": "Turn the tall blue-labeled plastic bottle standing behind the blue drink can onto its side on the counter. Release the bottle so it rests on the counter without the gripper holding it.",
+    "idx": 499
+  },
+  {
+    "case": "002972_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002972_push_topple.mp4",
+    "poster": "gold_videos/002972_push_topple.jpg",
+    "mp4_kb": 204.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright orange can was physically knocked over and is resting on its side on the table without robot support"
+    ],
+    "instr": "Knock over the upright orange drink can in front of the green snack bag. Leave the can resting on its side on the table, without holding it up.",
+    "idx": 500
+  },
+  {
+    "case": "003008_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003008_push_topple.mp4",
+    "poster": "gold_videos/003008_push_topple.jpg",
+    "mp4_kb": 86.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Orange can changed from upright to resting on its side on the cart through measured physical interaction"
+    ],
+    "instr": "Knock over the orange beverage can beside the silver can. Leave the orange can resting on its side on the cart's top.",
+    "idx": 501
+  },
+  {
+    "case": "003125_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003125_push_topple.mp4",
+    "poster": "gold_videos/003125_push_topple.jpg",
+    "mp4_kb": 55.8,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Knock over the clear water bottle at the back of the metal cart, beside the brown drink can. Leave that bottle resting on its side on the cart, free of the gripper. The taller white-labeled bottle at the front is not the target.",
+    "idx": 502
+  },
+  {
+    "case": "003192_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003192_push_topple.mp4",
+    "poster": "gold_videos/003192_push_topple.jpg",
+    "mp4_kb": 75.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright target was physically knocked over and is resting sideways without robot support."
+    ],
+    "instr": "Knock over the pale patterned bottle standing on the right side of the wooden table, in front of the cup. Leave it resting on its side rather than held up by the robot.",
+    "idx": 503
+  },
+  {
+    "case": "003208_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003208_push_topple.mp4",
+    "poster": "gold_videos/003208_push_topple.jpg",
+    "mp4_kb": 67.1,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright 7UP can was physically knocked over and remains supported on its side, free of the hand."
+    ],
+    "instr": "Knock over the silver-green 7UP can, which starts behind the red can and beside the apple. Leave it resting on its side on the tabletop, free of the gripper.",
+    "idx": 504
+  },
+  {
+    "case": "003261_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003261_push_topple.mp4",
+    "poster": "gold_videos/003261_push_topple.jpg",
+    "mp4_kb": 98.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright target was physically toppled and rests on its side on the tabletop"
+    ],
+    "instr": "Knock over the upright dark board eraser behind the orange bowl, beside the blue sponge. Leave it lying on the tabletop rather than standing on its end.",
+    "idx": 505
+  },
+  {
+    "case": "003275_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003275_push_topple.mp4",
+    "poster": "gold_videos/003275_push_topple.jpg",
+    "mp4_kb": 175.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright target was physically manipulated and finished released on its side on the tabletop"
+    ],
+    "instr": "Knock over the upright blue-labeled plastic bottle beside the orange. Leave that bottle lying on its side on the tabletop, released from the gripper.",
+    "idx": 506
   },
   {
     "case": "003317_push_topple",
@@ -6771,7 +7949,55 @@
       "The initially upright target was physically contacted and now rests released on its side on the worktop"
     ],
     "instr": "Knock over the upright orange-labeled drink can near the back-left of the dark worktop. Leave the can lying on its side on the worktop, no longer held or propped up by the gripper.",
-    "idx": 433
+    "idx": 507
+  },
+  {
+    "case": "003338_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003338_push_topple.mp4",
+    "poster": "gold_videos/003338_push_topple.jpg",
+    "mp4_kb": 125.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright target was physically tipped, rests on its side on the worktop, and has been released."
+    ],
+    "instr": "Knock over the upright water bottle beside the orange, leaving it resting on its side on the worktop. The bottle already lying at the back is not the target. Let go of the target bottle when you are done.",
+    "idx": 508
+  },
+  {
+    "case": "003380_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003380_push_topple.mp4",
+    "poster": "gold_videos/003380_push_topple.jpg",
+    "mp4_kb": 102.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright Coke can was physically tipped and finishes released on its side on the table."
+    ],
+    "instr": "Knock over the upright red Coke can near the back of the table. Leave it lying on its side on the tabletop and release it so it rests without the gripper supporting it.",
+    "idx": 509
+  },
+  {
+    "case": "003387_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003387_push_topple.mp4",
+    "poster": "gold_videos/003387_push_topple.jpg",
+    "mp4_kb": 58.6,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright orange can was physically knocked over and finishes resting on its side, free of the gripper."
+    ],
+    "instr": "Knock over the orange can on the right side of the metal tabletop. Leave it lying on its side on the table, free of the gripper.",
+    "idx": 510
   },
   {
     "case": "003427_push_topple",
@@ -6785,7 +8011,55 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the small light-colored bottle standing behind the dark rectangular tray and to the left of the green bowl. Leave the bottle lying on the tabletop without the gripper holding it up.",
-    "idx": 434
+    "idx": 511
+  },
+  {
+    "case": "003439_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003439_push_topple.mp4",
+    "poster": "gold_videos/003439_push_topple.jpg",
+    "mp4_kb": 79.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Initially upright green can physically tipped and settled on its side on the tabletop"
+    ],
+    "instr": "Knock over the upright green drink can beside the yellow sponge so that it comes to rest on its side on the tabletop.",
+    "idx": 512
+  },
+  {
+    "case": "003457_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003457_push_topple.mp4",
+    "poster": "gold_videos/003457_push_topple.jpg",
+    "mp4_kb": 77.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright bottle was physically knocked over and remains supported on its side without hand support"
+    ],
+    "instr": "Knock over the upright bottle on the wooden table, in front of the clear cup and beside the orange bowl. Leave the bottle lying on its side, no longer supported by the gripper.",
+    "idx": 513
+  },
+  {
+    "case": "003493_push_topple",
+    "category": "push_topple",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003493_push_topple.mp4",
+    "poster": "gold_videos/003493_push_topple.jpg",
+    "mp4_kb": 85.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The initially upright target was physically tipped and is resting on its side on the counter."
+    ],
+    "instr": "Knock over the upright blue-tinted plastic water bottle near the front of the counter, in front of the bottle that is already lying down. Leave the target bottle resting on its side on the counter.",
+    "idx": 514
   },
   {
     "case": "003583_push_topple",
@@ -6799,7 +8073,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the upright orange drink can near the back of the table. Leave it resting on its side, no longer supported by the gripper.",
-    "idx": 435
+    "idx": 515
   },
   {
     "case": "003613_push_topple",
@@ -6813,7 +8087,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Knock over the upright orange drinks can behind the loose orange. Leave the can lying on its side on the tabletop.",
-    "idx": 436
+    "idx": 516
   },
   {
     "case": "000036_rotate_twist",
@@ -6829,7 +8103,7 @@
       "One or more measured task conditions failed"
     ],
     "instr": "Turn the open, lined compost bin to the left (counterclockwise when viewed from above). Leave it upright on the table in its turned position, then let go and move the hand clear.",
-    "idx": 437
+    "idx": 517
   },
   {
     "case": "000152_rotate_twist",
@@ -6845,7 +8119,7 @@
       "Clockwise turn remains upright and supported after release"
     ],
     "instr": "Turn the open black box beside the cream and yellow towels clockwise, as viewed from above. Set it back down upright on the table, then release it and move the hand clear so the box stays in its new orientation.",
-    "idx": 438
+    "idx": 518
   },
   {
     "case": "000190_rotate_twist",
@@ -6861,7 +8135,7 @@
       "Target knob clearly turned by robot contact and remained on its clamp after release"
     ],
     "instr": "Twist the black lobed knob on the clamp beside the safety glasses and long black rail. Make a clear turn of the knob, then let go and withdraw the hand, leaving the clamp in place.",
-    "idx": 439
+    "idx": 519
   },
   {
     "case": "000247_rotate_twist",
@@ -6875,7 +8149,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn the tall tan travel mug beside the tissue box and wooden block tray so its side handle faces a noticeably different direction. Leave the mug standing on the table and release it.",
-    "idx": 440
+    "idx": 520
   },
   {
     "case": "000418_rotate_twist",
@@ -6889,7 +8163,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn the sink’s chrome tap nozzle to the right, toward the orange cup and fruit basket. Leave it turned that way and move the gripper clear of the nozzle.",
-    "idx": 441
+    "idx": 521
   },
   {
     "case": "000456_rotate_twist",
@@ -6905,7 +8179,7 @@
       "The measured spout turned left and remained over the left basin after release."
     ],
     "instr": "Turn the curved metal faucet spout toward the left basin of the double sink, as seen when standing in front of the sink. Release it and leave it pointing over the left side.",
-    "idx": 442
+    "idx": 522
   },
   {
     "case": "000494_rotate_twist",
@@ -6919,7 +8193,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Swing the chrome faucet spout to the left, toward the side of the sink beside the tall water bottle. Leave the spout in its new position and move the hand clear of it.",
-    "idx": 443
+    "idx": 523
   },
   {
     "case": "000620_rotate_twist",
@@ -6933,7 +8207,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Twist the black star-shaped knob on the small black base beside the red-lined white mug. Turn the knob noticeably on its spindle, then let go and move the hand clear, leaving the knob in its turned position.",
-    "idx": 444
+    "idx": 524
   },
   {
     "case": "000746_rotate_twist",
@@ -6949,7 +8223,7 @@
       "Lamp physically turned toward the keyboard side and left standing after release"
     ],
     "instr": "Turn the black reading lamp beside the monitor so its head faces toward the right side of the desk, over the keyboard side rather than toward the monitor. Let go when finished, leaving the lamp standing on the desk in its new orientation.",
-    "idx": 445
+    "idx": 525
   },
   {
     "case": "000780_rotate_twist",
@@ -6965,7 +8239,7 @@
       "The lower knob physically turned and remained changed after the gripper withdrew"
     ],
     "instr": "Turn the lower knob on the front of the white microwave, beneath the other dial. Leave it visibly turned from its starting setting, then release it and move the gripper clear.",
-    "idx": 446
+    "idx": 526
   },
   {
     "case": "000831_rotate_twist",
@@ -6979,7 +8253,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn both orange seals on the black side handles of the pot. Leave each seal visibly turned from its starting position, then release it, leaving the pot and lid supported on the stove.",
-    "idx": 447
+    "idx": 527
   },
   {
     "case": "000916_rotate_twist",
@@ -6993,7 +8267,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Turn the lower of the two white knobs on the mini oven clockwise, as viewed from the front of the oven. It is the second knob down on the narrow panel beside the open oven door. Let go after turning it and leave it in the new setting.",
-    "idx": 448
+    "idx": 528
   },
   {
     "case": "000984_rotate_twist",
@@ -7009,7 +8283,7 @@
       "Pan turned clockwise about a quarter turn and remained upright on the tray after release"
     ],
     "instr": "Turn the black frying pan beside the red plate clockwise by about 90 degrees, using its handle. Leave the pan resting upright on the white tray and let go of it when finished.",
-    "idx": 449
+    "idx": 529
   },
   {
     "case": "001000_rotate_twist",
@@ -7025,7 +8299,7 @@
       "Both passive holders released through measured interaction; lid remains seated on the supported pot after withdrawal"
     ],
     "instr": "Release the orange lid holders on both handles of the pot on the stovetop. Turn them clear of the lid rim so they no longer hold the lid down, then let go and move the hand clear. Leave the pot standing on the stove with its lid resting in place.",
-    "idx": 450
+    "idx": 530
   },
   {
     "case": "001032_rotate_twist",
@@ -7041,7 +8315,7 @@
       "The pot was physically lifted, turned clockwise, returned upright with contents retained, and released."
     ],
     "instr": "Pick up the cream pot with teal handles from the front stove burner and turn it clockwise, as viewed from above. Set it back upright on the stove with its contents still inside, release it, and move the hand clear.",
-    "idx": 451
+    "idx": 531
   },
   {
     "case": "001160_rotate_twist",
@@ -7057,7 +8331,7 @@
       "The target was turned left by finger contact, returned to its initial off position, and released."
     ],
     "instr": "Turn the stove’s far-left knob—the end knob beside the granite counter and black air fryer—to the left, then turn it back to its original off position. Let go when you are finished.",
-    "idx": 452
+    "idx": 532
   },
   {
     "case": "001175_rotate_twist",
@@ -7073,7 +8347,7 @@
       "Measured turn, containment, physical contact and released supported finish satisfy the instruction"
     ],
     "instr": "Turn the small blue plush turtle with the brown shell inside the orange bowl so it faces a noticeably different direction. Leave it resting in the orange bowl and let go before moving the hand away.",
-    "idx": 453
+    "idx": 533
   },
   {
     "case": "001307_rotate_twist",
@@ -7089,7 +8363,7 @@
       "The cap turned anticlockwise relative to the bottle through finger contact and remained seated on the standing bottle after withdrawal."
     ],
     "instr": "Turn the small top lid of the tall tan bottle anticlockwise, as viewed from above. The bottle is beside the wooden shape sorter and the tray of toy food. Leave the bottle standing with its lid still seated, then let go and move the hand clear.",
-    "idx": 454
+    "idx": 534
   },
   {
     "case": "001321_rotate_twist",
@@ -7105,7 +8379,7 @@
       "The cap was unscrewed and remains loosened or removed after release; bottle stands supported."
     ],
     "instr": "Unscrew the small tan cap on the upright tan bottle beside the wooden shape sorter and open cardboard box. Leave the cap loosened, let go of it, and leave the bottle standing on the table. The cap may remain resting on the bottle or be taken off.",
-    "idx": 455
+    "idx": 535
   },
   {
     "case": "001405_rotate_twist",
@@ -7121,7 +8395,7 @@
       "Correct passive knob physically rotated clockwise to the side-to-side setting"
     ],
     "instr": "Turn the silver stove knob in front of the tall metal pot, between the burner holding the red pepper and the empty burner. Rotate it clockwise by a quarter turn, so its raised grip changes from pointing front-to-back to pointing side-to-side.",
-    "idx": 456
+    "idx": 536
   },
   {
     "case": "001419_rotate_twist",
@@ -7137,7 +8411,7 @@
       "Conditions not met: upright_supported_settled, lid_in_place, released"
     ],
     "instr": "Turn the small lidded stainless-steel pot beside the yellow-handled spoon and turquoise cloth by about 45 degrees. Leave the pot upright on the countertop with its lid in place, and let go when you have finished.",
-    "idx": 457
+    "idx": 537
   },
   {
     "case": "000115_stack_unstack",
@@ -7153,7 +8427,7 @@
       "One or more toys fail the transfer, containment, release or resting conditions"
     ],
     "instr": "Move all the toy food from the black tray into the orange-and-white checked basket. Leave the toys inside the basket, released and resting with the food already there.",
-    "idx": 458
+    "idx": 538
   },
   {
     "case": "000324_stack_unstack",
@@ -7167,7 +8441,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the solid green rectangular block that starts beside the orange block and place it on top of the green block with the arched underside. Let go so the upper block stays supported by the lower green block.",
-    "idx": 459
+    "idx": 539
   },
   {
     "case": "000419_stack_unstack",
@@ -7183,7 +8457,7 @@
       "Blue block was physically picked up, moved, released and remained supported on the rectangular yellow block"
     ],
     "instr": "Pick up the blue rectangular block and place it on the long yellow rectangular block that is already resting on the green arch-shaped piece. Let go so the blue block stays supported on the yellow block.",
-    "idx": 460
+    "idx": 540
   },
   {
     "case": "000495_stack_unstack",
@@ -7199,7 +8473,7 @@
       "Green B remains released and supported on the two-block stack"
     ],
     "instr": "Pick up the loose wooden block with the green B beside the dark teal mug and crumpled tissue. Stack it on top of the other two blocks between the mugs, then let go so it stays supported by the stack.",
-    "idx": 461
+    "idx": 541
   },
   {
     "case": "000657_stack_unstack",
@@ -7213,7 +8487,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Put the white earbud case lying on the windowsill into the black bowl beside it. Let go of the case so it rests inside the bowl.",
-    "idx": 462
+    "idx": 542
   },
   {
     "case": "000815_stack_unstack",
@@ -7229,7 +8503,7 @@
       "The initially separate bowl is stably supported on the stack after release"
     ],
     "instr": "Put the separate translucent rectangular bowl onto the stack of matching bowls beside it. Leave it resting securely on the stack and let go.",
-    "idx": 463
+    "idx": 543
   },
   {
     "case": "000832_stack_unstack",
@@ -7245,7 +8519,7 @@
       "The moved bowl remains nested in and supported by the other bowl after release."
     ],
     "instr": "Put the open silver bowl that starts to the left of the tall metal cup into the other silver bowl beside the brown bag. Leave the bowls stacked together on the counter, with the moved bowl supported by the lower bowl, and let go.",
-    "idx": 464
+    "idx": 544
   },
   {
     "case": "000849_stack_unstack",
@@ -7263,7 +8537,7 @@
       "supported_by_bowl"
     ],
     "instr": "Pick up the red, yellow, and white glue stick lying on the wooden table and put it inside the bowl. Let go so that the glue stick remains resting in the bowl.",
-    "idx": 465
+    "idx": 545
   },
   {
     "case": "001145_stack_unstack",
@@ -7277,7 +8551,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Stack the orange bowl beside the folded paper towel inside the other orange bowl near the large white serving bowl. Leave the bowls nested upright on the table and release them so the stack stands on its own.",
-    "idx": 466
+    "idx": 546
   },
   {
     "case": "001191_stack_unstack",
@@ -7293,7 +8567,7 @@
       "the moved blue cup is nested upright, released, and supported by the orange cup on the table"
     ],
     "instr": "Place the teal-blue cup inside the orange cup on the wooden table beside the numbered toy. Leave the blue cup nested upright in the orange cup and let go so the cups remain supported on the table.",
-    "idx": 467
+    "idx": 547
   },
   {
     "case": "001693_stack_unstack",
@@ -7309,7 +8583,7 @@
       "The grey cup is resting fully inside the open tray after release"
     ],
     "instr": "Put the small grey cup lying among the coloured blocks into the open wooden tray beside the shape-sorter box. Let go of the cup and leave it resting inside the tray.",
-    "idx": 468
+    "idx": 548
   },
   {
     "case": "001913_stack_unstack",
@@ -7325,7 +8599,7 @@
       "Grey mug moved through measured hand contact and remains nested, supported by the blue mug, settled and released."
     ],
     "instr": "Put the dark grey mug beside the blue-rimmed food bowl into the larger dark blue-green mug in the middle of the mug cluster. Leave the grey mug resting partly inside the larger mug and let go of it.",
-    "idx": 469
+    "idx": 549
   },
   {
     "case": "001968_stack_unstack",
@@ -7339,7 +8613,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the yellow corn toy with green husks beside the large gray plate and black food tray, and put it inside the cream-colored cup sitting in the black saucepan. Let go so the corn rests in the cup without the gripper supporting it.",
-    "idx": 470
+    "idx": 550
   },
   {
     "case": "002319_stack_unstack",
@@ -7355,7 +8629,7 @@
       "The ending window does not show the black bolster resting directly on a grey seat after release"
     ],
     "instr": "Move the black cylindrical cushion with blue edging off the small dark cushion and place it on the grey sofa seat cushion beside it. Let go so the black cushion rests on the grey cushion without the gripper supporting it.",
-    "idx": 471
+    "idx": 551
   },
   {
     "case": "002409_stack_unstack",
@@ -7371,7 +8645,7 @@
       "The cob moved through physical contact and rests released inside the bowl"
     ],
     "instr": "Pick up the yellow corn cob lying on the wooden table and put it inside the white bowl. Let go of the cob so it rests in the bowl without the gripper supporting it.",
-    "idx": 472
+    "idx": 552
   },
   {
     "case": "002419_stack_unstack",
@@ -7387,7 +8661,7 @@
       "The toy was picked up and now rests inside the white bowl after release."
     ],
     "instr": "Pick up the purple grape toy lying on the wooden table and put it inside the white bowl. Let go so the toy rests in the bowl.",
-    "idx": 473
+    "idx": 553
   },
   {
     "case": "002519_stack_unstack",
@@ -7403,7 +8677,23 @@
       "Burger was not left released and resting inside the black pot"
     ],
     "instr": "Put the toy burger from the blue plate into the black pot beside the food basket. Let go of the burger so it stays resting in the pot.",
-    "idx": 474
+    "idx": 554
+  },
+  {
+    "case": "002529_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002529_stack_unstack.mp4",
+    "poster": "gold_videos/002529_stack_unstack.jpg",
+    "mp4_kb": 145.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Purple toy was physically lifted, moved right, and released to rest on the tabletop"
+    ],
+    "instr": "Pick up the purple plum-shaped toy next to the green pear and move it to the right, toward the black pot. Put it back down on the tabletop and let go so it rests there on its own.",
+    "idx": 555
   },
   {
     "case": "002549_stack_unstack",
@@ -7419,7 +8709,7 @@
       "Silver saucepan is upright, released and settled on the black pot after physical manipulation"
     ],
     "instr": "Pick up the silver saucepan beside the black pot and turn it right side up. Place it on top of the black pot, then let go so the silver saucepan rests securely on the black pot.",
-    "idx": 475
+    "idx": 556
   },
   {
     "case": "002568_stack_unstack",
@@ -7433,7 +8723,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Pick up the small leopard-patterned toy lying between the stove burners and put it inside the metal pot in the sink. Let go so the toy stays in the pot on its own.",
-    "idx": 476
+    "idx": 557
   },
   {
     "case": "002613_stack_unstack",
@@ -7449,7 +8739,7 @@
       "terminal_supported_stack not satisfied"
     ],
     "instr": "Pick up the small cross-shaped wooden piece standing on the open part of the desk and stack it on top of the larger wooden structure beside the cardboard divider. Let go and leave the piece resting securely on the structure.",
-    "idx": 477
+    "idx": 558
   },
   {
     "case": "002640_stack_unstack",
@@ -7465,7 +8755,7 @@
       "The originally hanging grey roll is released and remains supported on the white roll."
     ],
     "instr": "Remove the grey tape roll hanging on the wooden holder and put it on top of the pale white tape roll beside the blue clamp. Let go and leave the two rolls stacked on the table, with the grey roll resting on the white one.",
-    "idx": 478
+    "idx": 559
   },
   {
     "case": "002676_stack_unstack",
@@ -7481,7 +8771,37 @@
       "Not all four original tower pieces are resting separately on the tabletop after release"
     ],
     "instr": "Unstack the four-piece tower beside the cardboard backdrop: the orange cylinder, green faceted block, blue rectangular block, and thin green base. Leave all four pieces resting separately on the tabletop, with none supported by another piece or by the gripper.",
-    "idx": 479
+    "idx": 560
+  },
+  {
+    "case": "002703_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002703_stack_unstack.mp4",
+    "poster": "gold_videos/002703_stack_unstack.jpg",
+    "mp4_kb": 108.0,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Remove the uppermost wooden block from the stack beside the cardboard divider. Set it down on the tabletop away from the stack and let go, leaving the remaining stack standing.",
+    "idx": 561
+  },
+  {
+    "case": "002721_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002721_stack_unstack.mp4",
+    "poster": "gold_videos/002721_stack_unstack.jpg",
+    "mp4_kb": 167.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Long yellow block rests released on the table; the smaller cube remains on the upright green cylinder."
+    ],
+    "instr": "Take the long yellow block off the top of the stack and put it down on the wooden table. Leave the smaller yellow cube stacked on the upright green cylinder, and let go of the block once it is resting on the table.",
+    "idx": 562
   },
   {
     "case": "002874_stack_unstack",
@@ -7497,7 +8817,7 @@
       "Unmet conditions: contained_through_final_window, supported_at_tray_floor, tray_bears_weight"
     ],
     "instr": "Put the burgundy bowl from the front of the wooden table into the green tray at the back left, beside the yellow fruit. Leave the bowl upright and resting inside the tray, and let go of it.",
-    "idx": 480
+    "idx": 563
   },
   {
     "case": "003009_stack_unstack",
@@ -7513,7 +8833,55 @@
       "The bowls form an upright, stable, physically supported stack after release."
     ],
     "instr": "Stack the two reddish bowls beside the green tray on top of each other, with their openings facing up. Leave them resting together as a stable stack and let go of the bowl.",
-    "idx": 481
+    "idx": 564
+  },
+  {
+    "case": "003169_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003169_stack_unstack.mp4",
+    "poster": "gold_videos/003169_stack_unstack.jpg",
+    "mp4_kb": 197.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Blue cup is physically moved, nested, released and standing stably in the brown cup"
+    ],
+    "instr": "Pick up the blue cup beside the drawer unit and nest it inside the brown cup. Let go and leave the cups standing together on the green-covered table.",
+    "idx": 565
+  },
+  {
+    "case": "003185_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003185_stack_unstack.mp4",
+    "poster": "gold_videos/003185_stack_unstack.jpg",
+    "mp4_kb": 244.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Dark brown bowl physically moved into orange bowl and left upright, supported and released"
+    ],
+    "instr": "Stack the dark brown bowl inside the orange bowl on the wooden table. Leave the bowls upright and resting together, and let go so the stack supports itself.",
+    "idx": 566
+  },
+  {
+    "case": "003233_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003233_stack_unstack.mp4",
+    "poster": "gold_videos/003233_stack_unstack.jpg",
+    "mp4_kb": 204.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Purple cup is nested upright in the pale cup, released and stably supported on the board"
+    ],
+    "instr": "Pick up the purple cup beside the orange tape cross and nest it upright inside the pale olive cup. Let go so the two cups remain stacked together on the white board.",
+    "idx": 567
   },
   {
     "case": "003542_stack_unstack",
@@ -7529,7 +8897,7 @@
       "Source cup is released, upright and stably nested in the supported receiver"
     ],
     "instr": "Pick up the translucent cup standing on the black raised stand and stack it inside the cup on the green cloth. Leave the cups upright and nested together, with the gripper released so the stack supports itself.",
-    "idx": 482
+    "idx": 568
   },
   {
     "case": "003566_stack_unstack",
@@ -7545,7 +8913,23 @@
       "Purple cup is not stably nested inside the upright olive cup on the board"
     ],
     "instr": "Stack the purple cup inside the olive-colored cup. Leave the cups standing together on the white board, with the purple cup nested in the olive cup and released from the gripper.",
-    "idx": 483
+    "idx": 569
+  },
+  {
+    "case": "003632_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003632_stack_unstack.mp4",
+    "poster": "gold_videos/003632_stack_unstack.jpg",
+    "mp4_kb": 184.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Cup moved into the tray and remained upright, supported and released"
+    ],
+    "instr": "Move the yellow-green cup standing just to the right of the green tray into the tray. Leave the cup upright and resting inside the tray, and let go of it.",
+    "idx": 570
   },
   {
     "case": "003670_stack_unstack",
@@ -7561,7 +8945,23 @@
       "Task conditions not met: supported_near_tray_floor, released, tray_support_contact_chain"
     ],
     "instr": "Put the dark brown bowl from the front of the wooden table into the green tray beside the pale cup. Leave the bowl upright and resting inside the tray, and release it so the tray supports it.",
-    "idx": 484
+    "idx": 571
+  },
+  {
+    "case": "003686_stack_unstack",
+    "category": "stack_unstack",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003686_stack_unstack.mp4",
+    "poster": "gold_videos/003686_stack_unstack.jpg",
+    "mp4_kb": 199.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Orange bowl is nested in and supported by the purple bowl, stable after the fingers release it"
+    ],
+    "instr": "Stack the orange bowl in the purple bowl beside the green tray. Leave the bowls resting together as a stable stack, and let go so the gripper is no longer supporting the orange bowl.",
+    "idx": 572
   },
   {
     "case": "003754_stack_unstack",
@@ -7577,7 +8977,7 @@
       "Inconsistent trace dimensions or too few observations"
     ],
     "instr": "Pick up the translucent cup resting on the green cloth and nest it inside the cup on the black raised stand. Let go so the cups remain stacked upright and supported by the stand.",
-    "idx": 485
+    "idx": 573
   },
   {
     "case": "000363_stir_mix",
@@ -7593,7 +8993,7 @@
       "Measured stirring, retained contents, and supported release established"
     ],
     "instr": "Use the metal spoon resting across the white bowl beside the wooden box to stir the dark contents around inside the bowl. Leave the contents in the bowl and set the spoon back so it rests safely in or across the bowl, then move the hand clear.",
-    "idx": 486
+    "idx": 574
   },
   {
     "case": "000586_stir_mix",
@@ -7609,7 +9009,7 @@
       "Spoon contact moved the contents inside the bowl; blocks remain contained and the released spoon rests on the tabletop"
     ],
     "instr": "Use the metal spoon resting across the white bowl beside the tan thermos to stir the colored blocks around inside the bowl. Keep the blocks in the bowl, then put the spoon down on the tabletop and let go.",
-    "idx": 487
+    "idx": 575
   },
   {
     "case": "000782_stir_mix",
@@ -7625,7 +9025,7 @@
       "Measured brush motion and contents displacement, followed by free supported rest."
     ],
     "instr": "Use the white brush already standing in the tall silver cup to stir the contents inside it, keeping the contents in the cup. When finished, leave the cup upright on the table and the brush resting inside, then let go and withdraw the hand.",
-    "idx": 488
+    "idx": 576
   },
   {
     "case": "000098_sweep",
@@ -7639,7 +9039,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the hand brush to sweep the scattered white paper scraps a little closer to the edge of the round table on the orange-chair side. Leave the scraps on the tabletop, then put the brush down safely on the table and let go.",
-    "idx": 489
+    "idx": 577
   },
   {
     "case": "000307_sweep",
@@ -7653,7 +9053,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the metal squeegee to sweep the scattered brown pieces together into a pile on the white tray. Keep the pieces in the tray, and move the squeegee clear of the gathered pile when you finish.",
-    "idx": 490
+    "idx": 578
   },
   {
     "case": "000623_sweep",
@@ -7667,7 +9067,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the silver sweeping tool to gather the loose dark beans on the wooden counter into the existing pile beside them. Leave the beans together on the counter after moving the tool clear of the pile.",
-    "idx": 491
+    "idx": 579
   },
   {
     "case": "000919_sweep",
@@ -7683,7 +9083,7 @@
       "Unmet conditions: gathered, meaningful_change, retained_on_tray"
     ],
     "instr": "Use the metal sweeper to gather the scattered dark pieces on the white tray into a compact pile. Keep the pieces on the tray; a few stray pieces are okay. Leave the pile resting on the tray when you finish sweeping.",
-    "idx": 492
+    "idx": 580
   },
   {
     "case": "001067_sweep",
@@ -7701,7 +9101,7 @@
       "Sweeper is still contacting or supporting the pile"
     ],
     "instr": "Use the small silver sweeper to gather the scattered dark granules on the wooden counter into one compact pile. Keep the granules on the counter, and finish with the sweeper clear of the pile so it rests on its own.",
-    "idx": 493
+    "idx": 581
   },
   {
     "case": "000020_wipe_clean",
@@ -7717,7 +9117,7 @@
       "Unmet: picked_up_wipe, rubbed_basket_interior"
     ],
     "instr": "Pick up the crumpled white wipe beside the tissue box and use it to wipe across the inside bottom of the shallow translucent basket next to the tan bottle. Clean across the basket's interior, then put the wipe back on the tabletop and move the hand clear. Leave the basket upright and supported on the table.",
-    "idx": 494
+    "idx": 582
   },
   {
     "case": "000137_wipe_clean",
@@ -7733,7 +9133,7 @@
       "Measured napkin contact sweeps across the correct cover, then ends released and supported."
     ],
     "instr": "Use the folded white napkin next to the round cup lid to wipe across the blue Artificial Intelligence book's cover. Keep the napkin in contact with the cover as you wipe, then release it on the tabletop or book and move the hand clear.",
-    "idx": 495
+    "idx": 583
   },
   {
     "case": "001084_wipe_clean",
@@ -7749,7 +9149,7 @@
       "One or more required wiping, movement, or supported-release conditions were not met"
     ],
     "instr": "Use the blue cloth to wipe along the exposed front edge of the open drawer on the right side of the wooden desk, beneath the black tray and toy. Move the cloth across the edge while keeping it in contact, then leave the cloth supported on the desktop and move the hand clear.",
-    "idx": 496
+    "idx": 584
   },
   {
     "case": "001771_wipe_clean",
@@ -7765,7 +9165,7 @@
       "Insufficient measured rubbing of the plate interior with the cloth"
     ],
     "instr": "Use the cream cloth beside the green plate to wipe the inside of the plate. Rub the cloth across the plate’s surface, then put the cloth down on the counter and leave the plate resting on the counter.",
-    "idx": 497
+    "idx": 585
   },
   {
     "case": "001936_wipe_clean",
@@ -7781,7 +9181,21 @@
       "Measured grasp, broad sliding contact, supported plate and released sponge satisfy the task"
     ],
     "instr": "Pick up the yellow-green sponge beside the frying pan and use it to wipe the inside of the large red plate in front of the pan. Clean across the plate’s surface, then put the sponge down on the counter and move the hand away, leaving the plate resting on the counter.",
-    "idx": 498
+    "idx": 586
+  },
+  {
+    "case": "002520_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002520_wipe_clean.mp4",
+    "poster": "gold_videos/002520_wipe_clean.jpg",
+    "mp4_kb": 250.1,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Use the folded white napkin in front of the bowl and cups to wipe the nearby clear countertop. Keep the napkin against the counter as you move it over the surface, then leave it resting on the counter and lift the hand away.",
+    "idx": 587
   },
   {
     "case": "002947_wipe_clean",
@@ -7798,7 +9212,7 @@
       "Wiping did not cover a meaningful span of tabletop"
     ],
     "instr": "Use the black eraser with the gray felt underside beside the utensils to wipe the exposed tabletop between the dishes and the robot. Rub the felt face across the table to clean that area.",
-    "idx": 499
+    "idx": 588
   },
   {
     "case": "003064_wipe_clean",
@@ -7814,7 +9228,23 @@
       "meaningful_wiping"
     ],
     "instr": "Pick up the yellow sponge standing beside the upside-down metal pot and use it to wipe the pot’s exposed base. Rub the sponge across the metal surface while keeping the pot supported on the counter.",
-    "idx": 500
+    "idx": 589
+  },
+  {
+    "case": "003127_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003127_wipe_clean.mp4",
+    "poster": "gold_videos/003127_wipe_clean.jpg",
+    "mp4_kb": 148.1,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured sponge sliding against the exposed base while held by the fingers; pot remains resting on stove"
+    ],
+    "instr": "Use the yellow sponge held in the gripper to wipe across the exposed base of the upside-down stainless saucepan on the stove. Make a real wiping stroke against the pot, while leaving the saucepan resting on the stove. You may keep holding the sponge when you finish.",
+    "idx": 590
   },
   {
     "case": "003154_wipe_clean",
@@ -7828,7 +9258,39 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the white sponge with the dark blue scrubbing face beside the orange bowl to wipe across the wooden tabletop. Slide the sponge along the table while keeping it in contact with the surface.",
-    "idx": 501
+    "idx": 591
+  },
+  {
+    "case": "003186_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003186_wipe_clean.mp4",
+    "poster": "gold_videos/003186_wipe_clean.jpg",
+    "mp4_kb": 224.2,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured sponge grasp/lift followed by sustained tangential contact across the supported saucepan base."
+    ],
+    "instr": "Pick up the upright yellow sponge in front of the upside-down metal saucepan and use it to wipe the saucepan’s exposed bottom. Rub the sponge across the metal surface while keeping the saucepan supported on the counter. You may finish with the sponge still held.",
+    "idx": 592
+  },
+  {
+    "case": "003194_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003194_wipe_clean.mp4",
+    "poster": "gold_videos/003194_wipe_clean.jpg",
+    "mp4_kb": 173.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Lifted eraser made sustained sliding felt contact with the supported red bowl"
+    ],
+    "instr": "Pick up the rectangular eraser and use its felt face to wipe the inside of the red bowl near the front of the table. Rub the eraser across the bowl's surface, keeping the bowl supported on the table.",
+    "idx": 593
   },
   {
     "case": "003234_wipe_clean",
@@ -7845,7 +9307,7 @@
       "meaningful_relative_wiping"
     ],
     "instr": "Pick up the yellow sponge beside the upside-down metal saucepan and use it to wipe the exposed outside of the pot. Rub the sponge across the metal surface while holding it, leaving the pot supported on the counter.",
-    "idx": 502
+    "idx": 594
   },
   {
     "case": "003284_wipe_clean",
@@ -7861,7 +9323,7 @@
       "Measured towel rubbing across the inner bowl with table support"
     ],
     "instr": "Use the white towel beside the grape bunch to wipe the inside of the larger red bowl near the front of the table. Rub the towel across the bowl's inner surface, keeping the bowl supported on the table.",
-    "idx": 503
+    "idx": 595
   },
   {
     "case": "003291_wipe_clean",
@@ -7877,7 +9339,23 @@
       "Sponge did not make a meaningful wipe in simultaneous table and robot contact"
     ],
     "instr": "Use the white rectangular sponge between the mug and the small carton to wipe the wooden tabletop. Move the sponge across the surface with its broad face against the table, leaving it supported on the tabletop.",
-    "idx": 504
+    "idx": 596
+  },
+  {
+    "case": "003326_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003326_wipe_clean.mp4",
+    "poster": "gold_videos/003326_wipe_clean.jpg",
+    "mp4_kb": 182.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured grasped sponge rubbed along the purple bowl interior; bowl remains upright on the table."
+    ],
+    "instr": "Pick up the blue sponge lying near the front-right edge of the table and use it to wipe the inside of the dark purple bowl beside the white cup, at the back of the table. Rub the sponge along the bowl’s inner surface, and leave the bowl upright and supported on the table.",
+    "idx": 597
   },
   {
     "case": "003333_wipe_clean",
@@ -7894,7 +9372,7 @@
       "No clear wiping stroke beyond local contact motion"
     ],
     "instr": "Use the white foam sponge with the blue-gray scrub face, lying near the middle of the wooden board between the cup and the orange utensil, to wipe the wooden surface. Slide the sponge across the wood with its broad face in contact, making a clear wiping stroke rather than merely touching or lifting it. Keep the sponge ",
-    "idx": 505
+    "idx": 598
   },
   {
     "case": "003375_wipe_clean",
@@ -7910,7 +9388,49 @@
       "Unmet conditions: meaningful_contact_path"
     ],
     "instr": "Use the white sponge to wipe the wooden tabletop. Move it across the surface while keeping it in contact with the table, making a meaningful wiping stroke rather than just tapping or lifting it. Keep the sponge on the tabletop when you finish.",
-    "idx": 506
+    "idx": 599
+  },
+  {
+    "case": "003396_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003396_wipe_clean.mp4",
+    "poster": "gold_videos/003396_wipe_clean.jpg",
+    "mp4_kb": 350.9,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Pick up the yellow sponge beside the gray plate on the printed sheet. Use the sponge to wipe across the plate's upper surface while keeping the plate supported on the counter.",
+    "idx": 600
+  },
+  {
+    "case": "003410_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003410_wipe_clean.mp4",
+    "poster": "gold_videos/003410_wipe_clean.jpg",
+    "mp4_kb": 148.1,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Wipe the inside of the red bowl beside the green tray using the folded towel that starts inside the bowl. Rub the towel across the inner surface and leave the bowl resting on the table.",
+    "idx": 601
+  },
+  {
+    "case": "003417_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003417_wipe_clean.mp4",
+    "poster": "gold_videos/003417_wipe_clean.jpg",
+    "mp4_kb": 105.8,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Use the white sponge beside the black handled pan to wipe the wooden tabletop. Move the sponge across the wood while keeping it in contact with the surface, then leave it resting on the table.",
+    "idx": 602
   },
   {
     "case": "003459_wipe_clean",
@@ -7924,7 +9444,69 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the tan eraser lying near the front-right edge of the table to wipe the inside bottom of the green tray. Rub it across the tray surface so that a meaningful part of the tray is wiped, keeping the tray on the table.",
-    "idx": 507
+    "idx": 603
+  },
+  {
+    "case": "003483_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003483_wipe_clean.mp4",
+    "poster": "gold_videos/003483_wipe_clean.jpg",
+    "mp4_kb": 101.3,
+    "tier": "tier1_gold",
+    "reasons": [
+      "The white sponge made a meaningful physically driven wiping stroke with its broad face against the wood"
+    ],
+    "instr": "Use the white rectangular sponge near the front-middle of the wooden table to wipe the tabletop. Move the sponge across the wood with its broad face against the surface.",
+    "idx": 604
+  },
+  {
+    "case": "003667_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003667_wipe_clean.mp4",
+    "poster": "gold_videos/003667_wipe_clean.jpg",
+    "mp4_kb": 128.1,
+    "tier": "tier1_gold",
+    "reasons": [],
+    "instr": "Use the blue-gray sponge beside the terracotta bowl to wipe the exposed wooden tabletop. Slide the sponge over the surface in a sustained wiping motion, keeping its broad face against the table.",
+    "idx": 605
+  },
+  {
+    "case": "003711_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003711_wipe_clean.mp4",
+    "poster": "gold_videos/003711_wipe_clean.jpg",
+    "mp4_kb": 236.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Measured brush bristles rubbed the inner red bowl; bowl remains upright and table-supported."
+    ],
+    "instr": "Use the brush in the green tray to wipe the inside of the red bowl at the front of the table, beside the blue sponge. Rub the bristles along the bowl's inner surface, and leave the bowl upright and supported on the table.",
+    "idx": 606
+  },
+  {
+    "case": "003859_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003859_wipe_clean.mp4",
+    "poster": "gold_videos/003859_wipe_clean.jpg",
+    "mp4_kb": 177.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Substantial brush wiping measured in the open tabletop area, with surrounding objects retained"
+    ],
+    "instr": "Use the black hand brush to wipe the open wooden tabletop in front of the cups and fruit. Keep the bristles against the table while making substantial sweeping strokes across that area. Leave the surrounding items on the table; the brush may remain in your grasp when you finish.",
+    "idx": 607
   },
   {
     "case": "003879_wipe_clean",
@@ -7942,7 +9524,7 @@
       "no_severe_tool_floor_intersection"
     ],
     "instr": "Use the sponge to wipe the inside of the green tray on the wooden worktop. Move the sponge along the tray floor while keeping it in contact, wiping a substantial part of the surface. Keep the tray resting on the worktop.",
-    "idx": 508
+    "idx": 608
   },
   {
     "case": "003911_wipe_clean",
@@ -7958,7 +9540,7 @@
       "Sponge was lifted with finger contact and wiped across the pot under measured contact; pot remains on counter"
     ],
     "instr": "Pick up the upright yellow sponge beside the upside-down steel pot and use it to wipe the pot's exposed outer surface. Move the sponge across the metal while keeping it in contact, leaving the pot supported on the wooden counter.",
-    "idx": 509
+    "idx": 609
   },
   {
     "case": "003938_wipe_clean",
@@ -7974,7 +9556,7 @@
       "Measured pickup and grasped wiping across the eating surface, with plate supported at the end"
     ],
     "instr": "Pick up the yellow sponge beside the gray plate and use it to wipe across the plate's eating surface. Keep the sponge in the gripper as you wipe, and leave the plate resting on the counter.",
-    "idx": 510
+    "idx": 610
   },
   {
     "case": "004091_wipe_clean",
@@ -7990,7 +9572,7 @@
       "Measured sponge rubbing satisfies the wiping goal"
     ],
     "instr": "Use the white rectangular sponge in front of the green bowl to wipe the wooden tabletop. Rub the sponge across the surface with its broad face against the table.",
-    "idx": 511
+    "idx": 611
   },
   {
     "case": "004253_wipe_clean",
@@ -8006,7 +9588,7 @@
       "Measured pickup and meaningful eraser rubbing inside the red bowl; bowl finishes supported"
     ],
     "instr": "Pick up the black eraser from the dark bowl beside the orange fruit. Use it to wipe the inside of the red bowl in front of the green tray, rubbing the eraser along the bowl's inner surface. Keep the red bowl supported on the table.",
-    "idx": 512
+    "idx": 612
   },
   {
     "case": "004394_wipe_clean",
@@ -8022,6 +9604,6 @@
       "Measured bristles scrubbed the purple bowl while held; the bowl remains upright on the board"
     ],
     "instr": "Use the long white brush to wipe the inside of the small purple bowl beside the green tray. Work the bristles across the bowl's inner surface in a scrubbing motion. Leave the bowl upright on the wooden board when you finish.",
-    "idx": 513
+    "idx": 613
   }
 ]
