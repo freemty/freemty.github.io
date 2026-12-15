@@ -4804,6 +4804,71 @@
     "idx": 312
   },
   {
+    "case": "000020_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/000020_wipe_clean.mp4",
+    "poster": "gold_videos/000020_wipe_clean.jpg",
+    "mp4_kb": 181.0,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Unmet: picked_up_wipe, rubbed_basket_interior"
+    ],
+    "instr": "Pick up the crumpled white wipe beside the tissue box and use it to wipe across the inside bottom of the shallow translucent basket next to the tan bottle. Clean across the basket's interior, then put the wipe back on the tabletop and move the hand clear. Leave the basket upright and supported on the table.",
+    "idx": 313
+  },
+  {
+    "case": "001084_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/001084_wipe_clean.mp4",
+    "poster": "gold_videos/001084_wipe_clean.jpg",
+    "mp4_kb": 169.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "One or more required wiping, movement, or supported-release conditions were not met"
+    ],
+    "instr": "Use the blue cloth to wipe along the exposed front edge of the open drawer on the right side of the wooden desk, beneath the black tray and toy. Move the cloth across the edge while keeping it in contact, then leave the cloth supported on the desktop and move the hand clear.",
+    "idx": 314
+  },
+  {
+    "case": "001771_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/001771_wipe_clean.mp4",
+    "poster": "gold_videos/001771_wipe_clean.jpg",
+    "mp4_kb": 224.4,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Insufficient measured rubbing of the plate interior with the cloth"
+    ],
+    "instr": "Use the cream cloth beside the green plate to wipe the inside of the plate. Rub the cloth across the plate’s surface, then put the cloth down on the counter and leave the plate resting on the counter.",
+    "idx": 315
+  },
+  {
+    "case": "002947_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/002947_wipe_clean.mp4",
+    "poster": "gold_videos/002947_wipe_clean.jpg",
+    "mp4_kb": 156.5,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Insufficient felt rubbing travel",
+      "Wiping did not cover a meaningful span of tabletop"
+    ],
+    "instr": "Use the black eraser with the gray felt underside beside the utensils to wipe the exposed tabletop between the dishes and the robot. Rub the felt face across the table to clean that area.",
+    "idx": 316
+  },
+  {
     "case": "003154_wipe_clean",
     "category": "wipe_clean",
     "robot": "franka",
@@ -4815,7 +4880,24 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the white sponge with the dark blue scrubbing face beside the orange bowl to wipe across the wooden tabletop. Slide the sponge along the table while keeping it in contact with the surface.",
-    "idx": 313
+    "idx": 317
+  },
+  {
+    "case": "003234_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003234_wipe_clean.mp4",
+    "poster": "gold_videos/003234_wipe_clean.jpg",
+    "mp4_kb": 194.9,
+    "tier": "tier1_gold",
+    "reasons": [
+      "held_tool_contact_duration",
+      "meaningful_relative_wiping"
+    ],
+    "instr": "Pick up the yellow sponge beside the upside-down metal saucepan and use it to wipe the exposed outside of the pot. Rub the sponge across the metal surface while holding it, leaving the pot supported on the counter.",
+    "idx": 318
   },
   {
     "case": "003284_wipe_clean",
@@ -4831,7 +4913,56 @@
       "Measured towel rubbing across the inner bowl with table support"
     ],
     "instr": "Use the white towel beside the grape bunch to wipe the inside of the larger red bowl near the front of the table. Rub the towel across the bowl's inner surface, keeping the bowl supported on the table.",
-    "idx": 314
+    "idx": 319
+  },
+  {
+    "case": "003291_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003291_wipe_clean.mp4",
+    "poster": "gold_videos/003291_wipe_clean.jpg",
+    "mp4_kb": 191.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Sponge did not make a meaningful wipe in simultaneous table and robot contact"
+    ],
+    "instr": "Use the white rectangular sponge between the mug and the small carton to wipe the wooden tabletop. Move the sponge across the surface with its broad face against the table, leaving it supported on the tabletop.",
+    "idx": 320
+  },
+  {
+    "case": "003333_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003333_wipe_clean.mp4",
+    "poster": "gold_videos/003333_wipe_clean.jpg",
+    "mp4_kb": 232.8,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Insufficient sponge translation with simultaneous board and hand contact",
+      "No clear wiping stroke beyond local contact motion"
+    ],
+    "instr": "Use the white foam sponge with the blue-gray scrub face, lying near the middle of the wooden board between the cup and the orange utensil, to wipe the wooden surface. Slide the sponge across the wood with its broad face in contact, making a clear wiping stroke rather than merely touching or lifting it. Keep the sponge ",
+    "idx": 321
+  },
+  {
+    "case": "003375_wipe_clean",
+    "category": "wipe_clean",
+    "robot": "franka",
+    "robot_label": "Single-Arm Franka Panda",
+    "split": "train",
+    "mp4": "gold_videos/003375_wipe_clean.mp4",
+    "poster": "gold_videos/003375_wipe_clean.jpg",
+    "mp4_kb": 145.7,
+    "tier": "tier1_gold",
+    "reasons": [
+      "Unmet conditions: meaningful_contact_path"
+    ],
+    "instr": "Use the white sponge to wipe the wooden tabletop. Move it across the surface while keeping it in contact with the table, making a meaningful wiping stroke rather than just tapping or lifting it. Keep the sponge on the tabletop when you finish.",
+    "idx": 322
   },
   {
     "case": "003459_wipe_clean",
@@ -4845,7 +4976,7 @@
     "tier": "tier1_gold",
     "reasons": [],
     "instr": "Use the tan eraser lying near the front-right edge of the table to wipe the inside bottom of the green tray. Rub it across the tray surface so that a meaningful part of the tray is wiped, keeping the tray on the table.",
-    "idx": 315
+    "idx": 323
   },
   {
     "case": "003911_wipe_clean",
@@ -4861,7 +4992,7 @@
       "Sponge was lifted with finger contact and wiped across the pot under measured contact; pot remains on counter"
     ],
     "instr": "Pick up the upright yellow sponge beside the upside-down steel pot and use it to wipe the pot's exposed outer surface. Move the sponge across the metal while keeping it in contact, leaving the pot supported on the wooden counter.",
-    "idx": 316
+    "idx": 324
   },
   {
     "case": "003938_wipe_clean",
@@ -4877,7 +5008,7 @@
       "Measured pickup and grasped wiping across the eating surface, with plate supported at the end"
     ],
     "instr": "Pick up the yellow sponge beside the gray plate and use it to wipe across the plate's eating surface. Keep the sponge in the gripper as you wipe, and leave the plate resting on the counter.",
-    "idx": 317
+    "idx": 325
   },
   {
     "case": "004091_wipe_clean",
@@ -4893,7 +5024,7 @@
       "Measured sponge rubbing satisfies the wiping goal"
     ],
     "instr": "Use the white rectangular sponge in front of the green bowl to wipe the wooden tabletop. Rub the sponge across the surface with its broad face against the table.",
-    "idx": 318
+    "idx": 326
   },
   {
     "case": "004253_wipe_clean",
@@ -4909,7 +5040,7 @@
       "Measured pickup and meaningful eraser rubbing inside the red bowl; bowl finishes supported"
     ],
     "instr": "Pick up the black eraser from the dark bowl beside the orange fruit. Use it to wipe the inside of the red bowl in front of the green tray, rubbing the eraser along the bowl's inner surface. Keep the red bowl supported on the table.",
-    "idx": 319
+    "idx": 327
   },
   {
     "case": "004394_wipe_clean",
@@ -4925,6 +5056,6 @@
       "Measured bristles scrubbed the purple bowl while held; the bowl remains upright on the board"
     ],
     "instr": "Use the long white brush to wipe the inside of the small purple bowl beside the green tray. Work the bristles across the bowl's inner surface in a scrubbing motion. Leave the bowl upright on the wooden board when you finish.",
-    "idx": 320
+    "idx": 328
   }
 ]
