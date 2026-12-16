@@ -1,0 +1,145 @@
+{
+  "wave": "wave4",
+  "repo": "/home/yuy123/.gemini/antigravity/scratch/robouniverse_mujoco",
+  "base_head": "96828182",
+  "disk_free_gb": 120,
+  "profiles_added_and_verified": {
+    "panda_omron": {
+      "tasks_included": 79,
+      "suites": {"robocasa": 29, "robocasa365": 50},
+      "smoke": {
+        "robocasa__OpenSingleDoor": {"hz": 20, "fk_ik_mm": 0.0, "noop_reward": 0.0, "arm_move_err_cm": 0.61, "base_move_err_cm": 1.25},
+        "robocasa365__CloseOven": {"hz": 20, "fk_ik_mm": 0.0, "noop_reward": 0.0, "arm_move_err_cm": 0.46, "base_move_err_cm": 1.24}
+      }
+    },
+    "ur5e_2f85": {
+      "tasks_included": 5,
+      "suite": "autobio",
+      "smoke": {"autobio__thermal_mixer": {"hz": 20, "fk_ik_mm": 0.0, "noop_reward": 0.0, "arm_move_err_cm": 0.34}}
+    },
+    "aloha_single": {
+      "tasks_included": 1,
+      "suite": "autobio",
+      "smoke": {"autobio__pickup": {"hz": 20, "fk_ik_mm": 0.0, "noop_reward": 0.0}}
+    },
+    "aloha_bimanual": {
+      "tasks_included": 2,
+      "suite": "autobio",
+      "smoke": {"autobio__screw_tighten": {"hz": 20, "fk_ik_mm": 0.0, "noop_reward": 0.0}}
+    },
+    "ur5e_dexhand_bimanual": {
+      "tasks_included": 1,
+      "suite": "autobio",
+      "smoke": {"autobio__pipette": {"hz": 20, "fk_ik_mm": 0.0, "noop_reward": 0.0}}
+    }
+  },
+  "unified_summary": {
+    "protocol": "unified-mujoco/1.0",
+    "total_envs": 4474,
+    "gold_total": 1805,
+    "gate1_fp_total": 0,
+    "by_suite": {
+      "robouniverse": 3905,
+      "robolab": 120,
+      "robodojo": 48,
+      "robopaint": 43,
+      "pandadyn": 25,
+      "robotwin": 50,
+      "robowild": 20,
+      "libero": 130,
+      "autobio": 9,
+      "labutopia": 9,
+      "robocasa": 29,
+      "robocasa365": 50,
+      "vlabench": 36
+    },
+    "gold_by_suite": {
+      "robouniverse": 1437,
+      "robolab": 75,
+      "robodojo": 21,
+      "robopaint": 43,
+      "pandadyn": 22,
+      "robotwin": 33,
+      "robowild": 2,
+      "libero": 40,
+      "autobio": 9,
+      "labutopia": 9,
+      "robocasa": 29,
+      "robocasa365": 50,
+      "vlabench": 35
+    }
+  },
+  "rstack_task_descriptions": {
+    "path": "rstack_env/curricula/task_descriptions.json",
+    "total_audited": 1763,
+    "included_count": 1739,
+    "excluded_count": 24,
+    "noop_fp_count": 0,
+    "by_benchmark": {
+      "autobio": {"audited": 9, "included": 9, "excluded": 0},
+      "labutopia": {"audited": 9, "included": 9, "excluded": 0},
+      "pandadyn": {"audited": 22, "included": 22, "excluded": 0},
+      "robocasa": {"audited": 29, "included": 29, "excluded": 0},
+      "robocasa365": {"audited": 50, "included": 50, "excluded": 0},
+      "robodojo": {"audited": 21, "included": 21, "excluded": 0},
+      "robolab": {"audited": 75, "included": 75, "excluded": 0},
+      "robopaint": {"audited": 43, "included": 43, "excluded": 0},
+      "robotwin": {"audited": 33, "included": 33, "excluded": 0},
+      "robouniverse": {"audited": 1437, "included": 1414, "excluded": 23},
+      "vlabench": {"audited": 35, "included": 34, "excluded": 1}
+    },
+    "by_profile": {
+      "agilex_piper_dual": 751,
+      "aloha_bimanual": 2,
+      "aloha_single": 1,
+      "dual_franka_panda": 12,
+      "franka_panda": 835,
+      "franka_panda_brush": 43,
+      "franka_panda_dyn": 10,
+      "panda_omron": 79,
+      "ur5e_2f85": 5,
+      "ur5e_dexhand_bimanual": 1
+    },
+    "by_split": {"eval_heldout": 32, "train": 1707}
+  },
+  "rl_parquet_dataset": {
+    "out_dir": "runs/datasets/all_benchmarks_train",
+    "curriculum": "all_benchmarks_train",
+    "val_split": "robouniverse_eval_heldout",
+    "n_train_tasks": 1702,
+    "n_train_rows": 13616,
+    "n_val_tasks": 31,
+    "n_val_rows": 62
+  },
+  "regressions": {
+    "verify_rstack_e2e": {
+      "passed": true,
+      "noop_probes": "18/18 (reward=0.0)",
+      "fleet_solves": "5/5 (reward=1.0)",
+      "verl_compat_reward_score": 1.0,
+      "curricula_train_rows": 13616
+    },
+    "verify_verl_rollout": {
+      "passed": true,
+      "episodes": "4/4 (reward_score=1.0, end=done)"
+    }
+  },
+  "qa_gallery": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/wave4_rstack_profiles_qa.png",
+  "uncommitted_tracked_files": [
+    "rstack_env/autobio_bridge.py",
+    "rstack_env/build_task_descriptions.py",
+    "rstack_env/curricula/robouniverse_tier1.json",
+    "rstack_env/curricula/task_descriptions.json",
+    "rstack_env/descriptions.py",
+    "rstack_env/make_rl_data.py",
+    "rstack_env/robocasa_bridge.py",
+    "rstack_env/verify_rstack_e2e.py"
+  ],
+  "gitignored_outputs": [
+    "data/unified_registry.jsonl",
+    "data/unified_summary.json",
+    "runs/datasets/all_benchmarks_train/train.parquet",
+    "runs/datasets/all_benchmarks_train/val.parquet",
+    "runs/datasets/all_benchmarks_train/manifest.json"
+  ]
+}

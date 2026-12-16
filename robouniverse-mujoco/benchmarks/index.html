@@ -57,16 +57,17 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-500 border border-emerald-500/30">
-            <span>Gate-1 (0 FP) + Gate-2 Physical Expert / Oracle PASS · Pure-MuJoCo Studio Render · B200 Newton GPU</span>
+            <span>4,474 MuJoCo Envs · 1,805 Gold · 0 Gate-1 FP across 13 Suites · 10 RStack Profiles</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
             Unified Benchmarks, Embodied First Exam Coverage, Studio Render &amp; B200 Newton Physics
           </h1>
           <p class="text-sm text-[var(--muted-foreground)] max-w-4xl">
-            Every benchmark entry runs real physics with zero state teleportation, fails static no-op holds (<code>Gate-1 = 0 FP</code>), and passes its unmodified upstream verifier or exact geometric predicate. Includes our default pure-MuJoCo EGL/OSMesa <strong>Studio Render Preset</strong>, <strong>AutoBio</strong>, <strong>LabUtopia</strong>, <strong>RoboCasa v0.2 &amp; 365</strong>, <strong>VLABench</strong>, <strong>163 Verified Expert Videos</strong> across 6 external suites, <strong>36-suite First Exam Audit</strong>, and <strong>B200 Newton Coupled Cloth</strong>.
+            Every benchmark entry runs real physics with zero state teleportation, fails static no-op holds (<code>Gate-1 = 0 FP</code>), and passes its unmodified upstream verifier or exact geometric predicate. Wave 4 scales the unified registry to <strong>4,474 total MuJoCo environments (1,805 Gold)</strong> across <strong>13 suites</strong> (including <strong>RoboUniverse 1,437 Gold / 3,905 total</strong>, <strong>RoboCasa365 50/50 Gold</strong>, <strong>RoboCasa v0.2 29/29</strong>, <strong>AutoBio 9/9</strong>, <strong>LabUtopia 9/9</strong>, <strong>VLABench 35/36</strong>, <strong>LIBERO 40/130</strong>) and <strong>10 RStack embodiment profiles</strong> covering <strong>1,739 RStack tasks</strong> and <strong>13,616 RL training rows</strong>.
           </p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0 text-xs">
+          <a href="media/first_exam/wave4_rstack_audit.json" target="_blank" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--primary)] font-mono transition">wave4_rstack_audit.json</a>
           <a href="media/first_exam/efe_coverage_audit.json" target="_blank" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--primary)] font-mono transition">efe_coverage_audit.json</a>
           <a href="media/first_exam/studio_render_bench.json" target="_blank" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--primary)] font-mono transition">studio_render_bench.json</a>
         </div>
@@ -76,34 +77,34 @@
     <!-- Unified KPI Strip -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
+        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">Unified MuJoCo Registry</div>
+        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">4,474 · 1,805 Gold</div>
+        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">13 suites · RU 1,437/3,905 · 0 FP</div>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
+        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">RStack RL Curriculum</div>
+        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">1,739 Tasks</div>
+        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">10 profiles · 13,616 train rows</div>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
+        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">RoboCasa &amp; 365</div>
+        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">29/29 · 50/50</div>
+        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">All 50/50 365 Gold · Det SHA-256</div>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
+        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">Bio Labs &amp; VLABench</div>
+        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">9/9 · 9/9 · 35/36</div>
+        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">AutoBio · LabUtopia · VLABench</div>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
         <div class="text-[11px] font-medium text-[var(--muted-foreground)]">Studio Render Preset</div>
         <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">-21% to -28%</div>
         <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">Frame time · 195.9 FPS @ 480×360</div>
       </div>
-      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
-        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">AutoBio &amp; LabUtopia</div>
-        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">9/9 · 9/9</div>
-        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">MuJoCo 3.3 bridge &amp; 4.1 USD→MJCF</div>
-      </div>
-      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
-        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">RoboCasa &amp; 365</div>
-        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">29/29 · 12/12</div>
-        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">v0.2 full + 365 batch · Det SHA-256</div>
-      </div>
-      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
-        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">VLABench (36 Families)</div>
-        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">36/36 · 35/36</div>
-        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">Gate-1 PASS · Gate-2 oracle PASS</div>
-      </div>
-      <div class="rounded-xl border border-emerald-500/30 bg-[var(--card)] p-3.5">
-        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">6 Legacy Suites (163 Vid)</div>
-        <div class="mt-1 text-xl font-semibold font-mono text-emerald-500">196 / 306</div>
-        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">Paint 43·Dyn 22·Twin 33·Lab 75·Dojo 21·Wild 2</div>
-      </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
-        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">First Exam 36 Suites</div>
+        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">First Exam &amp; Newton GPU</div>
         <div class="mt-1 text-xl font-semibold font-mono">1,211 tasks</div>
-        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">25/36 B200 OK · Newton 61.9×–166.9×</div>
+        <div class="mt-0.5 text-[11px] text-[var(--muted-foreground)]">25/36 B200 OK · 5,918 phys/s coupled</div>
       </div>
     </section>
 
@@ -208,12 +209,39 @@
         </div>
       </div>
 
+      <!-- RStack 10 Embodiment Profiles + RoboCasa365 50/50 -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold">Wave 4 RStack Multi-Embodiment Profiles (10 Profiles · 1,739 Tasks · 13,616 RL Rows) &amp; RoboCasa365 (50/50 Gold)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Added 5 modular RStack profiles (<code>panda_omron</code>, <code>ur5e_2f85</code>, <code>aloha_single</code>, <code>aloha_bimanual</code>, <code>ur5e_dexhand_bimanual</code>) with <code>verify_rstack_e2e.py</code> PASS (18/18 no-op, 5/5 Fleet solves) and <code>verify_verl_rollout.py</code> PASS (4/4). Expanded <strong>RoboCasa365</strong> to <strong>50/50</strong> First Exam families (Gate-1, Gate-2 <code>oracle.npz</code>, deterministic SHA-256 replay at 740.5 phys/s) and <strong>RoboUniverse</strong> to <strong>1,437 Gold / 3,905 total</strong>.
+            </p>
+          </div>
+          <a href="media/first_exam/robocasa365_audit.json" target="_blank" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--muted)] hover:border-[var(--primary)] text-xs font-mono">robocasa365_audit.json</a>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <figure class="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--muted)]">
+            <img src="media/first_exam/wave4_rstack_profiles_qa.webp" alt="Wave 4 RStack 5 new profiles QA gallery" class="w-full h-auto zoomable" data-caption="Wave 4 RStack 5 new embodiment profiles: panda_omron (RoboCasa v0.2 & RoboCasa365), aloha_single (AutoBio pickup), ur5e_2f85 (thermal_mixer), aloha_bimanual (screw_tighten), ur5e_dexhand_bimanual (pipette)." loading="lazy" />
+            <figcaption class="px-3 py-2 text-xs text-[var(--muted-foreground)]">
+              <strong>5 New RStack Profiles Live Captures</strong> · <code>panda_omron</code>, <code>aloha_single</code>, <code>ur5e_2f85</code>, <code>aloha_bimanual</code>, <code>ur5e_dexhand_bimanual</code> (FK/IK 0.0 mm, 0 FP).
+            </figcaption>
+          </figure>
+          <figure class="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--muted)]">
+            <img src="media/first_exam/robocasa365_all50_gallery.webp" alt="RoboCasa365 all 50 families gallery" class="w-full h-auto zoomable" data-caption="RoboCasa365 all 50/50 First Exam families: 50/50 Gate-1 PASS (0 FP), 50/50 Gate-2 oracle.npz PASS, 50/50 deterministic SHA-256 replay PASS (740.5 phys/s)." loading="lazy" />
+            <figcaption class="px-3 py-2 text-xs text-[var(--muted-foreground)]">
+              <strong>RoboCasa365 Full 50/50 Families Gallery</strong> · 50/50 Gate-1, Gate-2 &amp; deterministic SHA-256 replay PASS (740.5 phys/s).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
       <!-- RoboCasa + RoboCasa365 + VLABench -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
         <div>
-          <h2 class="text-lg font-semibold">Household &amp; Tabletop Suites: RoboCasa v0.2 (29/29), RoboCasa365 (12/12 Batch) &amp; VLABench (36/36 G1 · 35/36 G2)</h2>
+          <h2 class="text-lg font-semibold">Household &amp; Tabletop Suites: RoboCasa v0.2 (29/29), RoboCasa365 (50/50) &amp; VLABench (36/36 G1 · 35/36 G2)</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            <strong>RoboCasa v0.2</strong>: 29/29 Gate-1, Gate-2 &amp; deterministic SHA-256 replay PASS (774.6 phys/s). <strong>RoboCasa365</strong>: 12/12 batch PASS (741.4 phys/s; 50 families via <code>unified_sim/robocasa_mj.py</code>). <strong>VLABench</strong>: 36/36 Gate-1 PASS, 35/36 Gate-2 PASS (1589.5 phys/s via <code>unified_sim/vlabench_mj.py</code>).
+            <strong>RoboCasa v0.2</strong>: 29/29 Gate-1, Gate-2 &amp; deterministic SHA-256 replay PASS (774.6 phys/s). <strong>RoboCasa365</strong>: 50/50 PASS (740.5 phys/s via <code>unified_sim/robocasa_mj.py</code>). <strong>VLABench</strong>: 36/36 Gate-1 PASS, 35/36 Gate-2 PASS (1589.5 phys/s via <code>unified_sim/vlabench_mj.py</code>).
           </p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -222,8 +250,8 @@
             <figcaption class="px-3 py-2 text-xs text-[var(--muted-foreground)]"><strong>RoboCasa v0.2 (29/29 PASS)</strong> · robosuite 1.5.1 / MuJoCo 3.2.6.</figcaption>
           </figure>
           <figure class="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--muted)]">
-            <img src="media/first_exam/robocasa365_gallery.webp" alt="RoboCasa365 12-task gallery" class="w-full h-auto zoomable" data-caption="RoboCasa365 12-task verified batch (12/12 PASS)." loading="lazy" />
-            <figcaption class="px-3 py-2 text-xs text-[var(--muted-foreground)]"><strong>RoboCasa365 (12/12 Batch PASS)</strong> · MuJoCo 3.3.1.</figcaption>
+            <img src="media/first_exam/robocasa365_gallery.webp" alt="RoboCasa365 12-task init/final gallery" class="w-full h-auto zoomable" data-caption="RoboCasa365 12-task init/final comparison gallery (part of 50/50 full suite PASS)." loading="lazy" />
+            <figcaption class="px-3 py-2 text-xs text-[var(--muted-foreground)]"><strong>RoboCasa365 Init→Final (50/50 PASS)</strong> · MuJoCo 3.3.1.</figcaption>
           </figure>
           <figure class="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--muted)]">
             <img src="media/first_exam/vlabench_gallery.webp" alt="VLABench 12-family gallery" class="w-full h-auto zoomable" data-caption="VLABench 12 representative pilot families (12/12 PASS; 36/36 G1 & 35/36 G2 overall)." loading="lazy" />

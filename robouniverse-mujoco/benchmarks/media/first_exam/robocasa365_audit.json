@@ -1,0 +1,1322 @@
+{
+  "audit_date": "2026-12-16",
+  "suite": "robocasa365",
+  "robocasa_commit": "4f8a2980def75a55dff96b990745b83540425f09",
+  "robosuite_commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+  "mujoco_version": "3.3.1",
+  "assets_note": "textures symlinked from data/external_src/robocasa (identical sha256); generative_textures, lightwheel fixtures/objects, objaverse, plus the 5 referenced aigen_objs models extracted cleanly.",
+  "gallery_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_gallery.png",
+  "all50_gallery_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_all50_gallery.png",
+  "summary": {
+    "total_families": 50,
+    "completed_without_error": 50,
+    "gate1_passed": 50,
+    "gate2_passed": 50,
+    "deterministic_passed": 50,
+    "mean_phys_steps_per_sec": 740.5,
+    "remaining_38_wall_s": 609.54,
+    "disk_free_gb": 124.12
+  },
+  "tasks": [
+    {
+      "short_name": "add_lemon_to_fish",
+      "task_dir": "robocasa365-add-lemon-to-fish-i00-privileged",
+      "env_name": "AddLemonToFish",
+      "instruction": "Put the lemon wedge from the fridge on the plate with the fish on the dining counter, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 14.025,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 633.8
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 843,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "6fc443239dd86ffc22bcca493104980d4dc54a5c23a99bffefa27cb0136efe6d",
+        "wall_s": 46.595,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_add_lemon_to_fish_final.png"
+    },
+    {
+      "short_name": "assemble_cooking_array",
+      "task_dir": "robocasa365-assemble-cooking-array-i00-privileged",
+      "env_name": "AssembleCookingArray",
+      "instruction": "Put the shrimp in the pan on the stove, and move the syrup bottle and the broccoli from the cabinet to the counter where the plate is, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.111,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 501.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1423,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "e3539a64236ebe18e6e18e11d76463d36c2d1d98593bdfa2e57fa616718cee5d",
+        "wall_s": 79.678
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_assemble_cooking_array_final.png"
+    },
+    {
+      "short_name": "beverage_sorting",
+      "task_dir": "robocasa365-beverage-sorting-i00-privileged",
+      "env_name": "BeverageSorting",
+      "instruction": "Put the two alcoholic drinks in one of the two open cabinets and the two non-alcoholic drinks in the other, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.929,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 790.4
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1816,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "ae1196727049ffcc05bb2dc656629275582753f75ca620720fe709d246b74355",
+        "wall_s": 71.772
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_beverage_sorting_final.png"
+    },
+    {
+      "short_name": "bread_and_cheese",
+      "task_dir": "robocasa365-bread-and-cheese-i00-privileged",
+      "env_name": "BreadAndCheese",
+      "instruction": "Put the bread and the cheese on the cutting board, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.176,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 552.7
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 254,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "fe98ea8d512202a39e63a61fcf91341a0ae4a8171851aa3aff44849093cc2262",
+        "wall_s": 24.18
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_bread_and_cheese_final.png"
+    },
+    {
+      "short_name": "candle_cleanup",
+      "task_dir": "robocasa365-candle-cleanup-i00-privileged",
+      "env_name": "CandleCleanup",
+      "instruction": "Put the candle and the jar from the dining table in the open cabinet, then close that cabinet.",
+      "action_dim": 13,
+      "load_wall_s": 9.898,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 982.6
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1719,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "e23722c713004db0ef9fb85c03b888c2abd466bc672523e6c0a58ae7a196777d",
+        "wall_s": 51.115
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_candle_cleanup_final.png"
+    },
+    {
+      "short_name": "cereal_and_bowl",
+      "task_dir": "robocasa365-cereal-and-bowl-i00-privileged",
+      "env_name": "CerealAndBowl",
+      "instruction": "Take the cereal and the bowl out of the cabinet, put them on the counter next to it, and close the cabinet again.",
+      "action_dim": 13,
+      "load_wall_s": 9.31,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 811.2
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1618,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "12be7ab268537ae3f25ba0133607e5b63a9b75fd6bf834764ba1e66cfedb58dd",
+        "wall_s": 49.403
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_cereal_and_bowl_final.png"
+    },
+    {
+      "short_name": "choose_measuring_cup",
+      "task_dir": "robocasa365-choose-measuring-cup-i00-privileged",
+      "env_name": "ChooseMeasuringCup",
+      "instruction": "Take the smaller measuring cup out of the drawer and put it on the counter next to that drawer, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.862,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 877.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1292,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "ad7428151628672a703ee860c7348682027e18dbd6bef8c396a08f1bb6440d71",
+        "wall_s": 53.341
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_choose_measuring_cup_final.png"
+    },
+    {
+      "short_name": "clear_food_waste",
+      "task_dir": "robocasa365-clear-food-waste-i00-privileged",
+      "env_name": "ClearFoodWaste",
+      "instruction": "Move the two food items from the sink into the colander, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 13.419,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 677.4
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 573,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "0713a6a75d8ebc5d6247a716d786c587813c69f3164d8e27f839e5fb0fe2caa9",
+        "wall_s": 35.896
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_clear_food_waste_final.png"
+    },
+    {
+      "short_name": "clear_sink",
+      "task_dir": "robocasa365-clear-sink-i00-privileged",
+      "env_name": "ClearSink",
+      "instruction": "Take the corn and the carrot out of the sink and put the bowl and the cup from the counter in it, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.732,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 972.2
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 2189,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "75921dd6067485216cdef0b4268bed64d15084b2966812c5dad3ee593a4df1ed",
+        "wall_s": 72.106,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_clear_sink_final.png"
+    },
+    {
+      "short_name": "close_drawer",
+      "task_dir": "robocasa365-close-drawer-i00-privileged",
+      "env_name": "CloseDrawer",
+      "instruction": "Close the right drawer.",
+      "action_dim": 13,
+      "load_wall_s": 14.48,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 761.9
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 201,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "be7afe01e4fbc6e83ab7e9d818ee93b3365e09a2a410d502479ca8987f664b22",
+        "wall_s": 19.015,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_close_drawer_final.png"
+    },
+    {
+      "short_name": "close_oven",
+      "task_dir": "robocasa365-close-oven-i00-privileged",
+      "env_name": "CloseOven",
+      "instruction": "Close the oven door.",
+      "action_dim": 13,
+      "load_wall_s": 14.328,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 554.7
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 169,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "6b3669aba46b0840922ca27b6c1f488c1f808378bf73b6f18b0fc19a226707b1",
+        "wall_s": 19.201,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_close_oven_final.png"
+    },
+    {
+      "short_name": "close_stand_mixer_head",
+      "task_dir": "robocasa365-close-stand-mixer-head-i00-privileged",
+      "env_name": "CloseStandMixerHead",
+      "instruction": "Close the stand mixer head.",
+      "action_dim": 13,
+      "load_wall_s": 14.649,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 613.8
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 85,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "864e2e171d837dcecc9434d192e089a98f448e8314d34cb5b7a1a7e93ee232d4",
+        "wall_s": 16.674,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_close_stand_mixer_head_final.png"
+    },
+    {
+      "short_name": "cookie_dough_prep",
+      "task_dir": "robocasa365-cookie-dough-prep-i00-privileged",
+      "env_name": "CookieDoughPrep",
+      "instruction": "Take the egg and the butter from the fridge and put them on the counter by the bowl, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 16.271,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 584.0
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1795,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "7d16fc374c9493356412fac51cce0d26e421750eddb5b25975a6ea4927b8a44f",
+        "wall_s": 77.958
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_cookie_dough_prep_final.png"
+    },
+    {
+      "short_name": "deliver_brewed_coffee",
+      "task_dir": "robocasa365-deliver-brewed-coffee-i00-privileged",
+      "env_name": "DeliverBrewedCoffee",
+      "instruction": "Take the coffee from the coffee machine and put it on the dining counter next to the breakfast plate, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.791,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 587.7
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 441,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "f8925cfae582ffbf8cddfc44431b1b7cfbdcf2956f14bc8f064210da9bf60534",
+        "wall_s": 30.57
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_deliver_brewed_coffee_final.png"
+    },
+    {
+      "short_name": "dessert_upgrade",
+      "task_dir": "robocasa365-dessert-upgrade-i00-privileged",
+      "env_name": "DessertUpgrade",
+      "instruction": "Move the two desserts from the plates onto the tray, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.339,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 572.3
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 309,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "f1b28e8a82cc4ee26bc86871578b48f62bf331cfd0e24ab693d8c9e331230f6a",
+        "wall_s": 26.179
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_dessert_upgrade_final.png"
+    },
+    {
+      "short_name": "display_meat_variety",
+      "task_dir": "robocasa365-display-meat-variety-i00-privileged",
+      "env_name": "DisplayMeatVariety",
+      "instruction": "Put the chicken drumstick, the shrimp and the steak from the fridge on the serving tray on the dining counter, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.307,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 711.8
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1623,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "3c4b8452317deb46ff26a08745683eaba2407be382fac3b98dcd33c79874502c",
+        "wall_s": 68.276
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_display_meat_variety_final.png"
+    },
+    {
+      "short_name": "divide_basins",
+      "task_dir": "robocasa365-divide-basins-i00-privileged",
+      "env_name": "DivideBasins",
+      "instruction": "Move the item in the sink's left basin to the right basin, then put the cup from the counter in the left basin, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 9.23,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 988.7
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 627,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "f407c58dabc074ecc3cc703a603709507881f51d746ccc0fef47f9f3cb31c688",
+        "wall_s": 26.491
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_divide_basins_final.png"
+    },
+    {
+      "short_name": "drain_veggies",
+      "task_dir": "robocasa365-drain-veggies-i00-privileged",
+      "env_name": "DrainVeggies",
+      "instruction": "Dump the lettuce from the pot into the sink, rinse it under running water, then turn the water off and put the lettuce back in the pot.",
+      "action_dim": 13,
+      "load_wall_s": 10.403,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 863.9
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 1250,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "2ff5719b87e1403dd76fe49b10e457c9f5ee704adff3c377573117649a94a088",
+        "wall_s": 47.592,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_drain_veggies_final.png"
+    },
+    {
+      "short_name": "drinkware_consolidation",
+      "task_dir": "robocasa365-drinkware-consolidation-i00-privileged",
+      "env_name": "DrinkwareConsolidation",
+      "instruction": "Put the bottled water from the counter in the open cabinet, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.111,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 861.2
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 729,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "51b0c9b3032c6599fbb8b8d1c0587c66b8c51d9eba6ac8c2d9f4a5752af5c50f",
+        "wall_s": 30.048
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_drinkware_consolidation_final.png"
+    },
+    {
+      "short_name": "make_ice_lemonade",
+      "task_dir": "robocasa365-make-ice-lemonade-i00-privileged",
+      "env_name": "MakeIceLemonade",
+      "instruction": "Put the lemon wedge from the fridge and an ice cube from the ice bowl in the glass of lemonade, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.889,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 531.7
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 1620,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "79f25a460aa89e1593f6ad922a1a3f77e49cda43c9a9540cdf04b4f5f552162a",
+        "wall_s": 84.655,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_make_ice_lemonade_final.png"
+    },
+    {
+      "short_name": "make_loaded_potato",
+      "task_dir": "robocasa365-make-loaded-potato-i00-privileged",
+      "env_name": "MakeLoadedPotato",
+      "instruction": "Take the potato out of the microwave and put it, the cheese and the condiment on the cutting board, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.782,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 685.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1251,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "454f1e63f59bc74669607a50966f1cfed2b1aacd2fbd39f3bd9510bb884b51c0",
+        "wall_s": 66.111
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_make_loaded_potato_final.png"
+    },
+    {
+      "short_name": "meal_prep_staging",
+      "task_dir": "robocasa365-meal-prep-staging-i00-privileged",
+      "env_name": "MealPrepStaging",
+      "instruction": "Put the two pans on two different burners, then put the corn in one pan and the steak in the other.",
+      "action_dim": 13,
+      "load_wall_s": 20.897,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 462.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1473,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "8e86941ca8c270b2c4c9daf44fc4ea7d953d5f53b7e8387b3fba8eab118f4b1c",
+        "wall_s": 110.79
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_meal_prep_staging_final.png"
+    },
+    {
+      "short_name": "microwave_defrost_meat",
+      "task_dir": "robocasa365-microwave-defrost-meat-i00-privileged",
+      "env_name": "MicrowaveDefrostMeat",
+      "instruction": "Take the tupperware with the frozen chicken drumstick out of the freezer, put it in the microwave, close the door and press start, then move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 9.141,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 647.6
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1056,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "36f24773920eaa0adc70f4eb4292b93b71c2f5deb6e3ae33624232a533b52b17",
+        "wall_s": 41.867
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_microwave_defrost_meat_final.png"
+    },
+    {
+      "short_name": "open_dishwasher",
+      "task_dir": "robocasa365-open-dishwasher-i00-privileged",
+      "env_name": "OpenDishwasher",
+      "instruction": "Open the dishwasher door all the way, or nearly.",
+      "action_dim": 13,
+      "load_wall_s": 13.947,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 800.1
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 138,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "b0d312b246d778c0aae8d20fd8be3a5dcba12e1eceab4c4dbf20cc5cddd383ed",
+        "wall_s": 16.199,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_open_dishwasher_final.png"
+    },
+    {
+      "short_name": "organize_coffee_condiments",
+      "task_dir": "robocasa365-organize-coffee-condiments-i00-privileged",
+      "env_name": "OrganizeCoffeeCondiments",
+      "instruction": "Put the syrup bottle and the honey bottle from the cabinet on the counter next to the mug, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.703,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 879.9
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 796,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "3619804835ef42d3d0c4fcf4bae8a7b1f87332be36a58a6477ac488e50de5478",
+        "wall_s": 34.485
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_organize_coffee_condiments_final.png"
+    },
+    {
+      "short_name": "oven_broil_fish",
+      "task_dir": "robocasa365-oven-broil-fish-i00-privileged",
+      "env_name": "OvenBroilFish",
+      "instruction": "Put the fish on the oven's bottom rack, slide the rack back in and close the oven door.",
+      "action_dim": 13,
+      "load_wall_s": 12.435,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 591.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 709,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "58c64013ad63c2f3ba1496b685fe7e9d5c402c8e8030b51f189706c61fbd3598",
+        "wall_s": 37.422
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_oven_broil_fish_final.png"
+    },
+    {
+      "short_name": "pack_dessert",
+      "task_dir": "robocasa365-pack-dessert-i00-privileged",
+      "env_name": "PackDessert",
+      "instruction": "Put the marshmallow in the tupperware with the hot dog, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 7.662,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 1041.4
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 327,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "d503b719cf2e5d641427a44370613006a41a84f731ac540dff3121d560b8afc1",
+        "wall_s": 17.273
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_pack_dessert_final.png"
+    },
+    {
+      "short_name": "pick_place_cabinet_to_counter",
+      "task_dir": "robocasa365-pick-place-cabinet-to-counter-i00-privileged",
+      "env_name": "PickPlaceCabinetToCounter",
+      "instruction": "Take the ice cube out of the cabinet and put it on the counter next to it, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 13.665,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 839.5
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 220,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "397e9c2b37e12f64082c3b66130cd5b1f2f2a6f9667982e20473026020d85b3e",
+        "wall_s": 17.297,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_pick_place_cabinet_to_counter_final.png"
+    },
+    {
+      "short_name": "pick_place_sink_to_counter",
+      "task_dir": "robocasa365-pick-place-sink-to-counter-i00-privileged",
+      "env_name": "PickPlaceSinkToCounter",
+      "instruction": "Take the egg out of the sink and put it on the plate on the counter, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.678,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 876.8
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 404,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "10d7395ef88649becc1720bf81aa744c7039b08f92722e639eaa00c4ed8c5cfd",
+        "wall_s": 22.486
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_pick_place_sink_to_counter_final.png"
+    },
+    {
+      "short_name": "plate_steak_meal",
+      "task_dir": "robocasa365-plate-steak-meal-i00-privileged",
+      "env_name": "PlateSteakMeal",
+      "instruction": "Move the steak and the asparagus from the tray to the plate and leave the chili pepper on the tray, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.949,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 723.5
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 441,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "90fded2ef5e77a8afe7fefd6b7eeee2e612044a4b4a5844871b1d2192185c405",
+        "wall_s": 27.885
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_plate_steak_meal_final.png"
+    },
+    {
+      "short_name": "portion_in_tupperware",
+      "task_dir": "robocasa365-portion-in-tupperware-i00-privileged",
+      "env_name": "PortionInTupperware",
+      "instruction": "Put one cooked food and one vegetable from the large plate in each of the two tupperware containers, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.4,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 538.2
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 946,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "183352f0c905824ab30b1d57e08bab08dad07222c52428246aa8968b6332d3ca",
+        "wall_s": 56.883
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_portion_in_tupperware_final.png"
+    },
+    {
+      "short_name": "pre_rinse_station",
+      "task_dir": "robocasa365-pre-rinse-station-i00-privileged",
+      "env_name": "PreRinseStation",
+      "instruction": "Put the glass cup in the sink's left basin and the kettle in its right basin, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 9.833,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 830.9
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 803,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "8a2861aaf44ecfc6a9eba23b3315de56772e7a979f3cbbe1942d8174e5cc2699",
+        "wall_s": 38.161
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_pre_rinse_station_final.png"
+    },
+    {
+      "short_name": "prep_for_sanitizing",
+      "task_dir": "robocasa365-prep-for-sanitizing-i00-privileged",
+      "env_name": "PrepForSanitizing",
+      "instruction": "Take the bar soap and the dish brush out of the cabinet and put them on the counter next to it, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.408,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 657.5
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1584,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "1b1a899a67ecbfb35832dbc53a8b8b187eb306b89d3e658d91467f1b9a6573ed",
+        "wall_s": 77.59
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_prep_for_sanitizing_final.png"
+    },
+    {
+      "short_name": "prep_marinating_meat",
+      "task_dir": "robocasa365-prep-marinating-meat-i00-privileged",
+      "env_name": "PrepMarinatingMeat",
+      "instruction": "Put the shrimp from the plate on the cutting board, then put the condiment bottle from the cabinet next to the board, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.522,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 918.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1219,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "9650b6087c41281103a9d2c88e845f26f52cd8d32ce8051ca8a8d9f413af6848",
+        "wall_s": 49.623
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_prep_marinating_meat_final.png"
+    },
+    {
+      "short_name": "reheat_meal",
+      "task_dir": "robocasa365-reheat-meal-i00-privileged",
+      "env_name": "ReheatMeal",
+      "instruction": "Take the tupperware with the shrimp and carrot meal out of the fridge, put it in the microwave, close the door and press start, then move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 13.169,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 743.7
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1171,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "6d229f4ba115ba42b737e77a03673bd07becf302cc8a1f9eb6f2de9535bd754f",
+        "wall_s": 56.728
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_reheat_meal_final.png"
+    },
+    {
+      "short_name": "retrieve_meat",
+      "task_dir": "robocasa365-retrieve-meat-i00-privileged",
+      "env_name": "RetrieveMeat",
+      "instruction": "Take the fish from the fridge and put it on the cutting board, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 9.97,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 802.0
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 549,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "887a101ba47cfbd390fff8d8a0c8866f03a3287fcb973386448cb131ef64f785",
+        "wall_s": 25.224
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_retrieve_meat_final.png"
+    },
+    {
+      "short_name": "sanitize_prep_cutting_board",
+      "task_dir": "robocasa365-sanitize-prep-cutting-board-i00-privileged",
+      "env_name": "SanitizePrepCuttingBoard",
+      "instruction": "Put the spray bottle from the cabinet and the dish brush from beside the sink next to the cutting board, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.27,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 969.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 915,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "7747ff614d12bb2a4d0d251fc3c44104086b8359c315c78d9d13868336ca27e6",
+        "wall_s": 35.894
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_sanitize_prep_cutting_board_final.png"
+    },
+    {
+      "short_name": "scrub_bowl",
+      "task_dir": "robocasa365-scrub-bowl-i00-privileged",
+      "env_name": "ScrubBowl",
+      "instruction": "Scrub the bowl in the sink with the sponge for a while, then move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 10.241,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 743.2
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 602,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "17cb713047bc367ea4f911b43e71eac7f85352e0627404385d608190cd6b4d5d",
+        "wall_s": 28.181
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_scrub_bowl_final.png"
+    },
+    {
+      "short_name": "searing_meat",
+      "task_dir": "robocasa365-searing-meat-i00-privileged",
+      "env_name": "SearingMeat",
+      "instruction": "Put the pan from the cabinet on the stove's rear right burner, put the chicken drumstick in the pan and turn that burner on, then move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.886,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 705.7
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 787,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "c2f28749d0a119329e2d3d9c21b365fd75b386a809a89c7d8f9044ee1b2c5b3f",
+        "wall_s": 45.23
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_searing_meat_final.png"
+    },
+    {
+      "short_name": "seasoning_spice_setup",
+      "task_dir": "robocasa365-seasoning-spice-setup-i00-privileged",
+      "env_name": "SeasoningSpiceSetup",
+      "instruction": "Move the condiment bottle and the ketchup from the cabinet to the dining counter, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.256,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 895.8
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1916,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "d3c8834251781467a620df9b9571a376354576d1cee7122a0cdd3964f9dfb780",
+        "wall_s": 86.055
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_seasoning_spice_setup_final.png"
+    },
+    {
+      "short_name": "set_up_cutting_station",
+      "task_dir": "robocasa365-set-up-cutting-station-i00-privileged",
+      "env_name": "SetUpCuttingStation",
+      "instruction": "Put the knife from the drawer and the meat from the plate on the cutting board, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.662,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 791.2
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 888,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "1f31567f49ac1e068231df1b68ceb7eb13b00fca557a319fa7ee260c2dfa371f",
+        "wall_s": 52.966
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_set_up_cutting_station_final.png"
+    },
+    {
+      "short_name": "stocking_breakfast_foods",
+      "task_dir": "robocasa365-stocking-breakfast-foods-i00-privileged",
+      "env_name": "StockingBreakfastFoods",
+      "instruction": "Put the canned food and the bar from the counter each in the cabinet closest to it, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 13.468,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 739.6
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 938,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "d85368e012d969d161e4a4db6413439499c5430277e7f35a6c74026188d52cdd",
+        "wall_s": 55.569
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_stocking_breakfast_foods_final.png"
+    },
+    {
+      "short_name": "sweeten_coffee",
+      "task_dir": "robocasa365-sweeten-coffee-i00-privileged",
+      "env_name": "SweetenCoffee",
+      "instruction": "Put a sugar cube from the saucer in the coffee, and put the milk from the fridge on the counter next to the coffee, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 13.289,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 518.9
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 850,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "aa2d33c4d92f0f5c046b91f7764e71c04d381f06014c925d6f34b264c52823f1",
+        "wall_s": 54.47
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_sweeten_coffee_final.png"
+    },
+    {
+      "short_name": "thaw_in_sink",
+      "task_dir": "robocasa365-thaw-in-sink-i00-privileged",
+      "env_name": "ThawInSink",
+      "instruction": "Put the orange from the counter in the sink and turn on the water.",
+      "action_dim": 13,
+      "load_wall_s": 10.249,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 593.1
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 542,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "7ea13f1627d358741f510ad5c33a100283967e6b120c1ba9afe9c0a6fdbd48a0",
+        "wall_s": 30.771
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_thaw_in_sink_final.png"
+    },
+    {
+      "short_name": "tong_buffet_setup",
+      "task_dir": "robocasa365-tong-buffet-setup-i00-privileged",
+      "env_name": "TongBuffetSetup",
+      "instruction": "Take the tongs from the drawer and put them on the dining counter next to the tray with the hot dog, and move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 15.95,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 388.3
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 1222,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "006fb8568e2feea99d2a9114fa8eea41c8d3199ea4a680d9e11ba43d2099d868",
+        "wall_s": 86.319
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_tong_buffet_setup_final.png"
+    },
+    {
+      "short_name": "turn_off_microwave",
+      "task_dir": "robocasa365-turn-off-microwave-i00-privileged",
+      "env_name": "TurnOffMicrowave",
+      "instruction": "Press the microwave's stop button, then move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 11.174,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 1145.5
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 151,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "3f3570cb9fff37f819041caeda3872c53934d52d15a6156b736a06c7a7e09186",
+        "wall_s": 13.439
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_turn_off_microwave_final.png"
+    },
+    {
+      "short_name": "turn_on_microwave",
+      "task_dir": "robocasa365-turn-on-microwave-i00-privileged",
+      "env_name": "TurnOnMicrowave",
+      "instruction": "Press the microwave's start button, then move your hand away.",
+      "action_dim": 13,
+      "load_wall_s": 12.575,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 690.5
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 115,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "744a8d359ebe43d9e802039f6e4dde811e2b2498559cf403b364425a95f1ab45",
+        "wall_s": 16.327,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_turn_on_microwave_final.png"
+    },
+    {
+      "short_name": "turn_on_sink_faucet",
+      "task_dir": "robocasa365-turn-on-sink-faucet-i00-privileged",
+      "env_name": "TurnOnSinkFaucet",
+      "instruction": "Turn on the sink faucet.",
+      "action_dim": 13,
+      "load_wall_s": 14.928,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 741.8
+      },
+      "gate2_oracle_replay": {
+        "has_oracle": true,
+        "oracle_steps": 277,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "c93e73d7678ba020e2e99a1912d7e101a1765c838738a5648ac01a3f0935ce66",
+        "wall_s": 25.224
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_turn_on_sink_faucet_final.png"
+    },
+    {
+      "short_name": "turn_on_stove",
+      "task_dir": "robocasa365-turn-on-stove-i00-privileged",
+      "env_name": "TurnOnStove",
+      "instruction": "Turn on the stove's rear left burner.",
+      "action_dim": 13,
+      "load_wall_s": 11.662,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 832.3
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 241,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "e83ba997d65fc943b456509912746c110a2ea92989d22fd290f84914ce775b37",
+        "wall_s": 17.751,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_turn_on_stove_final.png"
+    },
+    {
+      "short_name": "turn_on_toaster_oven",
+      "task_dir": "robocasa365-turn-on-toaster-oven-i00-privileged",
+      "env_name": "TurnOnToasterOven",
+      "instruction": "Turn on the toaster oven by setting its timer.",
+      "action_dim": 13,
+      "load_wall_s": 12.582,
+      "gate1_noop": {
+        "steps": 50,
+        "initial_success": false,
+        "noop_ever_success": false,
+        "finite_physics": true,
+        "pass": true,
+        "phys_steps_per_sec": 803.0
+      },
+      "gate2_oracle_replay": {
+        "oracle_steps": 271,
+        "success": true,
+        "finite_physics": true,
+        "deterministic_replay": true,
+        "state_sha": "2f7f3a9619b540db76a9bdc40e9658399444b480c00f429ffcc625c3ff997578",
+        "wall_s": 20.155,
+        "has_oracle": true
+      },
+      "final_grid_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/robocasa365_turn_on_toaster_oven_final.png"
+    }
+  ]
+}
