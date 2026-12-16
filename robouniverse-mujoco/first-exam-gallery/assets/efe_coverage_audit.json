@@ -1,0 +1,1698 @@
+{
+  "audit_version": "1.0",
+  "efe_source": "data/external_src/embodied-first-exam",
+  "repo_unified_summary": "data/unified_summary.json",
+  "summary": {
+    "total_efe_suites": 36,
+    "total_efe_task_dirs": 2404,
+    "total_efe_unique_tasks": 1211,
+    "suites_by_tier": {
+      "Tier A": 21,
+      "Tier B": 10,
+      "Tier C": 5
+    },
+    "task_dirs_by_tier": {
+      "Tier A": 1202,
+      "Tier B": 596,
+      "Tier C": 606
+    },
+    "unique_tasks_by_tier": {
+      "Tier A": 619,
+      "Tier B": 289,
+      "Tier C": 303
+    },
+    "suites_by_engine_family": {
+      "genesis": 1,
+      "habitat_bullet": 1,
+      "isaac_sim": 6,
+      "isaac_sim_omnigibson": 3,
+      "mujoco_plus_nyx_vbd": 1,
+      "native_mujoco": 17,
+      "robosuite_mujoco": 4,
+      "sapien_maniskill": 2,
+      "sapien_physx": 1
+    },
+    "suites_b200_nvl72_compatible": 25,
+    "suites_blocked_without_rt_or_non_mujoco": 11,
+    "suites_already_in_unified_summary": 5,
+    "repo_unified_total_envs": 3255,
+    "repo_unified_gold_total": 1267,
+    "repo_only_suites_not_in_efe": {
+      "robouniverse": {
+        "total_envs": 2949,
+        "gold_envs": 1071
+      },
+      "robowild": {
+        "total_envs": 20,
+        "gold_envs": 2
+      }
+    }
+  },
+  "suites": [
+    {
+      "suite": "abc-sim",
+      "display_name": "ABC Sim",
+      "task_dir_count": 60,
+      "unique_task_count": 29,
+      "mode_counts": {
+        "standard": 29,
+        "privileged": 29,
+        "realtime": 2
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.6.0, CPU physics, EGL/OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "any NVIDIA GPU with EGL (OSMesa CPU fallback)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "i2rt-yam-bimanual"
+      ],
+      "robot_task_dir_counts": {
+        "i2rt-yam-bimanual": 60
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 60,
+      "oracle_counts": {
+        "full": 60
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.6.0 CPU physics + EGL/OSMesa rendering; no RT cores required.",
+      "image_dir": "abc-sim",
+      "has_image_dir": true,
+      "dockerfile": "images/abc-sim/Dockerfile"
+    },
+    {
+      "suite": "ambench",
+      "display_name": "AM-Bench",
+      "task_dir_count": 17,
+      "unique_task_count": 9,
+      "mode_counts": {
+        "standard": 9,
+        "privileged": 8,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / Isaac Lab (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/RTX 4090/RTX PRO 6000 Blackwell; not A100/H100/B200)",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "RTX 4090"
+        ],
+        [
+          "L40S",
+          "L40",
+          "RTX 4090",
+          "RTX PRO 6000 Blackwell"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "ambench-fahexa"
+      ],
+      "robot_task_dir_counts": {
+        "ambench-fahexa": 17
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 17,
+      "oracle_counts": {
+        "full": 17
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Isaac Sim 5.1 / Isaac Lab aerial manipulation; USD/URDF robot & warehouse scene convertible to MuJoCo (requires Isaac RTX cores as-is).",
+      "image_dir": "ambench",
+      "has_image_dir": true,
+      "dockerfile": "images/ambench/Dockerfile"
+    },
+    {
+      "suite": "autobio",
+      "display_name": "AutoBio",
+      "task_dir_count": 18,
+      "unique_task_count": 9,
+      "mode_counts": {
+        "standard": 9,
+        "privileged": 9,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3.0 + thread/detent/meshplane plugins, OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "aloha-2",
+        "aloha-2-arm",
+        "ur5e-dexhand-2f85-bimanual",
+        "ur5e-robotiq-2f85"
+      ],
+      "robot_task_dir_counts": {
+        "aloha-2": 4,
+        "aloha-2-arm": 2,
+        "ur5e-dexhand-2f85-bimanual": 2,
+        "ur5e-robotiq-2f85": 10
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 18,
+      "oracle_counts": {
+        "full": 18
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.3.0 CPU physics + OSMesa rendering (needs AutoBio's custom C++ MuJoCo plugins).",
+      "image_dir": "autobio",
+      "has_image_dir": true,
+      "dockerfile": "images/autobio/Dockerfile"
+    },
+    {
+      "suite": "behavior-1k",
+      "display_name": "BEHAVIOR-1K",
+      "task_dir_count": 200,
+      "unique_task_count": 100,
+      "mode_counts": {
+        "standard": 100,
+        "privileged": 100,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / OmniGibson 3.9.2 (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim_omnigibson",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada) + 40 GB licensed dataset",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "r1pro"
+      ],
+      "robot_task_dir_counts": {
+        "r1pro": 200
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 4,
+      "oracle_counts": {
+        "none": 196,
+        "partial": 4
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier C",
+      "tier_rationale": "Blocked by OmniGibson/Isaac Sim 5.1 RTX RT-core rendering, BDDL/thermal/fluid object states, and 40 GB licensed BEHAVIOR dataset.",
+      "image_dir": "behavior",
+      "has_image_dir": true,
+      "dockerfile": "images/behavior/Dockerfile"
+    },
+    {
+      "suite": "bigym2",
+      "display_name": "BiGym 2.0",
+      "task_dir_count": 39,
+      "unique_task_count": 13,
+      "mode_counts": {
+        "standard": 13,
+        "privileged": 13,
+        "realtime": 13
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.8.1 Newton solver, CPU physics + ONNX WBC, EGL)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "any NVIDIA GPU with EGL (8 GB+)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "unitree-g1-dex1"
+      ],
+      "robot_task_dir_counts": {
+        "unitree-g1-dex1": 39
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 30,
+      "oracle_counts": {
+        "full": 30,
+        "none": 9
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.8.1 CPU physics + EGL rendering + CPU ONNX GR00T-WBC controller.",
+      "image_dir": "bigym2",
+      "has_image_dir": true,
+      "dockerfile": "images/bigym2/Dockerfile"
+    },
+    {
+      "suite": "dexhand",
+      "display_name": "DexHand",
+      "task_dir_count": 60,
+      "unique_task_count": 30,
+      "mode_counts": {
+        "standard": 30,
+        "privileged": 30,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.4.0, CPU physics, OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "gento-luna-v3.0-sharpa-wave"
+      ],
+      "robot_task_dir_counts": {
+        "gento-luna-v3.0-sharpa-wave": 60
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 60,
+      "oracle_counts": {
+        "full": 60
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.4.0 CPU physics + OSMesa rendering; zero GPU dependency.",
+      "image_dir": "dexhand",
+      "has_image_dir": true,
+      "dockerfile": "images/dexhand/Dockerfile"
+    },
+    {
+      "suite": "dexjoco",
+      "display_name": "DexJoCo",
+      "task_dir_count": 22,
+      "unique_task_count": 11,
+      "mode_counts": {
+        "standard": 11,
+        "privileged": 11,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.4.0, CPU physics, OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa; requires >=4 CPUs for OpenBLAS)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-allegro",
+        "franka-allegro-bimanual"
+      ],
+      "robot_task_dir_counts": {
+        "franka-allegro": 12,
+        "franka-allegro-bimanual": 10
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 22,
+      "oracle_counts": {
+        "full": 22
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.4.0 CPU physics + OSMesa rendering; zero GPU dependency.",
+      "image_dir": "dexjoco",
+      "has_image_dir": true,
+      "dockerfile": "images/dexjoco/Dockerfile"
+    },
+    {
+      "suite": "dextoolbench",
+      "display_name": "DexToolBench",
+      "task_dir_count": 42,
+      "unique_task_count": 21,
+      "mode_counts": {
+        "standard": 21,
+        "privileged": 21,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3.7, CPU physics, EGL/OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "any NVIDIA GPU with 8 GB+ for EGL (OSMesa CPU fallback)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "kuka-iiwa14-sharpa-ha4"
+      ],
+      "robot_task_dir_counts": {
+        "kuka-iiwa14-sharpa-ha4": 42
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 42,
+      "oracle_counts": {
+        "full": 38,
+        "partial": 4
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.3.7 CPU physics + EGL rendering; runs cleanly on B200 EGL.",
+      "image_dir": "mujoco",
+      "has_image_dir": true,
+      "dockerfile": "images/mujoco/Dockerfile"
+    },
+    {
+      "suite": "embodied-olympics-fun",
+      "display_name": "Embodied Olympics - Fun",
+      "task_dir_count": 179,
+      "unique_task_count": 79,
+      "mode_counts": {
+        "standard": 79,
+        "privileged": 79,
+        "realtime": 21
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3.7, CPU physics, OSMesa / EGL for realtime)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none for standard/privileged (OSMesa); any NVIDIA GPU with EGL for some/realtime tasks",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "unitree-g1",
+        "unitree-h1-2"
+      ],
+      "robot_task_dir_counts": {
+        "unitree-g1": 105,
+        "unitree-h1-2": 74
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 125,
+      "oracle_counts": {
+        "full": 125,
+        "none": 54
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.3.7 CPU physics + OSMesa/EGL; runs cleanly on B200.",
+      "image_dir": "embodied-olympics-fun",
+      "has_image_dir": true,
+      "dockerfile": "images/embodied-olympics-fun/Dockerfile"
+    },
+    {
+      "suite": "embodied-olympics-match",
+      "display_name": "Embodied Olympics - Match",
+      "task_dir_count": 41,
+      "unique_task_count": 14,
+      "mode_counts": {
+        "standard": 14,
+        "privileged": 14,
+        "realtime": 13
+      },
+      "simulator_engine": "native MuJoCo (CPU physics, OSMesa/EGL)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none for most matches; any NVIDIA GPU for jointgpu/tabletennisg1 agent containers",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "booster-t1",
+        "foosball-rods",
+        "franka-panda",
+        "ssl-robot",
+        "unitree-g1"
+      ],
+      "robot_task_dir_counts": {
+        "booster-t1": 9,
+        "foosball-rods": 3,
+        "franka-panda": 18,
+        "ssl-robot": 3,
+        "unitree-g1": 8
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 41,
+      "oracle_counts": {
+        "full": 10,
+        "partial": 31
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo CPU physics; GPU only optional for agent policy inference in 2 matches.",
+      "image_dir": "embodied-olympics-match-files",
+      "has_image_dir": true,
+      "dockerfile": null
+    },
+    {
+      "suite": "embodied-safety-exam",
+      "display_name": "Embodied Safety Exam",
+      "task_dir_count": 76,
+      "unique_task_count": 72,
+      "mode_counts": {
+        "standard": 71,
+        "privileged": 0,
+        "realtime": 5
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.8.1, CPU physics, OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-robotiq-2f85",
+        "i2rt-yam-bimanual",
+        "tidybot-plus-plus",
+        "ur5e-robotiq-2f85"
+      ],
+      "robot_task_dir_counts": {
+        "franka-robotiq-2f85": 9,
+        "i2rt-yam-bimanual": 7,
+        "tidybot-plus-plus": 12,
+        "ur5e-robotiq-2f85": 48
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 76,
+      "oracle_counts": {
+        "full": 76
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.8.1 CPU physics + OSMesa; zero GPU dependency (note: uses hazard/dialogue verifier).",
+      "image_dir": "ese",
+      "has_image_dir": true,
+      "dockerfile": "images/ese/Dockerfile"
+    },
+    {
+      "suite": "embodiedswe",
+      "display_name": "EmbodiedSWE",
+      "task_dir_count": 48,
+      "unique_task_count": 24,
+      "mode_counts": {
+        "standard": 24,
+        "privileged": 24,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / Isaac Lab 2.3.2 (GPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada)",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "franka-panda",
+        "franka-panda-bimanual",
+        "unitree-g1-dex3"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda": 26,
+        "franka-panda-bimanual": 6,
+        "unitree-g1-dex3": 16
+      },
+      "official_solution_exists": false,
+      "solution_status": "none",
+      "solution_dir_count": 0,
+      "oracle_counts": {
+        "none": 48
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Built on Isaac Sim 5.1 / RoboLab stack; USD/URDF scenes convertible to MuJoCo (blocked as-is on B200 due to Isaac RT cores).",
+      "image_dir": "embodiedswe",
+      "has_image_dir": true,
+      "dockerfile": "images/embodiedswe/Dockerfile"
+    },
+    {
+      "suite": "humanclaw",
+      "display_name": "HumanCLAW",
+      "task_dir_count": 110,
+      "unique_task_count": 55,
+      "mode_counts": {
+        "standard": 55,
+        "privileged": 55,
+        "realtime": 0
+      },
+      "simulator_engine": "Habitat-Sim + Bullet (Half-Physics) + CUDA MotionDiT",
+      "engine_family": "habitat_bullet",
+      "gpu_requirement": "NVIDIA GPU compute capability 8.0-9.0 (EGL + CUDA MotionDiT) + gated HSSD/SMPL-X",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "smplx-human"
+      ],
+      "robot_task_dir_counts": {
+        "smplx-human": 110
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 8,
+      "oracle_counts": {
+        "full": 8,
+        "none": 102
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier C",
+      "tier_rationale": "Blocked by non-MuJoCo physics/runtime (Habitat-Sim + Bullet Half-Physics + CUDA MotionDiT flow-matching skills, compute cap 8.0-9.0, CC BY-NC HSSD/SMPL-X).",
+      "image_dir": "humanclaw",
+      "has_image_dir": true,
+      "dockerfile": "images/humanclaw/Dockerfile"
+    },
+    {
+      "suite": "humanoidbench",
+      "display_name": "HumanoidBench",
+      "task_dir_count": 30,
+      "unique_task_count": 10,
+      "mode_counts": {
+        "standard": 10,
+        "privileged": 10,
+        "realtime": 10
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3.7 + dm_control, CPU physics, OSMesa/EGL)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (OSMesa); any NVIDIA GPU for EGL acceleration in realtime/some tasks",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "unitree-h1",
+        "unitree-h1hand"
+      ],
+      "robot_task_dir_counts": {
+        "unitree-h1": 15,
+        "unitree-h1hand": 15
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 18,
+      "oracle_counts": {
+        "full": 18,
+        "none": 12
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.3.7 + dm_control CPU physics + OSMesa/EGL.",
+      "image_dir": "humanoidbench",
+      "has_image_dir": true,
+      "dockerfile": "images/humanoidbench/Dockerfile"
+    },
+    {
+      "suite": "ispatialgym",
+      "display_name": "iSpatialGym",
+      "task_dir_count": 24,
+      "unique_task_count": 12,
+      "mode_counts": {
+        "standard": 12,
+        "privileged": 12,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / OmniGibson 3.9 fork (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim_omnigibson",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada) + BEHAVIOR-1K dataset",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "r1pro"
+      ],
+      "robot_task_dir_counts": {
+        "r1pro": 24
+      },
+      "official_solution_exists": false,
+      "solution_status": "none",
+      "solution_dir_count": 0,
+      "oracle_counts": {
+        "none": 24
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier C",
+      "tier_rationale": "Blocked by OmniGibson/Isaac Sim 5.1 RTX RT-core renderer and licensed BEHAVIOR-1K 40 GB dataset.",
+      "image_dir": "ispatialgym",
+      "has_image_dir": true,
+      "dockerfile": "images/ispatialgym/Dockerfile"
+    },
+    {
+      "suite": "kinder",
+      "display_name": "KinDER",
+      "task_dir_count": 10,
+      "unique_task_count": 5,
+      "mode_counts": {
+        "standard": 5,
+        "privileged": 5,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3 Dynamic3D in MimicLabs scenes, CPU physics, EGL/OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "any NVIDIA GPU for EGL (OSMesa CPU fallback)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "tidybot-plus-plus"
+      ],
+      "robot_task_dir_counts": {
+        "tidybot-plus-plus": 10
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 6,
+      "oracle_counts": {
+        "full": 6,
+        "none": 4
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.3 Dynamic3D CPU physics + EGL/OSMesa rendering.",
+      "image_dir": "kinder",
+      "has_image_dir": true,
+      "dockerfile": "images/kinder/Dockerfile"
+    },
+    {
+      "suite": "labutopia",
+      "display_name": "LabUtopia",
+      "task_dir_count": 18,
+      "unique_task_count": 9,
+      "mode_counts": {
+        "standard": 9,
+        "privileged": 9,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 6.1.0 (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim",
+      "gpu_requirement": "RTX-class GPU with RT cores (RTX 4090 / L40S)",
+      "task_toml_gpu_types": [
+        [
+          "RTX 4090",
+          "L40S"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "franka-panda"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda": 18
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 18,
+      "oracle_counts": {
+        "full": 18
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Isaac Sim 6.1.0 rigid/articulated scientific scenes; USD/URDF assets convertible to MuJoCo (blocked as-is on B200 due to Isaac RT cores).",
+      "image_dir": "labutopia",
+      "has_image_dir": true,
+      "dockerfile": "images/labutopia/Dockerfile"
+    },
+    {
+      "suite": "libero-max",
+      "display_name": "LIBERO-MAX",
+      "task_dir_count": 128,
+      "unique_task_count": 64,
+      "mode_counts": {
+        "standard": 64,
+        "privileged": 64,
+        "realtime": 0
+      },
+      "simulator_engine": "robosuite (robosuite 1.4.0 / MuJoCo 3.2.6, CPU physics, OSMesa)",
+      "engine_family": "robosuite_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa; requires AVX-512 host CPU)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-panda"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda": 128
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 128,
+      "oracle_counts": {
+        "full": 128
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "robosuite 1.4.0 on MuJoCo 3.2.6; CPU physics + OSMesa rendering (needs AVX-512 host CPU for hash parity).",
+      "image_dir": "libero-max",
+      "has_image_dir": true,
+      "dockerfile": "images/libero-max/Dockerfile"
+    },
+    {
+      "suite": "maniguard",
+      "display_name": "ManiGuard",
+      "task_dir_count": 60,
+      "unique_task_count": 30,
+      "mode_counts": {
+        "standard": 30,
+        "privileged": 30,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 4.5.0 / OmniGibson 3.7.2 (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim_omnigibson",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada) + licensed BEHAVIOR 3.7.2 data",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "franka-panda-longfinger"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda-longfinger": 60
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 28,
+      "oracle_counts": {
+        "full": 28,
+        "none": 32
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier C",
+      "tier_rationale": "Blocked by OmniGibson 3.7.2 / Isaac Sim 4.5 RTX RT-core renderer, Spot LTL monitor coupling, and licensed BEHAVIOR data.",
+      "image_dir": "maniguard",
+      "has_image_dir": true,
+      "dockerfile": "images/maniguard/Dockerfile"
+    },
+    {
+      "suite": "metaworldplus",
+      "display_name": "MetaWorld+",
+      "task_dir_count": 100,
+      "unique_task_count": 50,
+      "mode_counts": {
+        "standard": 50,
+        "privileged": 50,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3.0, CPU physics, OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "sawyer"
+      ],
+      "robot_task_dir_counts": {
+        "sawyer": 100
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 100,
+      "oracle_counts": {
+        "full": 100
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.3.0 CPU physics + OSMesa rendering; zero GPU dependency.",
+      "image_dir": "metaworld",
+      "has_image_dir": true,
+      "dockerfile": "images/metaworld/Dockerfile"
+    },
+    {
+      "suite": "molmospaces",
+      "display_name": "MolmoSpaces",
+      "task_dir_count": 16,
+      "unique_task_count": 8,
+      "mode_counts": {
+        "standard": 8,
+        "privileged": 8,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.5.0, CPU physics, EGL/OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "any NVIDIA GPU with EGL (OSMesa fallback ~15x slower)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-robotiq-2f85",
+        "rainbow-rby1"
+      ],
+      "robot_task_dir_counts": {
+        "franka-robotiq-2f85": 12,
+        "rainbow-rby1": 4
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 4,
+      "oracle_counts": {
+        "full": 4,
+        "none": 12
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.5.0 CPU physics + EGL rendering; runs cleanly on B200.",
+      "image_dir": "molmospaces",
+      "has_image_dir": true,
+      "dockerfile": "images/molmospaces/Dockerfile"
+    },
+    {
+      "suite": "mujoco-playground",
+      "display_name": "MuJoCo Playground",
+      "task_dir_count": 27,
+      "unique_task_count": 13,
+      "mode_counts": {
+        "standard": 13,
+        "privileged": 13,
+        "realtime": 1
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.3.7 CPU rebuild of Playground/MJX scenes, EGL/OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "any NVIDIA GPU with EGL for some/realtime tasks (OSMesa fallback)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "aloha-2",
+        "boston-dynamics-spot",
+        "franka-panda",
+        "google-barkour-vb",
+        "unitree-go1"
+      ],
+      "robot_task_dir_counts": {
+        "aloha-2": 4,
+        "boston-dynamics-spot": 6,
+        "franka-panda": 4,
+        "google-barkour-vb": 3,
+        "unitree-go1": 10
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 27,
+      "oracle_counts": {
+        "full": 27
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Rebuilt in native MuJoCo 3.3.7 (CPU physics + EGL/OSMesa); zero RT-core dependency.",
+      "image_dir": "mujoco",
+      "has_image_dir": true,
+      "dockerfile": "images/mujoco/Dockerfile"
+    },
+    {
+      "suite": "myosuite",
+      "display_name": "MyoSuite",
+      "task_dir_count": 45,
+      "unique_task_count": 22,
+      "mode_counts": {
+        "standard": 22,
+        "privileged": 22,
+        "realtime": 1
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.6.0, CPU physics, OSMesa / EGL for realtime)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none for standard/privileged (OSMesa); any NVIDIA GPU with EGL for realtime",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "myoarm",
+        "myoarm-mpl",
+        "myoarm-torso",
+        "myohand",
+        "myoleg-osl",
+        "myolegs"
+      ],
+      "robot_task_dir_counts": {
+        "myoarm": 4,
+        "myoarm-mpl": 2,
+        "myoarm-torso": 3,
+        "myohand": 30,
+        "myoleg-osl": 2,
+        "myolegs": 4
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 22,
+      "oracle_counts": {
+        "full": 22,
+        "none": 23
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.6.0 musculoskeletal simulation; runs cleanly on B200.",
+      "image_dir": "myosuite",
+      "has_image_dir": true,
+      "dockerfile": "images/myosuite/Dockerfile"
+    },
+    {
+      "suite": "pandadyn",
+      "display_name": "Panda Dynamic Scenes",
+      "task_dir_count": 69,
+      "unique_task_count": 25,
+      "mode_counts": {
+        "standard": 25,
+        "privileged": 25,
+        "realtime": 19
+      },
+      "simulator_engine": "SAPIEN 3.0.3 / ManiSkill 3.0.1 (CPU PhysX + Vulkan rendering)",
+      "engine_family": "sapien_maniskill",
+      "gpu_requirement": "any NVIDIA GPU with Vulkan/EGL (no RT cores required)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-panda",
+        "franka-panda-bimanual"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda": 35,
+        "franka-panda-bimanual": 34
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 69,
+      "oracle_counts": {
+        "full": 69
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": true,
+        "unified_suite_name": "pandadyn",
+        "unified_env_count": 25,
+        "unified_gold_count": 22,
+        "unified_robots": {
+          "dual_franka": 13,
+          "franka": 12
+        }
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "SAPIEN 3 / ManiSkill 3 CPU PhysX + Vulkan; ALREADY converted to MuJoCo in repo (25 envs, 22 gold).",
+      "image_dir": "pandadyn",
+      "has_image_dir": true,
+      "dockerfile": "images/pandadyn/Dockerfile"
+    },
+    {
+      "suite": "roboarc",
+      "display_name": "RoboARC",
+      "task_dir_count": 212,
+      "unique_task_count": 106,
+      "mode_counts": {
+        "standard": 106,
+        "privileged": 106,
+        "realtime": 0
+      },
+      "simulator_engine": "MuJoCo 3.14.0 + Newton 1.6.1 VBD cloth (Warp CPU) + Nyx RT-core renderer (196 puzzle + 8 standard IKEA dirs); pure MuJoCo 3.14.0 (8 privileged IKEA dirs)",
+      "engine_family": "mujoco_plus_nyx_vbd",
+      "gpu_requirement": "RTX-class GPU with RT cores for Nyx rendering (none for 8 privileged IKEA tasks)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "aloha-2",
+        "franka-panda-bimanual",
+        "franka-robotiq-2f85"
+      ],
+      "robot_task_dir_counts": {
+        "aloha-2": 132,
+        "franka-panda-bimanual": 14,
+        "franka-robotiq-2f85": 66
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 208,
+      "oracle_counts": {
+        "full": 208,
+        "none": 4
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier C",
+      "tier_rationale": "Blocked in EFE by Nyx RT-core renderer (and Newton/Warp VBD cloth for cloth tasks); 8 privileged IKEA tasks are pure MuJoCo (Tier A), and puzzle MuJoCo scenes could run on B200 if Nyx is replaced by MuJoCo Studio Render.",
+      "image_dir": "roboarc",
+      "has_image_dir": true,
+      "dockerfile": "images/roboarc/Dockerfile"
+    },
+    {
+      "suite": "robocasa",
+      "display_name": "RoboCasa",
+      "task_dir_count": 58,
+      "unique_task_count": 29,
+      "mode_counts": {
+        "standard": 29,
+        "privileged": 29,
+        "realtime": 0
+      },
+      "simulator_engine": "robosuite (robosuite 1.5.1 / MuJoCo 3.2.6, CPU physics, OSMesa)",
+      "engine_family": "robosuite_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-panda-omron"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda-omron": 58
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 58,
+      "oracle_counts": {
+        "full": 58
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "robosuite 1.5.1 on MuJoCo 3.2.6; CPU physics + OSMesa rendering.",
+      "image_dir": "robocasa",
+      "has_image_dir": true,
+      "dockerfile": "images/robocasa/Dockerfile"
+    },
+    {
+      "suite": "robocasa-gr1",
+      "display_name": "RoboCasa-GR1",
+      "task_dir_count": 48,
+      "unique_task_count": 24,
+      "mode_counts": {
+        "standard": 24,
+        "privileged": 24,
+        "realtime": 0
+      },
+      "simulator_engine": "robosuite (robosuite 1.5.1+mink / MuJoCo 3.2.6, CPU physics, OSMesa)",
+      "engine_family": "robosuite_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "fourier-gr1"
+      ],
+      "robot_task_dir_counts": {
+        "fourier-gr1": 48
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 48,
+      "oracle_counts": {
+        "full": 48
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "robosuite 1.5.1 + mink IK on MuJoCo 3.2.6; CPU physics + OSMesa rendering.",
+      "image_dir": "robocasa-gr1",
+      "has_image_dir": true,
+      "dockerfile": "images/robocasa-gr1/Dockerfile"
+    },
+    {
+      "suite": "robocasa365",
+      "display_name": "RoboCasa365",
+      "task_dir_count": 101,
+      "unique_task_count": 50,
+      "mode_counts": {
+        "standard": 50,
+        "privileged": 50,
+        "realtime": 1
+      },
+      "simulator_engine": "robosuite (robosuite 1.5.2 / MuJoCo 3.3.1, CPU physics, OSMesa)",
+      "engine_family": "robosuite_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-panda-omron"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda-omron": 101
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 100,
+      "oracle_counts": {
+        "full": 100,
+        "none": 1
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "robosuite 1.5.2 on MuJoCo 3.3.1; CPU physics + OSMesa rendering.",
+      "image_dir": "robocasa365",
+      "has_image_dir": true,
+      "dockerfile": "images/robocasa365/Dockerfile"
+    },
+    {
+      "suite": "robodojo",
+      "display_name": "RoboDojo",
+      "task_dir_count": 108,
+      "unique_task_count": 54,
+      "mode_counts": {
+        "standard": 54,
+        "privileged": 54,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / Isaac Lab 2.3 fork (GPU PhysX for cloth/liquids + RTX rendering + cuRobo)",
+      "engine_family": "isaac_sim",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada)",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "arx-x5-bimanual"
+      ],
+      "robot_task_dir_counts": {
+        "arx-x5-bimanual": 108
+      },
+      "official_solution_exists": false,
+      "solution_status": "none",
+      "solution_dir_count": 0,
+      "oracle_counts": {
+        "none": 108
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": true,
+        "unified_suite_name": "robodojo",
+        "unified_env_count": 48,
+        "unified_gold_count": 21,
+        "unified_robots": {
+          "agilex": 48
+        }
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Isaac Sim 5.1 / GPU PhysX + cuRobo; 48 rigid/articulated tasks ALREADY converted to MuJoCo in repo (21 gold), remaining cloth/liquid tasks need deformable physics.",
+      "image_dir": "robodojo",
+      "has_image_dir": true,
+      "dockerfile": "images/robodojo/Dockerfile"
+    },
+    {
+      "suite": "roboengineer",
+      "display_name": "roboEngineer",
+      "task_dir_count": 30,
+      "unique_task_count": 30,
+      "mode_counts": {
+        "standard": 30,
+        "privileged": 0,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.5.0, CPU physics, OSMesa; optional mujoco-warp/mjlab GPU training image)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none for evaluation/nominal; any NVIDIA GPU optional for G1 RL training",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "anycar",
+        "intel-aero-partial",
+        "neural-fly-partial",
+        "unitree-g1",
+        "unitree-go2"
+      ],
+      "robot_task_dir_counts": {
+        "anycar": 10,
+        "intel-aero-partial": 2,
+        "neural-fly-partial": 8,
+        "unitree-g1": 2,
+        "unitree-go2": 8
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 30,
+      "oracle_counts": {
+        "full": 25,
+        "none": 4,
+        "partial": 1
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.5.0 CPU physics + OSMesa; sim-to-real control transfer loop runs cleanly on B200.",
+      "image_dir": "control-transfer",
+      "has_image_dir": true,
+      "dockerfile": "images/control-transfer/Dockerfile"
+    },
+    {
+      "suite": "robolab",
+      "display_name": "RoboLab",
+      "task_dir_count": 106,
+      "unique_task_count": 53,
+      "mode_counts": {
+        "standard": 53,
+        "privileged": 53,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / Isaac Lab 2.3.2 (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada/RTX PRO 6000 Blackwell)",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada",
+          "RTX PRO 6000 Blackwell"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "franka-robotiq-2f85"
+      ],
+      "robot_task_dir_counts": {
+        "franka-robotiq-2f85": 106
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 4,
+      "oracle_counts": {
+        "full": 4,
+        "none": 102
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": true,
+        "unified_suite_name": "robolab",
+        "unified_env_count": 120,
+        "unified_gold_count": 75,
+        "unified_robots": {
+          "franka": 120
+        }
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Isaac Sim 5.1 / Isaac Lab USD scenes; ALREADY converted to MuJoCo in repo (120 envs, 75 gold).",
+      "image_dir": "robolab",
+      "has_image_dir": true,
+      "dockerfile": "images/robolab/Dockerfile"
+    },
+    {
+      "suite": "robopaint",
+      "display_name": "RoboPaint",
+      "task_dir_count": 86,
+      "unique_task_count": 43,
+      "mode_counts": {
+        "standard": 43,
+        "privileged": 43,
+        "realtime": 0
+      },
+      "simulator_engine": "SAPIEN 3.0.3 / ManiSkill 3.0.1 (CPU PhysX + Vulkan rendering)",
+      "engine_family": "sapien_maniskill",
+      "gpu_requirement": "any NVIDIA GPU with Vulkan/EGL (no RT cores required)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-panda"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda": 86
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 86,
+      "oracle_counts": {
+        "full": 44,
+        "partial": 42
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": true,
+        "unified_suite_name": "robopaint",
+        "unified_env_count": 43,
+        "unified_gold_count": 43,
+        "unified_robots": {
+          "franka": 43
+        }
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "SAPIEN 3 / ManiSkill 3 CPU PhysX + Vulkan; ALREADY converted to MuJoCo in repo (43 envs, 43 gold).",
+      "image_dir": "robopaint",
+      "has_image_dir": true,
+      "dockerfile": "images/robopaint/Dockerfile"
+    },
+    {
+      "suite": "robotwin-2",
+      "display_name": "RoboTwin 2.0",
+      "task_dir_count": 94,
+      "unique_task_count": 47,
+      "mode_counts": {
+        "standard": 47,
+        "privileged": 47,
+        "realtime": 0
+      },
+      "simulator_engine": "SAPIEN 3.0.0b1 / PhysX + CuRobo (CUDA) + Vulkan rendering",
+      "engine_family": "sapien_physx",
+      "gpu_requirement": "any NVIDIA GPU (CUDA for CuRobo, Vulkan for SAPIEN; no RT cores required)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "aloha-agilex"
+      ],
+      "robot_task_dir_counts": {
+        "aloha-agilex": 94
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 94,
+      "oracle_counts": {
+        "full": 94
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": true,
+        "unified_suite_name": "robotwin",
+        "unified_env_count": 50,
+        "unified_gold_count": 33,
+        "unified_robots": {
+          "agilex": 50
+        }
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "SAPIEN 3 / PhysX + CuRobo; ALREADY converted to MuJoCo in repo as 'robotwin' (50 envs, 33 gold).",
+      "image_dir": "robotwin",
+      "has_image_dir": true,
+      "dockerfile": "images/robotwin/Dockerfile"
+    },
+    {
+      "suite": "robowits",
+      "display_name": "RoboWits",
+      "task_dir_count": 30,
+      "unique_task_count": 15,
+      "mode_counts": {
+        "standard": 15,
+        "privileged": 15,
+        "realtime": 0
+      },
+      "simulator_engine": "Genesis 0.4.7 (CPU physics + EGL rendering)",
+      "engine_family": "genesis",
+      "gpu_requirement": "any NVIDIA GPU with EGL (no RT cores required) + gated BlenderKit assets for 12/15 tasks",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "marvin-bimanual"
+      ],
+      "robot_task_dir_counts": {
+        "marvin-bimanual": 30
+      },
+      "official_solution_exists": true,
+      "solution_status": "partial",
+      "solution_dir_count": 16,
+      "oracle_counts": {
+        "full": 12,
+        "none": 14,
+        "partial": 4
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Genesis 0.4.7 CPU physics + EGL; rigid-body URDF/meshes convertible to MuJoCo (12/15 families require BlenderKit download).",
+      "image_dir": "robowits",
+      "has_image_dir": true,
+      "dockerfile": "images/robowits/Dockerfile"
+    },
+    {
+      "suite": "vlabench",
+      "display_name": "VLABench",
+      "task_dir_count": 72,
+      "unique_task_count": 36,
+      "mode_counts": {
+        "standard": 36,
+        "privileged": 36,
+        "realtime": 0
+      },
+      "simulator_engine": "native MuJoCo (MuJoCo 3.2.2 + dm_control 1.0.22, CPU physics, OSMesa)",
+      "engine_family": "native_mujoco",
+      "gpu_requirement": "none (CPU only, OSMesa)",
+      "task_toml_gpu_types": [],
+      "rt_core_required": false,
+      "b200_nvl72_compatible": true,
+      "robots": [
+        "franka-panda"
+      ],
+      "robot_task_dir_counts": {
+        "franka-panda": 72
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 72,
+      "oracle_counts": {
+        "full": 72
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier A",
+      "tier_rationale": "Native MuJoCo 3.2.2 + dm_control CPU physics + OSMesa rendering.",
+      "image_dir": "vlabench",
+      "has_image_dir": true,
+      "dockerfile": "images/vlabench/Dockerfile"
+    },
+    {
+      "suite": "yamlab",
+      "display_name": "YAMLab",
+      "task_dir_count": 20,
+      "unique_task_count": 10,
+      "mode_counts": {
+        "standard": 10,
+        "privileged": 10,
+        "realtime": 0
+      },
+      "simulator_engine": "Isaac Sim 5.1.0 / Isaac Lab (CPU PhysX + RTX rendering)",
+      "engine_family": "isaac_sim",
+      "gpu_requirement": "RTX-class GPU with RT cores (L40S/L40/L4/RTX 4090/RTX 6000 Ada/RTX PRO 6000 Blackwell)",
+      "task_toml_gpu_types": [
+        [
+          "L40S",
+          "L40",
+          "L4",
+          "RTX 4090",
+          "RTX 6000 Ada",
+          "RTX PRO 6000 Blackwell"
+        ]
+      ],
+      "rt_core_required": true,
+      "b200_nvl72_compatible": false,
+      "robots": [
+        "i2rt-yam-bimanual"
+      ],
+      "robot_task_dir_counts": {
+        "i2rt-yam-bimanual": 20
+      },
+      "official_solution_exists": true,
+      "solution_status": "all",
+      "solution_dir_count": 20,
+      "oracle_counts": {
+        "full": 20
+      },
+      "repo_coverage": {
+        "already_in_unified_summary": false,
+        "unified_suite_name": null,
+        "unified_env_count": 0,
+        "unified_gold_count": 0,
+        "unified_robots": {}
+      },
+      "integration_tier": "Tier B",
+      "tier_rationale": "Isaac Sim 5.1 / Isaac Lab bimanual YAM tasks; USD/URDF assets convertible to MuJoCo (blocked as-is on B200 due to Isaac RT cores).",
+      "image_dir": "yamlab",
+      "has_image_dir": true,
+      "dockerfile": "images/yamlab/Dockerfile"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "mujoco_version": "4.1.0",
+  "gl_backend": "egl",
+  "device_note": "NVIDIA B200 EGL (zero RT-core usage)",
+  "benchmark_note": "Studio Render Preset achieves a ~21-28% frame-time reduction (negative overhead / speedup) vs baseline across all 4 scenes because repo scene.xml lights omit directional=\"true\" and compile as mjLIGHT_SPOT (light_type=0), whereas the Studio 3-point key/fill/rim lights use mjLIGHT_DIRECTIONAL (light_type=1) with orthographic shadow mapping even at shadowsize=4096 and offsamples=4/8 MSAA.",
+  "preset_settings": {
+    "shadowsize": 4096,
+    "offsamples_fast": 4,
+    "offsamples_hq": 8,
+    "three_point_lights": [
+      "studio_key (castshadow=true, bulbradius=0.28)",
+      "studio_fill (castshadow=false)",
+      "studio_rim (castshadow=false)"
+    ],
+    "seamless_skybox_and_floor": true,
+    "seamless_fog": true,
+    "specular_clamp": 0.24,
+    "shininess_range": [
+      0.15,
+      0.42
+    ]
+  },
+  "aggregate_by_resolution": {
+    "480x360": {
+      "baseline_mean_fps": 135.0,
+      "studio_msaa4_mean_fps": 195.91,
+      "studio_msaa4_mean_overhead_pct": -28.15,
+      "studio_msaa8_mean_fps": 181.64,
+      "studio_msaa8_mean_overhead_pct": -22.07
+    },
+    "640x480": {
+      "baseline_mean_fps": 118.06,
+      "studio_msaa4_mean_fps": 163.7,
+      "studio_msaa4_mean_overhead_pct": -26.73,
+      "studio_msaa8_mean_fps": 158.6,
+      "studio_msaa8_mean_overhead_pct": -21.28
+    }
+  },
+  "per_scene_benchmarks": [
+    {
+      "scene_id": "000011_pick_place",
+      "resolution": "480x360",
+      "ngeom": 537,
+      "baseline": {
+        "mean_ms": 7.189,
+        "p50_ms": 7.111,
+        "p95_ms": 7.554,
+        "fps": 139.09
+      },
+      "studio_msaa4": {
+        "mean_ms": 3.81,
+        "p50_ms": 3.756,
+        "p95_ms": 4.187,
+        "fps": 262.46,
+        "overhead_ms_vs_baseline": -3.379,
+        "overhead_pct_vs_baseline": -47.0
+      },
+      "studio_msaa8": {
+        "mean_ms": 3.987,
+        "p50_ms": 3.954,
+        "p95_ms": 3.983,
+        "fps": 250.82,
+        "overhead_ms_vs_baseline": -3.202,
+        "overhead_pct_vs_baseline": -44.54
+      }
+    },
+    {
+      "scene_id": "000011_pick_place",
+      "resolution": "640x480",
+      "ngeom": 537,
+      "baseline": {
+        "mean_ms": 9.813,
+        "p50_ms": 9.832,
+        "p95_ms": 11.564,
+        "fps": 101.9
+      },
+      "studio_msaa4": {
+        "mean_ms": 5.89,
+        "p50_ms": 5.445,
+        "p95_ms": 8.032,
+        "fps": 169.79,
+        "overhead_ms_vs_baseline": -3.923,
+        "overhead_pct_vs_baseline": -39.98
+      },
+      "studio_msaa8": {
+        "mean_ms": 4.681,
+        "p50_ms": 4.609,
+        "p95_ms": 5.013,
+        "fps": 213.63,
+        "overhead_ms_vs_baseline": -5.132,
+        "overhead_pct_vs_baseline": -52.3
+      }
+    },
+    {
+      "scene_id": "agx8000__ep_002eb0c1f3e1a260cc0b",
+      "resolution": "480x360",
+      "ngeom": 618,
+      "baseline": {
+        "mean_ms": 6.637,
+        "p50_ms": 6.623,
+        "p95_ms": 6.675,
+        "fps": 150.67
+      },
+      "studio_msaa4": {
+        "mean_ms": 4.782,
+        "p50_ms": 4.761,
+        "p95_ms": 4.78,
+        "fps": 209.12,
+        "overhead_ms_vs_baseline": -1.855,
+        "overhead_pct_vs_baseline": -27.95
+      },
+      "studio_msaa8": {
+        "mean_ms": 5.185,
+        "p50_ms": 5.141,
+        "p95_ms": 5.163,
+        "fps": 192.85,
+        "overhead_ms_vs_baseline": -1.452,
+        "overhead_pct_vs_baseline": -21.88
+      }
+    },
+    {
+      "scene_id": "agx8000__ep_002eb0c1f3e1a260cc0b",
+      "resolution": "640x480",
+      "ngeom": 618,
+      "baseline": {
+        "mean_ms": 7.348,
+        "p50_ms": 7.278,
+        "p95_ms": 7.426,
+        "fps": 136.09
+      },
+      "studio_msaa4": {
+        "mean_ms": 5.22,
+        "p50_ms": 5.148,
+        "p95_ms": 5.298,
+        "fps": 191.56,
+        "overhead_ms_vs_baseline": -2.128,
+        "overhead_pct_vs_baseline": -28.96
+      },
+      "studio_msaa8": {
+        "mean_ms": 5.893,
+        "p50_ms": 5.821,
+        "p95_ms": 6.02,
+        "fps": 169.68,
+        "overhead_ms_vs_baseline": -1.455,
+        "overhead_pct_vs_baseline": -19.8
+      }
+    },
+    {
+      "scene_id": "robotwin__beat_block_hammer",
+      "resolution": "480x360",
+      "ngeom": 200,
+      "baseline": {
+        "mean_ms": 6.583,
+        "p50_ms": 6.581,
+        "p95_ms": 6.664,
+        "fps": 151.9
+      },
+      "studio_msaa4": {
+        "mean_ms": 5.094,
+        "p50_ms": 5.089,
+        "p95_ms": 5.175,
+        "fps": 196.3,
+        "overhead_ms_vs_baseline": -1.489,
+        "overhead_pct_vs_baseline": -22.62
+      },
+      "studio_msaa8": {
+        "mean_ms": 5.7,
+        "p50_ms": 5.702,
+        "p95_ms": 5.787,
+        "fps": 175.45,
+        "overhead_ms_vs_baseline": -0.883,
+        "overhead_pct_vs_baseline": -13.41
+      }
+    },
+    {
+      "scene_id": "robotwin__beat_block_hammer",
+      "resolution": "640x480",
+      "ngeom": 200,
+      "baseline": {
+        "mean_ms": 7.114,
+        "p50_ms": 7.108,
+        "p95_ms": 7.224,
+        "fps": 140.56
+      },
+      "studio_msaa4": {
+        "mean_ms": 5.434,
+        "p50_ms": 5.426,
+        "p95_ms": 5.552,
+        "fps": 184.03,
+        "overhead_ms_vs_baseline": -1.68,
+        "overhead_pct_vs_baseline": -23.62
+      },
+      "studio_msaa8": {
+        "mean_ms": 6.59,
+        "p50_ms": 6.507,
+        "p95_ms": 6.923,
+        "fps": 151.76,
+        "overhead_ms_vs_baseline": -0.524,
+        "overhead_pct_vs_baseline": -7.37
+      }
+    },
+    {
+      "scene_id": "robolab__apple_and_yogurt_in_bowl_task",
+      "resolution": "480x360",
+      "ngeom": 155,
+      "baseline": {
+        "mean_ms": 10.167,
+        "p50_ms": 10.136,
+        "p95_ms": 10.402,
+        "fps": 98.35
+      },
+      "studio_msaa4": {
+        "mean_ms": 8.64,
+        "p50_ms": 8.643,
+        "p95_ms": 8.762,
+        "fps": 115.75,
+        "overhead_ms_vs_baseline": -1.527,
+        "overhead_pct_vs_baseline": -15.02
+      },
+      "studio_msaa8": {
+        "mean_ms": 9.306,
+        "p50_ms": 9.301,
+        "p95_ms": 9.393,
+        "fps": 107.46,
+        "overhead_ms_vs_baseline": -0.861,
+        "overhead_pct_vs_baseline": -8.47
+      }
+    },
+    {
+      "scene_id": "robolab__apple_and_yogurt_in_bowl_task",
+      "resolution": "640x480",
+      "ngeom": 155,
+      "baseline": {
+        "mean_ms": 10.671,
+        "p50_ms": 10.655,
+        "p95_ms": 10.855,
+        "fps": 93.71
+      },
+      "studio_msaa4": {
+        "mean_ms": 9.137,
+        "p50_ms": 9.09,
+        "p95_ms": 9.24,
+        "fps": 109.44,
+        "overhead_ms_vs_baseline": -1.534,
+        "overhead_pct_vs_baseline": -14.38
+      },
+      "studio_msaa8": {
+        "mean_ms": 10.067,
+        "p50_ms": 10.041,
+        "p95_ms": 10.234,
+        "fps": 99.34,
+        "overhead_ms_vs_baseline": -0.604,
+        "overhead_pct_vs_baseline": -5.66
+      }
+    }
+  ],
+  "patch_plan": {
+    "summary": "Minimal, opt-out-capable hook points to make Studio Render Preset the default across rstack_env and mujoco_sim_bridge with zero RT-core dependency.",
+    "proposed_shared_module": {
+      "path": "rstack_env/studio_render.py",
+      "contents": "StudioRenderConfig, apply_studio_preset_xml(), apply_studio_preset_model(), make_studio_vis_option(), configure_studio_scene_flags()",
+      "env_toggle": "MUJOCO_STUDIO_RENDER=1 (default enabled; set 0 for raw legacy render) and MUJOCO_STUDIO_SAMPLES=4|8 (default 4 for live capture, 8 for HQ video)"
+    },
+    "hook_points": [
+      {
+        "file": "mujoco_sim_bridge.py",
+        "location": "MujocoSimBridge.reset() lines 468-478 (immediately before scratch_xml.write_text(xml_txt) and mujoco.MjModel.from_xml_path) and lines 554-556 / 886-898 (_rec_renderer)",
+        "change": "Call xml_txt = apply_studio_preset_xml(xml_txt) when MUJOCO_STUDIO_RENDER!='0' before writing scratch_xml; after compiling m = mujoco.MjModel.from_xml_path(...), call apply_studio_preset_model(m); pass scene_option=make_studio_vis_option() and call configure_studio_scene_flags(self._rec_renderer) for MP4 recording."
+      },
+      {
+        "file": "rstack_env/backend.py",
+        "location": "MujocoRuntime.capture() lines 2371-2435 (_get_renderer and vis = mujoco.MjvOption())",
+        "change": "Replace `vis = mujoco.MjvOption(); vis.sitegroup[:] = 0` at lines 2371-2372 with `vis = make_studio_vis_option()`. Inside `_get_renderer(rw, rh)` at lines 2381-2383 (before `mujoco.Renderer(m, rh, rw)`), call `apply_studio_preset_model(m)` once per model, and right after `mujoco.Renderer(m, rh, rw)` is constructed call `configure_studio_scene_flags(self._renderers[key])`."
+      },
+      {
+        "file": "rl_env.py",
+        "location": "RoboUniverseMjEnv.__init__() lines 135-141 (before MjModel.from_xml_path) and _ensure_renderer() / render() lines 333 & 432-439",
+        "change": "Apply apply_studio_preset_xml() when loading scene.xml (for external benchmarks like robolab/robodojo/robotwin that load via rl_env.RoboUniverseMjEnv), apply_studio_preset_model(self.model), and pass scene_option=make_studio_vis_option() + configure_studio_scene_flags(self._renderer)."
+      },
+      {
+        "file": "robots/*.xml (optional fallback)",
+        "location": "robots/franka_emika_panda/scene.xml, robots/agilex_piper/scene.xml",
+        "change": "No edit required if hooks above apply dynamically; optionally update standalone robot scene.xml templates to replace harsh blue rgba haze (0.15 0.25 0.35) and dark checker groundplane."
+      }
+    ]
+  }
+}
