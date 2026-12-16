@@ -181,6 +181,21 @@ body.qa-mode .badge-ok { display: inline-flex; align-items: center; justify-cont
 .g-card .g-num { font-size: 13px; color: #666; margin-bottom: 6px; }
 .g-card .g-title { font-size: 16px; font-weight: 600; color: #111; }
 
+
+#site-nav {
+  position: fixed; left: 18px; top: 12px; z-index: 9999;
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.92); border: 1px solid #D0D7DE;
+  padding: 5px 10px; border-radius: 10px; font-size: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08); font-family: system-ui, sans-serif;
+}
+#site-nav a {
+  text-decoration: none; color: #222; padding: 4px 9px; border-radius: 6px; font-weight: 500;
+}
+#site-nav a:hover { background: #F0F2F5; }
+#site-nav a.active { background: #c6011f; color: #fff; }
+body.qa-mode #site-nav { display: none; }
+
 @media print {
   html, body { width: auto; height: auto; overflow: visible; background: #fff; }
   #deck > section {
@@ -190,11 +205,18 @@ body.qa-mode .badge-ok { display: inline-flex; align-items: center; justify-cont
   }
   #deck > section.cover { display: block !important; }
   .fragment { opacity: 1 !important; }
-  #hud, #grid-overlay { display: none !important; }
+  #hud, #grid-overlay, #site-nav { display: none !important; }
 }
 </style>
 </head>
 <body>
+<nav id="site-nav">
+  <a href="./gallery/">Verified Ground-Truth Videos</a>
+  <a href="./benchmarks/">All Benchmarks · Studio Render · B200 GPU</a>
+  <a href="./slides.html" class="active">B200 Scaling Slides</a>
+  <a href="../" style="color:#666;">← Homepage</a>
+</nav>
+
 <main id="deck">
 
 <!-- 1. COVER -->

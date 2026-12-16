@@ -1,0 +1,338 @@
+{
+  "device": "cuda:0",
+  "device_name": "NVIDIA B200",
+  "newton_version": "1.9.0",
+  "warp_version": "1.20.1",
+  "mujoco_version": "4.1.0",
+  "robot_model": "robots/franka_emika_panda/panda.xml (9-DOF: 7 arm revolute + 2 actuated parallel gripper fingers)",
+  "ik_controller": "Joint-space Damped-Least-Squares (DLS) 6D Jacobian IK (mj_jacBody, lambda=0.05) + nullspace posture regularization + MuJoCo PD actuator stepping",
+  "contact_mechanism": {
+    "summary": "Per-substep syncing of all 11 articulated Franka link transforms & twists (including 10 fingertip pad collision boxes + finger meshes) as Newton KINEMATIC bodies with COLLIDE_PARTICLES; Newton CollisionPipeline (nxn broad-phase + narrow-phase, soft_contact_gap=0.0055m, shape_margin=0.002m) detects particle-rigid contacts and SolverVBD enforces unilateral non-penetration + Coulomb friction (finger mu=1.2, soft_contact_mu=1.5, friction_epsilon=0.01).",
+    "limitation_note": "data/tasks/000672_push_pull/environment/sim/workspace/ does not contain an Isaac Sim output/scene.usda stage on disk, so Task 1 runs the exact geometric & kinematic predicate from 000672_push_pull/verify.py directly on Newton state.particle_q and MuJoCo articulated transforms."
+  },
+  "tuned_vbd_params": {
+    "solver": "SolverVBD",
+    "iterations": 8,
+    "particle_radius": 0.0022,
+    "particle_enable_self_contact": true,
+    "particle_self_contact_margin": 0.0025,
+    "particle_self_contact_gap": 0.002,
+    "soft_contact_gap": 0.0055,
+    "soft_contact_ke": 200000.0,
+    "soft_contact_kd": 150.0,
+    "soft_contact_mu": 1.5,
+    "robot_shape_mu": 1.2,
+    "robot_shape_margin": 0.002,
+    "table_mu": 0.18,
+    "table_margin": 0.002,
+    "tri_ke": 5000.0,
+    "tri_ka": 5000.0,
+    "tri_kd": 10.0,
+    "edge_ke": 0.5,
+    "edge_kd": 0.02
+  },
+  "task1_000672_push_pull": {
+    "task_id": "000672_push_pull",
+    "num_verts": 2223,
+    "num_tris": 4256,
+    "gate1_noop": {
+      "mode": "noop",
+      "ctrl_steps": 60,
+      "substeps_per_ctrl": 10,
+      "wall_s": 6.533,
+      "finite": true,
+      "finger_contact_steps": 0,
+      "max_finger_particle_contacts": 0,
+      "official_verdict": {
+        "verdict": "failure",
+        "success": false,
+        "predicate_source": "data/tasks/000672_push_pull/environment/sim/workspace/verify.py (exact geometric/kinematic predicate; Isaac scene.usda absent on disk)",
+        "conditions": {
+          "start_is_unsolved": true,
+          "meaningful_left_movement": false,
+          "supported_on_table": true,
+          "hand_has_released": true,
+          "motion_continuity": true
+        },
+        "measurements": {
+          "direct_finger_contact_opportunity": false,
+          "initial_centroid_m": [
+            0.6600000000836557,
+            -0.1400000006915667,
+            0.7580303618675194
+          ],
+          "final_centroid_m": [
+            0.6600000724109293,
+            -0.14000080732584294,
+            0.7542010459661805
+          ],
+          "left_shift_m": -7.232727361472513e-08,
+          "minimum_terminal_shift_m": -7.232727361472513e-08,
+          "minimum_terminal_inside_fraction": 1.0,
+          "terminal_height_95_percentile_max_m": 0.7542043924331665,
+          "terminal_bottom_height_min_m": 0.7541999220848083,
+          "terminal_bottom_height_max_m": 0.7541999220848083,
+          "minimum_finger_clearance_m": 0.16511759707561402,
+          "minimum_terminal_finger_clearance_m": 0.16511759707561402,
+          "max_centroid_speed_m_s": 0.11460805886894268,
+          "terminal_coverage_s": 0.5,
+          "max_sample_gap_s": 0.03333333333333344
+        },
+        "thresholds": {
+          "target_path": "/World/Towel",
+          "table_top_z": 0.75,
+          "table_bounds_xy": [
+            [
+              0.18,
+              1.42
+            ],
+            [
+              -0.48,
+              0.48
+            ]
+          ],
+          "initial_center_xy": [
+            0.66,
+            -0.14
+          ],
+          "initial_size_xy": [
+            0.336,
+            0.228
+          ],
+          "left_direction_world": [
+            -1,
+            0,
+            0
+          ],
+          "meaningful_left_displacement_m": 0.1,
+          "rest_height_range_m": [
+            0.747,
+            0.82
+          ],
+          "release_clearance_m": 0.035,
+          "terminal_window_s": 0.5,
+          "max_evidence_gap_s": 0.15
+        },
+        "reasons": [
+          "meaningful_left_movement"
+        ]
+      },
+      "mp4": ""
+    },
+    "gate2_coupled_pull": {
+      "mode": "gate2",
+      "ctrl_steps": 205,
+      "substeps_per_ctrl": 10,
+      "wall_s": 22.58,
+      "finite": true,
+      "finger_contact_steps": 141,
+      "max_finger_particle_contacts": 380,
+      "official_verdict": {
+        "verdict": "success",
+        "success": true,
+        "predicate_source": "data/tasks/000672_push_pull/environment/sim/workspace/verify.py (exact geometric/kinematic predicate; Isaac scene.usda absent on disk)",
+        "conditions": {
+          "start_is_unsolved": true,
+          "meaningful_left_movement": true,
+          "supported_on_table": true,
+          "hand_has_released": true,
+          "motion_continuity": true
+        },
+        "measurements": {
+          "direct_finger_contact_opportunity": true,
+          "initial_centroid_m": [
+            0.6600000000836557,
+            -0.1400000006915667,
+            0.7580303618675194
+          ],
+          "final_centroid_m": [
+            0.48764836709080006,
+            -0.15267878810544566,
+            0.7573996934867152
+          ],
+          "left_shift_m": 0.1723516329928556,
+          "minimum_terminal_shift_m": 0.17187425822649677,
+          "minimum_terminal_inside_fraction": 1.0,
+          "terminal_height_95_percentile_max_m": 0.7663286209106446,
+          "terminal_bottom_height_min_m": 0.7540118992328644,
+          "terminal_bottom_height_max_m": 0.7540589702129364,
+          "minimum_finger_clearance_m": -0.016790859944265945,
+          "minimum_terminal_finger_clearance_m": 0.11540427550112063,
+          "max_centroid_speed_m_s": 0.12605063740489403,
+          "terminal_coverage_s": 0.5,
+          "max_sample_gap_s": 0.0333333333333341
+        },
+        "thresholds": {
+          "target_path": "/World/Towel",
+          "table_top_z": 0.75,
+          "table_bounds_xy": [
+            [
+              0.18,
+              1.42
+            ],
+            [
+              -0.48,
+              0.48
+            ]
+          ],
+          "initial_center_xy": [
+            0.66,
+            -0.14
+          ],
+          "initial_size_xy": [
+            0.336,
+            0.228
+          ],
+          "left_direction_world": [
+            -1,
+            0,
+            0
+          ],
+          "meaningful_left_displacement_m": 0.1,
+          "rest_height_range_m": [
+            0.747,
+            0.82
+          ],
+          "release_clearance_m": 0.035,
+          "terminal_window_s": 0.5,
+          "max_evidence_gap_s": 0.15
+        },
+        "reasons": [
+          "Towel pinched, pulled >= 0.10 m toward the robot, and released cleanly on the tabletop."
+        ]
+      },
+      "mp4": "audit_out/newton_cloth_coupled/task1_000672_push_pull.mp4"
+    }
+  },
+  "task2_robodojo_garment": {
+    "task_id": "robodojo_top_long_00001",
+    "num_verts": 10410,
+    "num_tris": 20622,
+    "gate1_noop": {
+      "mode": "noop",
+      "ctrl_steps": 60,
+      "substeps_per_ctrl": 10,
+      "wall_s": 8.932,
+      "finite": true,
+      "sleeve_dx_m": -0.00343,
+      "init_x_span_m": 0.50438,
+      "final_x_span_m": 0.53296,
+      "fold_ratio": -0.0567,
+      "final_z_range": [
+        0.75319,
+        0.77313
+      ],
+      "final_min_finger_tip_z_m": 0.92242,
+      "finger_contact_steps": 0,
+      "max_finger_particle_contacts": 0,
+      "fold_success": false,
+      "mp4": ""
+    },
+    "gate2_coupled_fold": {
+      "mode": "gate2",
+      "ctrl_steps": 200,
+      "substeps_per_ctrl": 10,
+      "wall_s": 34.792,
+      "finite": true,
+      "sleeve_dx_m": 0.12416,
+      "init_x_span_m": 0.50438,
+      "final_x_span_m": 0.41584,
+      "fold_ratio": 0.1755,
+      "final_z_range": [
+        0.75271,
+        0.77854
+      ],
+      "final_min_finger_tip_z_m": 0.91794,
+      "finger_contact_steps": 119,
+      "max_finger_particle_contacts": 827,
+      "fold_success": true,
+      "mp4": "audit_out/newton_cloth_coupled/task2_garment_fold.mp4"
+    }
+  },
+  "b200_gpu_scaling": {
+    "000672_push_pull": [
+      {
+        "nworld": 1,
+        "total_particles": 2223,
+        "total_rigid_bodies": 11,
+        "n_steps": 80,
+        "wall_s": 0.725,
+        "phys_steps_per_sec": 110.3,
+        "ctrl_steps_per_sec_10sub": 11.0,
+        "finite": true,
+        "mempool_mb": 30.6,
+        "error": ""
+      },
+      {
+        "nworld": 16,
+        "total_particles": 35568,
+        "total_rigid_bodies": 176,
+        "n_steps": 80,
+        "wall_s": 1.1492,
+        "phys_steps_per_sec": 1113.8,
+        "ctrl_steps_per_sec_10sub": 111.4,
+        "finite": true,
+        "mempool_mb": 235.7,
+        "error": ""
+      },
+      {
+        "nworld": 64,
+        "total_particles": 142272,
+        "total_rigid_bodies": 704,
+        "n_steps": 80,
+        "wall_s": 0.8652,
+        "phys_steps_per_sec": 5918.0,
+        "ctrl_steps_per_sec_10sub": 591.8,
+        "finite": true,
+        "mempool_mb": 893.3,
+        "error": ""
+      }
+    ],
+    "robodojo_top_long_00001": [
+      {
+        "nworld": 1,
+        "total_particles": 10410,
+        "total_rigid_bodies": 11,
+        "n_steps": 80,
+        "wall_s": 1.186,
+        "phys_steps_per_sec": 67.5,
+        "ctrl_steps_per_sec_10sub": 6.7,
+        "finite": true,
+        "mempool_mb": 81.4,
+        "error": ""
+      },
+      {
+        "nworld": 16,
+        "total_particles": 166560,
+        "total_rigid_bodies": 176,
+        "n_steps": 80,
+        "wall_s": 4.5342,
+        "phys_steps_per_sec": 282.3,
+        "ctrl_steps_per_sec_10sub": 28.2,
+        "finite": true,
+        "mempool_mb": 1053.2,
+        "error": ""
+      },
+      {
+        "nworld": 64,
+        "total_particles": 666240,
+        "total_rigid_bodies": 704,
+        "n_steps": 80,
+        "wall_s": 19.3557,
+        "phys_steps_per_sec": 264.5,
+        "ctrl_steps_per_sec_10sub": 26.5,
+        "finite": true,
+        "mempool_mb": 4163.0,
+        "error": ""
+      }
+    ]
+  },
+  "artifacts": {
+    "qa_png": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/newton_coupled_cloth_qa.png",
+    "audit_json": "/home/yuy123/.gemini/antigravity/brain/0450393e-b593-4e85-9131-da4c0fcf33f5/autobio_labutopia_qa/newton_coupled_cloth_audit.json",
+    "task1_mp4": "audit_out/newton_cloth_coupled/task1_000672_push_pull.mp4",
+    "task2_mp4": "audit_out/newton_cloth_coupled/task2_garment_fold.mp4",
+    "task1_gate1_verdict": "audit_out/newton_cloth_coupled/000672_noop/verdict.json",
+    "task1_gate2_verdict": "audit_out/newton_cloth_coupled/000672_gate2/verdict.json"
+  }
+}
