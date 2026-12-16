@@ -34,17 +34,21 @@
     },
     "suites_b200_nvl72_compatible": 25,
     "suites_blocked_without_rt_or_non_mujoco": 11,
-    "suites_already_in_unified_summary": 5,
-    "repo_unified_total_envs": 3255,
-    "repo_unified_gold_total": 1267,
+    "suites_already_in_unified_summary": 13,
+    "repo_unified_total_envs": 4599,
+    "repo_unified_gold_total": 1929,
     "repo_only_suites_not_in_efe": {
       "robouniverse": {
-        "total_envs": 2949,
-        "gold_envs": 1071
+        "total_envs": 3905,
+        "gold_envs": 1437
       },
       "robowild": {
         "total_envs": 20,
         "gold_envs": 2
+      },
+      "libero": {
+        "total_envs": 130,
+        "gold_envs": 40
       }
     }
   },
@@ -178,11 +182,16 @@
         "full": 18
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "autobio",
+        "unified_env_count": 9,
+        "unified_gold_count": 9,
+        "unified_robots": {
+          "aloha_bimanual": 2,
+          "aloha_left": 1,
+          "ur5e_2f85": 5,
+          "ur5e_dexhand_2f85_bimanual": 1
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "Native MuJoCo 3.3.0 CPU physics + OSMesa rendering (needs AutoBio's custom C++ MuJoCo plugins).",
@@ -354,11 +363,14 @@
         "full": 22
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "dexjoco",
+        "unified_env_count": 11,
+        "unified_gold_count": 10,
+        "unified_robots": {
+          "franka-allegro": 6,
+          "franka-allegro-bimanual": 5
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "Native MuJoCo 3.4.0 CPU physics + OSMesa rendering; zero GPU dependency.",
@@ -813,11 +825,13 @@
         "full": 18
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "labutopia",
+        "unified_env_count": 9,
+        "unified_gold_count": 9,
+        "unified_robots": {
+          "franka": 9
+        }
       },
       "integration_tier": "Tier B",
       "tier_rationale": "Isaac Sim 6.1.0 rigid/articulated scientific scenes; USD/URDF assets convertible to MuJoCo (blocked as-is on B200 due to Isaac RT cores).",
@@ -854,11 +868,13 @@
         "full": 128
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "libero_max",
+        "unified_env_count": 64,
+        "unified_gold_count": 64,
+        "unified_robots": {
+          "franka": 64
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "robosuite 1.4.0 on MuJoCo 3.2.6; CPU physics + OSMesa rendering (needs AVX-512 host CPU for hash parity).",
@@ -945,11 +961,13 @@
         "full": 100
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "metaworldplus",
+        "unified_env_count": 50,
+        "unified_gold_count": 50,
+        "unified_robots": {
+          "sawyer": 50
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "Native MuJoCo 3.3.0 CPU physics + OSMesa rendering; zero GPU dependency.",
@@ -1223,11 +1241,13 @@
         "full": 58
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "robocasa",
+        "unified_env_count": 29,
+        "unified_gold_count": 29,
+        "unified_robots": {
+          "franka-panda-omron": 29
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "robosuite 1.5.1 on MuJoCo 3.2.6; CPU physics + OSMesa rendering.",
@@ -1306,11 +1326,13 @@
         "none": 1
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "robocasa365",
+        "unified_env_count": 50,
+        "unified_gold_count": 50,
+        "unified_robots": {
+          "franka-panda-omron": 50
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "robosuite 1.5.2 on MuJoCo 3.3.1; CPU physics + OSMesa rendering.",
@@ -1632,11 +1654,13 @@
         "full": 72
       },
       "repo_coverage": {
-        "already_in_unified_summary": false,
-        "unified_suite_name": null,
-        "unified_env_count": 0,
-        "unified_gold_count": 0,
-        "unified_robots": {}
+        "already_in_unified_summary": true,
+        "unified_suite_name": "vlabench",
+        "unified_env_count": 36,
+        "unified_gold_count": 35,
+        "unified_robots": {
+          "franka": 36
+        }
       },
       "integration_tier": "Tier A",
       "tier_rationale": "Native MuJoCo 3.2.2 + dm_control CPU physics + OSMesa rendering.",
