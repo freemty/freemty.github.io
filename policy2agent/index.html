@@ -3,10 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Policy2Agent：大模型写代码控制灵巧手与宇树 G1 人形</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>让大模型给机械手写控制程序：完整进展与能力边界</title>
 <style>
 /* DistServe talk style for the Claude Slides artifact type (1920×1080).
    Copy verbatim to project/deck.css. Tokens and meanings: references/style.md §3. */
@@ -118,7 +115,6 @@ section {
 .fragment.visible { opacity: 1; }
 
 
-*, *::before, *::after { box-sizing: border-box; }
 p, h1, h2, h3, ul, ol, li { margin: 0; }
 html, body {
   margin: 0; padding: 0; width: 100%; height: 100%;
@@ -136,30 +132,8 @@ html, body {
 }
 #deck > section.active { display: flex; }
 #deck > section.cover.active { display: block; }
-
-.agenda { gap: 40px; margin-top: 40px; }
-.agenda-item p { font-size: 44px; line-height: 1.3; }
 code { font-family: 'Roboto Mono', monospace; background: #F2F2F2; padding: 2px 8px; border-radius: 6px; font-size: 0.88em; }
-
-.slide-video {
-  display: block; object-fit: contain; background: #10141C;
-  border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.10);
-  align-self: center;
-}
-
-.badge {
-  display: inline-block; padding: 2px 12px; border-radius: 8px;
-  font-size: 0.78em; font-weight: 700; vertical-align: middle;
-}
-.badge.ok { background: #D9EAD3; color: #38761D; border: 1.5px solid #6AA84F; }
-.badge.fail { background: #F4CCCC; color: #CC0000; border: 1.5px solid #FF0000; }
-.badge.warn { background: #FFF2CC; color: #B45F06; border: 1.5px solid #E69138; }
-.badge.next { background: #CFE2F3; color: #192940; border: 1.5px solid #4472C4; }
-
-.ds-table { width: 100%; border-collapse: collapse; font-size: 25px; }
-.ds-table th { font-size: 27px; font-weight: 600; padding: 11px 12px; border-bottom: 3px solid #434343; text-align: center; background: #FFFFFF; }
-.ds-table td { padding: 11px 12px; border-bottom: 1.5px solid #B7B7B7; text-align: center; }
-
+.slide-video { display: block; object-fit: contain; background: #10141C; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.10); align-self: center; }
 #hud {
   position: fixed; right: 18px; bottom: 14px; z-index: 9999;
   display: flex; align-items: center; gap: 10px;
@@ -168,352 +142,258 @@ code { font-family: 'Roboto Mono', monospace; background: #F2F2F2; padding: 2px 
   box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   font-family: 'Lexend', 'Noto Sans SC', sans-serif;
 }
-#hud button {
-  background: none; border: 1px solid #D0D7DE; border-radius: 6px;
-  padding: 3px 9px; cursor: pointer; font-size: 13px; color: #222;
-}
+#hud button { background: none; border: 1px solid #D0D7DE; border-radius: 6px; padding: 3px 9px; cursor: pointer; font-size: 13px; color: #222; }
 #hud button:hover { background: #F0F2F5; }
-
-#grid-overlay {
-  display: none; position: fixed; inset: 0; z-index: 10000;
-  background: rgba(244,245,247,0.97); overflow-y: auto; padding: 32px;
-}
+#grid-overlay { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(244,245,247,0.97); overflow-y: auto; padding: 32px; }
 #grid-overlay.open { display: block; }
-#grid-items {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px; max-width: 1400px; margin: 0 auto;
-}
+#grid-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1400px; margin: 0 auto; }
 .g-card { background: #fff; border: 2px solid #D0D7DE; border-radius: 10px; padding: 14px; cursor: pointer; }
 .g-card.curr { border-color: #4472C4; box-shadow: 0 0 0 3px #CFE2F3; }
 .g-card .g-num { font-size: 13px; color: #666; margin-bottom: 6px; }
 .g-card .g-title { font-size: 16px; font-weight: 600; color: #111; }
-
-@media print {
-  html, body { width: auto; height: auto; overflow: visible; background: #fff; }
-  #deck > section {
-    display: flex !important; position: relative !important;
-    left: auto !important; top: auto !important; transform: none !important;
-    box-shadow: none !important; page-break-after: always; break-after: page;
-  }
-  #deck > section.cover { display: block !important; }
-  .fragment { opacity: 1 !important; }
-  #hud, #grid-overlay { display: none !important; }
-}
 
 </style>
 </head>
 <body>
 <main id="deck">
 <section id="cover" class="cover">
-<div class="cover-block" style="top:190px; width:1560px;">
+<div class="cover-block" style="top:185px; width:1620px;">
 <div class="vrule"></div>
 <div class="col" style="gap:16px;">
-<h1 class="cover-title" style="font-size:68px;">Policy2Agent：让大模型写代码控制灵巧手与人形机器人</h1>
-<p class="cover-sub" style="font-size:40px;">强模型离线学成技能库 → 1Hz 临场闭环泛化 → 严格零泄题本地 DeepSeek 稳定继承</p>
+<h1 class="cover-title" style="font-size:66px;">让大模型给机械手写控制程序：完整进展与能力边界</h1>
+<p class="cover-sub" style="font-size:35px;">从日常抓物（96.3%）、工具操控（80–100%），到 20 自由度连续转笔（L1→L3 全景实测）</p>
 </div>
 </div>
-<div class="cover-block" style="top:545px; width:1560px;">
+<div class="cover-block" style="top:555px; width:1620px;">
 <div class="vrule"></div>
 <div class="col" style="gap:16px;">
-<p class="cover-venue" style="font-size:42px;">全员进度汇报 · 24h 目标全三支柱达标收官版（附 16:9 总览大片）</p>
-<p class="cover-paper" style="font-size:30px;">覆盖平台：<b>22 自由度 Allegro 灵巧手 (V3)</b>  ×  <b>29 自由度宇树 Unitree G1 人形 (V13)</b></p>
-<p class="cover-authors" style="font-size:27px;">全程零特权状态 · 代码行数 &lt;= 500 行 · AST 自动防作弊 + Mini-SWE 预检沙盒 0% 运行报错</p>
+<p class="cover-venue" style="font-size:35px;">三阶段公平盲考：54 场抓物 × 5 项非抓取 × WUJI 单轴/多轴转笔</p>
+<p class="cover-paper" style="font-size:28px;">全程公平盲考：只看画面与关节角度，严禁偷看隐藏坐标 · 代码与视频已同步</p>
+<p class="cover-authors" style="font-size:25px;">面向全团队与无技术背景同学的精简零黑话版（2026 年 12 月最新）</p>
 </div>
 </div>
 </section>
-<section id="agenda-1">
-<h2 class="title left">汇报结构（4 个部分）</h2>
-<div class="agenda">
-<div class="agenda-item"><div class="dot ink"></div><p>1. 三支柱闭环：强模型离线攒技能库 → 1Hz 临场救险 → 零泄题 DeepSeek 继承</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">2. 任务 Setting 讲清：输入输出是什么？G1 不是 Retargeting，训练与泛化拆解</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">3. 灵巧手 V3 三支柱战绩：5 物体 100%，未见铁锤 DeepSeek 66.7% 反超冻结库</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">4. 宇树 G1 V13 三支柱战绩：OOD 0.6840 破线、双局 200/200 与总览大片</p></div>
-</div>
-</section>
-<section id="three-pillars">
-<h2 class="title long">核心方法：把强化学习老师策略逆向成 &lt;500 行可读 Python 代码库</h2>
-<div class="row" style="gap:22px; margin-top:46px; align-items:stretch;">
-  <div class="node a col" style="flex:1; gap:18px; padding:34px 28px; text-align:left; justify-content:flex-start;">
-    <p style="font-size:38px;"><b>1. 强模型离线练习</b></p>
-    <p class="small" style="font-size:30px; line-height:1.55;">• 只看脱敏示范 + 本体反馈<br>• 只在训练任务上迭代<br>• 攒出 <b>&lt;= 500 行</b>可读技能库<br>• <b>0 动作名/物体名硬编码</b></p>
-  </div>
-  <p style="align-self:center; font-size:46px;">→</p>
-  <div class="node b col" style="flex:1; gap:18px; padding:34px 28px; text-align:left; justify-content:flex-start;">
-    <p style="font-size:38px;"><b>2. 强模型 1Hz 临场</b></p>
-    <p class="small" style="font-size:30px; line-height:1.55;">• 遇到没见过的物体 / 动作<br>• 每 <b>1 秒</b>看一次实况<br>• 写有限残差修补代码<br>• 单次因果推演救回跌倒</p>
-  </div>
-  <p style="align-self:center; font-size:46px;">→</p>
-  <div class="node n col" style="flex:1; gap:18px; padding:34px 28px; text-align:left; justify-content:flex-start;">
-    <p style="font-size:38px;"><b>3. DeepSeek 零泄题继承</b></p>
-    <p class="small" style="font-size:30px; line-height:1.55;">• 19 项零泄题自动体检<br>• Mini-SWE AST + 干跑沙盒<br>• 本地 <b>0.6s</b> 稳定继承强库<br>• 未见场景甚至反超冻结库</p>
-  </div>
-</div>
-<p class="takeaway" style="margin-top:44px; font-size:31px;">核心区别于“硬训黑盒神经网络”：知识沉淀成结构化 Python 招式库——强模型能边做边改，本地小快模型也能直接继承！</p>
-</section>
-<section id="two-modes">
-<h2 class="title long">上考场两种运行方式 + 严格零泄题双门禁</h2>
-<div class="row top" style="gap:36px; margin-top:28px;">
-  <div class="col" style="flex:1; gap:18px;">
-    <div class="pill row" style="width:100%; justify-content:center; color:#FFFFFF; font-size:29px;">方式一：直接调用冻结技能库（0 延迟连跑全程）</div>
-    <div class="node a" style="text-align:left; padding:26px 28px; font-size:29px; line-height:1.55;">
-      • 无需调用大模型，50Hz 纯本地丝滑运行<br>
-      • 灵巧手 V3 训练集 <b>100%</b> / 未见 3 物 <b>83.3%</b><br>
-      • 宇树 G1 V13 4 维未见泛化均值 <b>0.6840</b>
+<section id="method-rules">
+<h2 class="title long">核心方法与防作弊考规：不靠“黑箱背题”，而是“写代码库 + 1 秒看图救场”</h2>
+<div class="col" style="gap:22px; margin-top:18px;">
+  <div class="row top" style="gap:24px;">
+    <div class="node b col" style="flex:1; padding:22px 24px; text-align:left; gap:10px;">
+      <p style="font-size:29px;"><b>① 强模型离线练代码库</b></p>
+      <p class="small" style="font-size:24px; line-height:1.55;">
+        先看 <b>5 个基础示范</b>，总结成 <b>≤300 行</b>清晰 Python 代码（运行不到 1 毫秒），人类一眼看懂、出错可查可改，而非调不动的黑箱权重。
+      </p>
+    </div>
+    <div class="node a col" style="flex:1; padding:22px 24px; text-align:left; gap:10px;">
+      <p style="font-size:29px;"><b>② 强模型每秒看图救场</b></p>
+      <p class="small" style="font-size:24px; line-height:1.55;">
+        盲考全新物品与场景时，代码库全程跑在底层；每隔 <b>1 秒</b>模型看一眼现场画面与状态，卡住或被撞歪就现场改写下一段代码。
+      </p>
+    </div>
+    <div class="node col" style="flex:1; background:#E8F4FD; border:2px solid #0284C7; border-radius:14px; padding:22px 24px; text-align:left; gap:10px;">
+      <p style="font-size:29px; color:#0369A1;"><b>③ 本地 DeepSeek 零小抄接棒</b></p>
+      <p class="small" style="font-size:24px; line-height:1.55;">
+        把练好的<b>通用代码库</b>交给本地 DeepSeek（开启<b>深度思考</b>），<b>只带代码库、绝不塞考题小抄或名称暗示</b>，测独立临场发挥能力。
+      </p>
     </div>
   </div>
-  <div class="col" style="flex:1; gap:18px;">
-    <div class="toks" style="gap:12px; justify-content:center;">
-      <div class="tok" style="width:118px; height:52px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">k=0</div>
-      <div class="tok" style="width:118px; height:52px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">k=1</div>
-      <div class="tok" style="width:118px; height:52px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">k=2</div>
-      <div class="tok" style="width:118px; height:52px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">k=3</div>
-      <div class="tok" style="width:118px; height:52px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px;">...</div>
+  <div class="node col" style="background:#FFF8EB; border:2px solid #D97706; border-radius:14px; padding:22px 28px; text-align:left; gap:10px;">
+    <p style="font-size:29px; color:#92400E;"><b>三条硬性“防作弊”考规（系统自动拦截，违者直接判 0 分）</b></p>
+    <p class="small" style="font-size:24px; line-height:1.58;">
+      • <b>不准偷看后台答案</b>：代码绝不能读取后台物体真实精确坐标或物理内部变量，只能看摄像头画面、手掌和手指自身位置。<br>
+      • <b>不准写死坐标蒙混过关</b>：严格限制代码长度与列表大小，防止硬背数十套坐标；考题与训练题完全不同。<br>
+      • <b>零泄题自动扫描</b>：送给本地 DeepSeek 的材料自动检查禁用词，保证没有任何针对考题的提示（0 命中）。
+    </p>
+  </div>
+</div>
+</section>
+<section id="grasp-results">
+<h2 class="title long">阶段一成绩：只练 5 样基础物，盲考 54 场抓物拿下 96.3%</h2>
+<div class="col" style="align-items:center; gap:14px; margin-top:12px;">
+  <img src="assets/media_01.png" style="width:1760px; max-height:735px; object-fit:contain; border:1.5px solid #D0D7DE; border-radius:10px;">
+  <p class="takeaway" style="width:1760px; font-size:26px;">
+    <b>看重点：</b>① 不带代码库从零手写只有 <b>8.3%</b>；② 仅练 5 样得出的最新版代码库拿下 <b>96.3% (52/54)</b>（6 种极限刁难 <b>100% 全过</b>）；③ 本地 DeepSeek <b>只带代码库、零小抄</b>独立复现达到 <b>77.8% (42/54)</b>，0 崩溃。
+  </p>
+</div>
+</section>
+<section id="video-grasp">
+<h2 class="title long">实拍视频 ①：15 种没见过的日常物品同屏盲考（14/15 达标）</h2>
+<div class="row top" style="gap:28px; margin-top:14px; align-items:center;">
+  <video class="slide-video" controls muted playsinline poster="assets/media_02.png" style="width:1180px; height:675px;">
+    <source src="assets/media_03.mp4" type="video/mp4">
+  </video>
+  <div class="col" style="flex:1; gap:16px;">
+    <div class="node a col" style="padding:20px 22px; text-align:left; gap:10px;">
+      <p style="font-size:29px;"><b>只练 5 样为啥能抓住 15 样没见过的？</b></p>
+      <p class="small" style="font-size:24px; line-height:1.56;">
+        代码里<b>不认“杯子、铁锤、平底锅”的名字</b>，只靠相机量长宽高，自动切换 4 种基础手势：<br>
+        • <b>整掌兜抱</b>：马克杯、碗、苹果、相机、兔子、订书机<br>
+        • <b>指尖捏取</b>：牙刷、铁锤、圆环、小物件<br>
+        • <b>握杆包绕</b>：长柄平底锅等细长带柄物体<br>
+        • <b>贴桌铲起</b>：薄眼镜、贴桌水瓶
+      </p>
     </div>
-    <div class="node b" style="text-align:left; padding:26px 28px; font-size:29px; line-height:1.55;">
-      • <b>方式二：1Hz 临场微调（Mini-SWE 加固底座）</b><br>
-      • 每秒看最新状态继承技能库写 <code>&lt;=0.15 rad</code> 残差<br>
-      • <b>双门禁</b>：AST 零特权检查 + 干跑自修复 (<b>0% 报错</b>)
+    <p class="takeaway" style="font-size:24px;"><b>同屏 14/15 (93.3%) 一次送达！</b>全套 30 场未见物体均分 <b>93.3% (28/30)</b>；加上 24 场极端干扰总分 <b>96.3%</b>。</p>
+  </div>
+</div>
+</section>
+<section id="axis3-chart">
+<h2 class="title long">阶段二成绩：不止会抓——5 项“用工具 &amp; 手内精细活”全面攻克</h2>
+<div class="col" style="align-items:center; gap:14px; margin-top:10px;">
+  <img src="assets/media_04.png" style="width:1740px; max-height:725px; object-fit:contain; border:1.5px solid #D0D7DE; border-radius:10px;">
+  <p class="takeaway" style="width:1740px; font-size:25px;">
+    <b>每项各看 5 条示范单独练出代码库、纯 CPU 盲考新题：</b>敲钉子 <b>100%</b>、搬球 <b>100%</b>、单次转笔 <b>0%→100%</b>、拧门靠 1 Hz 看图救场 <b>60%→80%</b>、转方块 <b>40%</b>（全程 0 掉落）；DeepSeek <b>零小抄</b> 120 轮 0 崩溃。
+  </p>
+</div>
+</section>
+<section id="video-axis3">
+<h2 class="title long">实拍视频 ②：敲钉子、搬小球、转笔、开门救场、转方块同屏实拍</h2>
+<div class="row top" style="gap:28px; margin-top:14px; align-items:center;">
+  <video class="slide-video" controls muted playsinline poster="assets/media_05.png" style="width:1180px; height:675px;">
+    <source src="assets/media_06.mp4" type="video/mp4">
+  </video>
+  <div class="col" style="flex:1; gap:16px;">
+    <div class="node b col" style="padding:20px 22px; text-align:left; gap:8px;">
+      <p style="font-size:29px;"><b>这 5 个画面证明了什么？</b></p>
+      <p class="small" style="font-size:24px; line-height:1.55;">
+        • <b>同一套思路横跨 5 种完全不同操作</b>：敲击、捏搬、搓转、拧推铰接门、多指翻方块。<br>
+        • <b>不靠黑箱神经网络权重</b>：屏幕上每个手指与手腕的动作，全由不超过 300 行的清晰 Python 代码算出。<br>
+        • <b>右下角 DeepSeek 转方块</b>：零提示全程 0 掉落并连续对齐 2 个随机目标方向。
+      </p>
+    </div>
+    <p class="takeaway" style="font-size:25px;">全部 5 项新任务已去除显卡依赖，同事拿到代码用普通笔记本 CPU 就能直接看效果。</p>
+  </div>
+</div>
+</section>
+<section id="door-rescue-story">
+<h2 class="title long">现场拆解：为什么 1 秒看图救场管用？（开门救场实录）</h2>
+<div class="col" style="align-items:center; gap:18px; margin-top:18px;">
+  <img src="assets/media_07.png" style="width:1760px; max-height:490px; object-fit:contain; border:1.5px solid #D0D7DE; border-radius:10px;">
+  <div class="row top" style="width:1760px; gap:24px;">
+    <div class="node col" style="flex:1; background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:12px; padding:18px 22px; text-align:left; gap:8px;">
+      <p style="font-size:27px; color:#0F172A;"><b>1. 静态死代码为什么会失败？</b></p>
+      <p class="small" style="font-size:23px; line-height:1.52;">面对没见过的门位置（<code>seed 101</code>），压下门锁后手指稍微滑脱，固定程序还在原地空拉，卡住不动（门只开了 8°）。</p>
+    </div>
+    <div class="node a col" style="flex:1; padding:18px 22px; text-align:left; gap:8px;">
+      <p style="font-size:27px;"><b>2. 为什么 1 秒救场来得及？（0.5~2 秒缓冲）</b></p>
+      <p class="small" style="font-size:23px; line-height:1.52;">把手卡住不会立刻失败！模型看图发现脱离后，第 1 秒绕回勾住拉到 32°，第 2 秒改用转腕发力推开到 <b>84.4°</b> 过关。</p>
     </div>
   </div>
 </div>
-<div class="node" style="background:#FFF2CC; border:1.5px solid #E69138; border-radius:16px; padding:26px 32px; font-size:29px; text-align:left; line-height:1.55; margin-top:28px;">
-  <b>严格零泄题审计 (<code>assert_zero_leakage: clean_passed=True</code>)</b><br>
-  任何 API 请求发出前自动扫描系统提示词与技能库源码，严禁出现 <code>hammer / stapler / scissors / walk2 / walk3 / dance1 / obstacles / CRITICAL OVERRIDE</code> 等 19 类作弊词汇；DeepSeek 只能看到通用物理契约与强模型写出的代码库。
+</section>
+<section id="penspin-chart">
+<h2 class="title long">阶段三新赛道：20 自由度连续转笔（L1 单轴稳住 × L2 跨关 20 秒 × L3 多轴边界）</h2>
+<div class="col" style="align-items:center; gap:14px; margin-top:10px;">
+  <img src="assets/media_08.png" style="width:1760px; max-height:730px; object-fit:contain; border:1.5px solid #D0D7DE; border-radius:10px;">
+  <p class="takeaway" style="width:1760px; font-size:25px;">
+    <b>一升一限两条实锤：</b>① <b>普通单轴（L1）</b>经 4 招优化，126 行纯代码在盲测稳在 <b>60% (3/5) 不掉笔（零过拟合）</b>，零改动直接上 <b>L2 连续单轴</b>最长稳转 <b>20.34 秒</b>；② <b>花式多轴（L3）</b>打滑到掉落不到 <b>0.3 秒</b>，诚实摸清了“每秒看一次（1 Hz）”的物理天花板。
+  </p>
 </div>
 </section>
-<section id="agenda-2">
-<h2 class="title left">汇报结构（4 个部分）</h2>
-<div class="agenda">
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">1. 三支柱闭环：强模型离线攒技能库 → 1Hz 临场救险 → 零泄题 DeepSeek 继承</p></div>
-<div class="agenda-item"><div class="dot ink"></div><p>2. 任务 Setting 讲清：输入输出是什么？G1 不是 Retargeting，训练与泛化拆解</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">3. 灵巧手 V3 三支柱战绩：5 物体 100%，未见铁锤 DeepSeek 66.7% 反超冻结库</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">4. 宇树 G1 V13 三支柱战绩：OOD 0.6840 破线、双局 200/200 与总览大片</p></div>
-</div>
-</section>
-<section id="hand-setting">
-<h2 class="title long">任务 Setting（1/2）：22 自由度 Allegro 灵巧手抓握与搬运</h2>
-<div class="row top" style="gap:36px; margin-top:34px;">
-  <div class="node col" style="flex:1; padding:30px 32px; text-align:left; gap:16px;">
-    <p style="font-size:36px;"><b>输入与输出（50Hz × 6 秒 = 300 步）</b></p>
-    <p class="small" style="font-size:29px; line-height:1.55;">
-      • <b>输入观测（零特权）</b>：顶部深度相机 RGB-D 画面 + 手掌世界坐标/欧拉角 + 16 根手指关节角 + 目标落点<br>
-      • <b>严禁读取</b>：物体真实坐标、朝向、质心或材质参数<br>
-      • <b>输出动作</b>：22 维目标位置/角度（手掌 6 维移动旋转 + 四指 16 关节），经物理抓取送到目标位置
-    </p>
-  </div>
-  <div class="node a col" style="flex:1; padding:30px 32px; text-align:left; gap:16px;">
-    <p style="font-size:36px;"><b>训练物体 vs 盲测泛化物体</b></p>
-    <p class="small" style="font-size:29px; line-height:1.55;">
-      • <b>离线训练（5 种物体，每物各有 RL 老师）</b>：<br>
-        中圆柱 / 小圆柱 / 手电筒 / 手机 / 餐刀<br>
-      • <b>新位置泛化</b>：最远桌面角落 + 初始手腕大偏航<br>
-      • <b>未见新物体盲测</b>：<br>
-        中号方块 / 订书机 / 剪刀 / 悬臂重 T 型铁锤
-    </p>
-  </div>
-</div>
-<p class="takeaway" style="margin-top:38px; font-size:30px;">判定标准：6 秒结束时物体被抬离桌面 &gt;= 5 cm 且距目标点 &lt; 5 cm 即为成功；点云自动量长宽高切招，不写死任何物体名称。</p>
-</section>
-<section id="g1-setting">
-<h2 class="title long">任务 Setting（2/2）：宇树 G1 人形（29 自由度）不是 Retargeting！</h2>
-<div class="node" style="background:#FFF2CC; border:1.5px solid #E69138; border-radius:14px; padding:18px 28px; font-size:28px; text-align:left; line-height:1.45; margin-top:16px;">
-  <b>首先澄清</b>：人类动作（LAFAN1）早已<b>事先重定向成 G1 参考轨迹 CSV</b>。大模型写的<b>不是</b> Retargeting，而是<b>全身 50Hz 物理平衡追踪控制器</b>——在真实重力、摩擦力与 90N 外力下，控好 29 个关节跟着动作走且不摔倒！
-</div>
-<div class="row top" style="gap:34px; margin-top:22px;">
-  <div class="node b col" style="flex:1; padding:26px 28px; text-align:left; gap:12px;">
-    <p style="font-size:33px;"><b>输入（1Hz 参考窗 + 50Hz 本体传感）</b></p>
-    <p class="small" style="font-size:26px; line-height:1.5;">
-      • <b>1Hz 动作指令窗口（未来 1 秒 50 帧）</b>：<br>
-        参考 29 关节角与角速度 <code>ref_jp/jv</code><br>
-        参考局部速度 <code>ref_root_vel_local</code><br>
-        参考骨盆高度/朝向（含相对躯干偏航/俯仰）<br>
-      • <b>50Hz 真机传感</b>：29 关节位置/速度、IMU 重力投影、底座角速度/线速度、骨盆高度、上一步目标<br>
-      • <b>禁读</b>：外推力大小、地面摩擦、动作名字
-    </p>
-  </div>
-  <div class="node a col" style="flex:1; padding:26px 28px; text-align:left; gap:12px;">
-    <p style="font-size:33px;"><b>输出、真机限制与胜负目标</b></p>
-    <p class="small" style="font-size:26px; line-height:1.5;">
-      • <b>每步输出（50Hz）</b>：29 维目标关节角 <code>target_q</code>（腰 3 + 双腿 12 + 双臂 14）<br>
-      • <b>底层物理执行</b>：真机 PD 控制 + <b>20 substeps (1kHz) + 严格力矩限幅</b>（踝限 <code>50 N·m</code>、髋/膝限 <code>88–139 N·m</code>）<br>
-      • <b>目标与跌倒红线</b>：单局 <b>4 秒 = 200 步</b><br>
-        骨盆跌破 <code>0.48 m</code> 或倾斜超 <code>57.3°</code> 即判摔倒<br>
-      • <b>核心指标</b>：平均存活率 (<code>存活步/200</code>) 与全程满分率 (<code>200/200</code>)
+<section id="video-penspin-l1">
+<h2 class="title long">实拍视频 ③：普通单轴转笔盲测（L1）——4 招优化后稳稳不掉笔</h2>
+<div class="row top" style="gap:26px; margin-top:14px; align-items:center;">
+  <video class="slide-video" controls muted playsinline poster="assets/media_09.png" style="width:1130px; height:675px;">
+    <source src="assets/media_10.mp4" type="video/mp4">
+  </video>
+  <div class="col" style="flex:1; gap:15px;">
+    <div class="node b col" style="padding:18px 22px; text-align:left; gap:8px;">
+      <p style="font-size:28px;"><b>4 招精细化学习做对了什么？</b></p>
+      <p class="small" style="font-size:22.5px; line-height:1.52;">
+        ① <b>跟着笔转的视角</b>：改用笔身对齐的动态坐标系和真实转角相位，换动作不迷糊。<br>
+        ② <b>稳笔与转笔分开学</b>：先学会接住稳笔不掉，再在余量里学手指交替转笔步态。<br>
+        ③ <b>只补救“快掉但还能救”的瞬间</b>：倾斜 ≤35° 精确纠偏，剔除已翻掉的废帧。<br>
+        ④ <b>放开手部发力幅度</b>：去掉过死的力度上限，保留救笔关键发力。
+      </p>
+    </div>
+    <p class="takeaway" style="font-size:23px;">
+      <b>126 行纯代码：</b>盲测 <code>clip_008</code> 全程 <b>7.82 秒</b>稳稳不掉（照抄示范 3.72 秒即掉）；L1 盲测 <b>60%</b>（照抄仅 20%），零改动上 L2 连续单轴最长转完 <b>20.34 秒</b>。
     </p>
   </div>
 </div>
 </section>
-<section id="g1-splits">
-<h2 class="title long">宇树 G1 在哪 5 个动作上学？又怎么考 4 个从未见过的泛化维度？</h2>
-<div class="row top" style="gap:34px; margin-top:26px;">
-  <div class="node a col" style="width:660px; padding:28px 30px; text-align:left; gap:14px;">
-    <p style="font-size:34px;"><b>离线只练这 5 个训练动作</b></p>
-    <p class="small" style="font-size:27px; line-height:1.55;">
-      开发、调参、域名随机化全程<b>严禁看测试集</b>：<br><br>
-      1. <code>walk1_subject1</code>：常规行走<br>
-      2. <code>run2_subject4</code>：中高速奔跑<br>
-      3. <code>jumps1_subject1</code>：高动态跳跃<br>
-      4. <code>dance2_subject3</code>：节奏舞蹈<br>
-      5. <code>aiming1_subject1</code>：持握/瞄准站立<br><br>
-      通过<b>纯训练域 4 轴 DR 基准</b>做消融后先冻结 <code>_best</code>，再单次官方 <code>--round 99</code> 盲考。
+<section id="video-penspin-l3">
+<h2 class="title long">实拍视频 ④：花式多轴转笔盲测（L3）——实测 1 秒救场的物理上限</h2>
+<div class="row top" style="gap:26px; margin-top:14px; align-items:center;">
+  <video class="slide-video" controls muted playsinline poster="assets/media_11.png" style="width:1130px; height:675px;">
+    <source src="assets/media_12.mp4" type="video/mp4">
+  </video>
+  <div class="col" style="flex:1; gap:15px;">
+    <div class="node col" style="background:#FFF8F6; border:2px solid #D93025; border-radius:14px; padding:18px 22px; text-align:left; gap:8px;">
+      <p style="font-size:28px; color:#A50E0E;"><b>为什么花式多轴，每秒救一次不够用？</b></p>
+      <p class="small" style="font-size:22.5px; line-height:1.52;">
+        ① <b>物理反应来不及</b>：开门/抓物滑脱有 0.5~2 秒缓冲；多轴换指时笔重心一旦失衡，<b>不到 0.3 秒</b>就滚出掌心，1 秒看图根本来不及。<br>
+        ② <b>频繁切招反易抖掉</b>：每 1 秒换策略比固定单招更容易切瞬态震掉（固定单招盲测 <b>0.40</b> 圈 vs Pro/DeepSeek 1 Hz <b>0.27/0.26</b> 圈 vs 50 Hz 老师 <b>2.02</b> 圈）。<br>
+        ③ <b>模型和代码都没崩</b>：Pro 30 轮、DeepSeek 21 轮（中位耗时 <b>1.96 秒</b>）<b>100% 合法代码、0 崩溃、0 泄题</b>——瓶颈纯在控制频率。
+      </p>
+    </div>
+    <p class="takeaway" style="font-size:23px;">这一组对照把物理边界画死了：<b>毫秒级高频防滑不能硬靠 1 Hz 大模型，必须交给底层高频小脑。</b></p>
+  </div>
+</div>
+</section>
+<section id="boundary-architecture">
+<h2 class="title long">核心洞察：能力边界图谱与“慢脑 + 小脑”下一代架构</h2>
+<div class="col" style="gap:22px; margin-top:24px;">
+  <div class="row top" style="gap:24px;">
+    <div class="node a col" style="flex:1; padding:26px 26px; text-align:left; gap:14px;">
+      <p style="font-size:29px;"><b>【绿区】0.5~2 秒物理缓冲（已稳健跑通）</b></p>
+      <p class="small" style="font-size:24px; line-height:1.6;">
+        • <b>54 场日常抓物</b>：离线 <b>96.3%</b> / DeepSeek 零小抄 <b>77.8%</b><br>
+        • <b>工具与精准操作</b>：锤钉 <b>100%</b>、搬球 <b>100%</b>、单次转笔 <b>100%</b><br>
+        • <b>拧把手开门</b>：1 Hz 看图救场 <b>60% → 80%</b><br>
+        → <b>完全适用“代码库 + 每秒看图救场”</b>。
+      </p>
+    </div>
+    <div class="node b col" style="flex:1; padding:26px 26px; text-align:left; gap:14px;">
+      <p style="font-size:29px;"><b>【蓝区】稳定节律技能（精细化可稳）</b></p>
+      <p class="small" style="font-size:24px; line-height:1.6;">
+        • <b>WUJI 普通单轴转笔（L1）</b>：126 行纯代码盲测 <b>60% (3/5)</b> 全程不掉，<b>零过拟合</b><br>
+        • <b>连续单轴跨关（L2）</b>：零改动平均撑 <b>8.37 秒</b>，最长 <b>20.34 秒</b>全程转完<br>
+        → 靠<b>对的物理视角 + 精准纠偏</b>，百行纯代码即可稳住。
+      </p>
+    </div>
+    <div class="node col" style="flex:1; background:#FCE8E6; border:2px solid #D93025; border-radius:14px; padding:26px 26px; text-align:left; gap:14px;">
+      <p style="font-size:29px; color:#A50E0E;"><b>【红区】&lt;0.3 秒高频瞬态（物理天花板）</b></p>
+      <p class="small" style="font-size:24px; line-height:1.6;">
+        • <b>多轴花式转笔（L3）</b>：1 Hz 净转 <b>0.27 圈</b> vs 50 Hz 老师 <b>2.02 圈</b><br>
+        • <b>转方块（40%）</b>与模型耗时：DeepSeek 思考仍需 <b>1~3.6 秒</b><br>
+        • <b>真机待接入</b>：目前全在仿真完成，尚未接真实手与相机。
+      </p>
+    </div>
+  </div>
+  <p class="takeaway" style="font-size:26px; margin-top:4px;">
+    <b>下一代架构结论：</b><b>1 Hz 大模型“慢脑”</b>（看懂场景、选招换招、卡顿策略纠偏）<b>+ 50 Hz 高频“防滑小脑”</b>（毫秒级微调手指接触力度、兜底绝不掉笔）。
+  </p>
+</div>
+</section>
+<section id="engineering-roadmap">
+<h2 class="title long">工程归档现状与下一步三件重点</h2>
+<div class="row top" style="gap:28px; margin-top:26px;">
+  <div class="node b col" style="flex:0.95; padding:28px 30px; text-align:left; gap:16px;">
+    <p style="font-size:30px;"><b>工程仓库已整理完毕（<code>freemty/policy2agent_bench</code>）</b></p>
+    <p class="small" style="font-size:24.5px; line-height:1.64;">
+      • <b><code>main</code> 分支聚焦灵巧手</b>：精简保留核心框架、6 套技能库、54 场抓物 / 5 项非抓取 / WUJI 转笔全量评测，早期试错脚本已归档。<br>
+      • <b><code>humanoid-g1</code> 分支独立封存</b>：前期宇树 G1 人形全部实验安全留在独立分支，互不干扰。<br>
+      • <b>去显卡纯 CPU 可跑</b>：5 项非抓取任务普通电脑两步命令即跑；最新精简版网页 Slides 与实拍视频已同步 GitHub 主页。
     </p>
   </div>
-  <div class="node b col" style="flex:1; padding:28px 30px; text-align:left; gap:14px;">
-    <p style="font-size:34px;"><b>4 轴盲测泛化考场（20 局全新高难场景）</b></p>
-    <p class="small" style="font-size:27px; line-height:1.58;">
-      • <b>轴 1 · <code>gen_speed</code>（1.25× 变速，3 局）</b><br>
-        将 <code>walk1</code> 加速到从未练过的 <b>1.25 倍速</b>（起点 100/350/600）<br>
-      • <b>轴 2 · <code>gen_transition</code>（动作临时切换，3 局）</b><br>
-        把 <code>walk1 → aiming1 → walk1</code> 现场平滑拼接，考站/走无缝切招<br>
-      • <b>轴 3 · <code>gen_unseen_motions</code>（5 个全新未见动作，10 局）</b><br>
-        <code>walk2</code>、<code>walk3</code>、跨障 <code>obstacles2</code>、跳障 <code>obstacles3</code>、新舞 <code>dance1</code><br>
-      • <b>轴 4 · <code>gen_push</code>（90N 侧推 + 低摩擦，4 局）</b><br>
-        地面摩擦降至 <b>0.7</b>，且 <code>t=1.50s</code> 突遭 <b>90 牛顿横推冲击 0.15s</b>
+  <div class="node a col" style="flex:1.05; padding:28px 30px; text-align:left; gap:16px;">
+    <p style="font-size:30px;"><b>接下来最值得优先推进的三件事</b></p>
+    <p class="small" style="font-size:24.5px; line-height:1.64;">
+      <b>1. 打通“慢脑 + 小脑”混合控制</b>：底层 50 Hz 轻量防滑先稳稳托住笔，上层 1 Hz 大模型专注换招与长程策略，冲击 L2/L3 老师水平。<br>
+      <b>2. 本地小模型提速 + 少“画蛇添足”</b>：压低 DeepSeek 思考耗时，教会它“稳态别乱改、卡住再救”，把抓物从 <b>77.8% 拉向 90%+</b>。<br>
+      <b>3. 仿真走进真实机械手与桌面相机</b>：平时微秒级跑离线代码库，仅视觉发现异常时唤醒大模型打补丁，做真机端到端实测。
     </p>
   </div>
 </div>
-</section>
-<section id="agenda-3">
-<h2 class="title left">汇报结构（4 个部分）</h2>
-<div class="agenda">
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">1. 三支柱闭环：强模型离线攒技能库 → 1Hz 临场救险 → 零泄题 DeepSeek 继承</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">2. 任务 Setting 讲清：输入输出是什么？G1 不是 Retargeting，训练与泛化拆解</p></div>
-<div class="agenda-item"><div class="dot ink"></div><p>3. 灵巧手 V3 三支柱战绩：5 物体 100%，未见铁锤 DeepSeek 66.7% 反超冻结库</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">4. 宇树 G1 V13 三支柱战绩：OOD 0.6840 破线、双局 200/200 与总览大片</p></div>
-</div>
-</section>
-<section id="hand-p1">
-<h2 class="title long"><span class="badge next" style="font-size:0.65em;">实拍视频</span> 灵巧手 V1 → V3：训练集 100% 满分，盲测未见物体 83.3%</h2>
-<div class="row top" style="gap:34px; margin-top:22px;">
-  <video class="slide-video" style="width:940px; height:auto; border:2px solid #D0D7DE;" src="assets/media_01.mp4" poster="assets/media_02.png" autoplay loop muted playsinline controls></video>
-  <div style="flex:1;">
-    <table class="ds-table" style="font-size:24px;">
-      <thead><tr><th>测试套件</th><th>V2 冻结</th><th>V3 冻结 (当前)</th></tr></thead>
-      <tbody>
-        <tr><td>5 物训练 (20局)</td><td>90.0%</td><td style="background:#D9EAD3;" class="a-dark"><b>100% (1.84cm)</b></td></tr>
-        <tr><td>难抓长刀 <code>knife</code></td><td>50.0%</td><td style="background:#D9EAD3;" class="a-dark"><b>100% (2.20cm)</b></td></tr>
-        <tr><td>新场景 <code>corner/L1</code></td><td>100% / 100%</td><td style="background:#D9EAD3;" class="a-dark"><b>100% / 100%</b></td></tr>
-        <tr><td>未见 <code>stapler</code></td><td>100%</td><td><b>100% (1.79cm)</b></td></tr>
-        <tr><td>未见 <code>scissors</code></td><td>100%</td><td><b>100% (1.98cm)</b></td></tr>
-        <tr><td>未见铁锤 <code>hammer</code></td><td>16.7%</td><td><b>50.0% (3/6)</b></td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-<p class="takeaway" style="margin-top:24px; font-size:28px;">强模型从 12 个小文件演进到 V3（4 种自适应招式 + 点云长宽高路由），彻底抹平训练集失误（20/20，误差 1.84cm），盲测 3 个未见物体总胜率达 <b>83.3% (15/18)</b>。</p>
-</section>
-<section id="hand-p23" class="video-slide">
-<h2 class="title long"><span class="badge next" style="font-size:0.65em;">三支柱实拍</span> 未见铁锤 <code>s203</code>：强模型 1Hz (4.05cm) 与零泄题 DeepSeek (3.96cm) 双救回</h2>
-<video class="slide-video" style="height:755px; width:auto; border:1px solid #D0D7DE;" src="assets/media_03.mp4" poster="assets/media_04.png" autoplay loop muted playsinline controls></video>
-<p class="takeaway" style="margin-top:6px; font-size:27px; padding:14px 26px;">
-  <b>左 (V3 冻结)</b> 误入陡俯仰区滑脱 (23.44cm) | <b>中 (Pro 1Hz)</b> 切侧兜并回拉救回 (4.05cm) | <b>右 (DeepSeek 零泄题 <code>think</code>)</b> 97.2% 首遍 AST、0% 回退，铁锤盲考 <b>66.7% (3.96cm) 反超冻结库 50%</b>！
-</p>
-</section>
-<section id="agenda-4">
-<h2 class="title left">汇报结构（4 个部分）</h2>
-<div class="agenda">
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">1. 三支柱闭环：强模型离线攒技能库 → 1Hz 临场救险 → 零泄题 DeepSeek 继承</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">2. 任务 Setting 讲清：输入输出是什么？G1 不是 Retargeting，训练与泛化拆解</p></div>
-<div class="agenda-item"><div class="dot dim"></div><p class="dim">3. 灵巧手 V3 三支柱战绩：5 物体 100%，未见铁锤 DeepSeek 66.7% 反超冻结库</p></div>
-<div class="agenda-item"><div class="dot ink"></div><p>4. 宇树 G1 V13 三支柱战绩：OOD 0.6840 破线、双局 200/200 与总览大片</p></div>
-</div>
-</section>
-<section id="g1-evol">
-<h2 class="title long">宇树 G1 进化曲线：直接跟踪 0.264 → V13 通用运动学技能库 0.6840</h2>
-<img src="assets/media_05.png" class="figure" style="width:1680px; height:570px; align-self:center; margin-top:8px;" alt="G1 V1 to V13 Evolution">
-<div class="row" style="gap:28px; margin-top:18px;">
-  <div class="node b" style="flex:1; padding:20px 24px; font-size:25px; text-align:left; line-height:1.45;">
-    <b>V1→V6 奠基与伸缩保护</b><br>6 技能 (<code>stride/stance/pivot/jog/sprint/jump</code>) + 零俯仰伸缩防蹲倒 → <code>0.6115</code>
-  </div>
-  <div class="node n" style="flex:1; padding:20px 24px; font-size:25px; text-align:left; line-height:1.45;">
-    <b>V7→V11 三维FK与捕获点</b><br>解析腿 FK（着地识别 <code>72.6%→100%</code>）+ 步频双态 → 首现双轴满分 <code>0.6300</code>
-  </div>
-  <div class="node a" style="flex:1; padding:20px 24px; font-size:25px; text-align:left; line-height:1.45;">
-    <b>V12→V13 扰动门控突破</b><br><code>487/500</code> 行去僵化步态 + 扰动门控支撑 → <b>0.6840</b> (DeepSeek 更达 <b>0.6888</b>)
-  </div>
-</div>
-</section>
-<section id="g1-p1">
-<h2 class="title long"><span class="badge next" style="font-size:0.65em;">实拍视频</span> 宇树 G1 V13 Pillar 1 六套件实测：训练 98.2%，4 维 OOD 突破 0.6840</h2>
-<div class="row top" style="gap:32px; margin-top:22px;">
-  <video class="slide-video" style="width:975px; height:auto; border:2px solid #D0D7DE;" src="assets/media_06.mp4" poster="assets/media_07.png" autoplay loop muted playsinline controls></video>
-  <div style="flex:1;">
-    <table class="ds-table" style="font-size:23px;">
-      <thead><tr><th>官方套件</th><th>V12 冻结</th><th>V13 (487行)</th></tr></thead>
-      <tbody>
-        <tr><td><code>train_5motion</code></td><td>0.9750</td><td style="background:#D9EAD3;" class="a-dark"><b>0.9820 (90%满分)</b></td></tr>
-        <tr><td><code>train_1motion</code></td><td>0.8483</td><td>0.8417</td></tr>
-        <tr><td><code>gen_speed</code> 1.25×</td><td>0.5850</td><td style="background:#D9EAD3;" class="a-dark"><b>0.7283 (+0.143)</b></td></tr>
-        <tr><td><code>gen_push</code> 90N+滑地</td><td>0.8250</td><td style="background:#D9EAD3;" class="a-dark"><b>0.8600 (+0.035)</b></td></tr>
-        <tr><td><code>gen_transition</code></td><td>0.7050</td><td>0.6967 (197/200)</td></tr>
-        <tr><td><code>gen_unseen</code> 5新</td><td>0.4305</td><td style="background:#D9EAD3;" class="a-dark"><b>0.4510 (+0.021)</b></td></tr>
-        <tr style="background:#D9EAD3;"><td><b>4 维 OOD 均分</b></td><td>0.6364</td><td class="a-dark"><b>0.6840 (&gt;0.65!)</b></td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-<p class="takeaway" style="margin-top:22px; font-size:27px;">全部消融只在 5 个训练动作 + 训练域 DR 上完成（DR <code>0.7748 → 0.7991</code>），先冻结 <code>_best</code> 再单次跑完 4 维盲测，<b>0.6840</b> 稳稳过线。</p>
-</section>
-<section id="g1-p23" class="video-slide">
-<h2 class="title long"><span class="badge next" style="font-size:0.65em;">三支柱实拍</span> 宇树 G1 V13 Pillar 2 &amp; 3：DeepSeek 0.6888 反超，Pro 1Hz 双局 200/200 满分</h2>
-<video class="slide-video" style="height:755px; width:auto; border:1px solid #D0D7DE;" src="assets/media_08.mp4" poster="assets/media_09.png" autoplay loop muted playsinline controls></video>
-<p class="takeaway" style="margin-top:6px; font-size:27px; padding:14px 26px;">
-  <b>DeepSeek (<code>clean=True</code>)</b>：<code>nothink (595ms)</code> 100% 首遍 AST、变速 <code>200/200</code> 满分率翻倍到 <b>66.7%</b>；<code>think</code> 总存活 <b>0.6128</b>、4 维 <b>0.6888</b> 反超冻结库！<b>Pro 1Hz</b> 4 局净救 <b>+90 步 (0.9087)</b>，变速 + 未见 <code>walk3</code> 双双 <b>200/200 满分</b>！
-</p>
-</section>
-<section id="video-master" class="video-slide">
-<h2 class="title long"><span class="badge next" style="font-size:0.65em;">总览大片</span> 灵巧手 V3 + 宇树 G1 V13 全链路 16:9 统一对比视频（32.7 秒 HD）</h2>
-<video class="slide-video" style="height:820px; width:auto; border:2px solid #4472C4;" src="assets/media_10.mp4" poster="assets/media_11.png" autoplay loop muted playsinline controls></video>
-</section>
-<section id="scorecard">
-<h2 class="title long">24 小时目标终局验收表：灵巧手 V3 × 宇树 G1 V13 全三支柱达标</h2>
-<table class="ds-table" style="margin-top:28px; font-size:26px;">
-  <thead>
-    <tr><th style="width:22%;">支柱 / 维度</th><th style="width:22%;">退出标准</th><th style="width:28%;">灵巧手 (22-DoF Allegro V3)</th><th style="width:28%;">人形 (29-DoF 宇树 G1 V13)</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>Pillar 1 · 离线练习</b></td>
-      <td>手 &gt;=85%, 角落 100%<br>G1 训&gt;=80%, OOD&gt;=0.65</td>
-      <td style="background:#D9EAD3;">训 <b>100%</b> (1.84cm) · 角 <b>100%</b><br>未见 3 物盲测 <b>83.3%</b></td>
-      <td style="background:#D9EAD3;">训 <b>0.9820</b> (90% 满分) · <b>487 行</b><br>4 维 OOD <b>0.6840</b> (<code>+0.034</code>)</td>
-    </tr>
-    <tr>
-      <td><b>Pillar 2 · 强模型 1Hz</b></td>
-      <td>OOD 多局救回 &amp;<br>G1 实测全程不倒</td>
-      <td style="background:#D9EAD3;">铁锤抬起 <b>50%→66.7%</b> (V2 <b>83%</b>)<br>救回 <code>s203</code> (<code>18.1→4.05cm</code>)</td>
-      <td style="background:#D9EAD3;"><b>637→727/800 (+90步, 0.9087)</b><br>变速 200 + 未见 <code>walk3</code> 200 <b>双满分</b></td>
-    </tr>
-    <tr>
-      <td><b>Pillar 3 · DeepSeek</b><br>(零泄题 Mini-SWE)</td>
-      <td><code>clean_passed=True</code><br>AST&gt;=95%, fb&lt;=5%, err=0</td>
-      <td style="background:#D9EAD3;"><code>97.2%</code> 首遍 / <code>100%</code> 终 / <b>0% fb</b><br>铁锤 <b>66.7% &gt; 冻结库 50%</b></td>
-      <td style="background:#D9EAD3;"><code>nothink</code> <code>595ms</code> <code>100%</code> AST <code>0%</code> fb<br><code>think</code> <code>1.7%</code> fb · <b>0.6888 &gt; 冻结</b></td>
-    </tr>
-  </tbody>
-</table>
-<p class="takeaway" style="margin-top:34px; font-size:30px;">全部 3 支柱 × 2 平台（灵巧手 + 宇树 G1）已逐项通过无特权审计、零泄题扫描与 MuJoCo 实录验证，24 小时自主目标已全面闭环收官。</p>
-</section>
-<section id="summary">
-<h2 class="title">一句话总结与下一步</h2>
-<ul class="bullets" style="margin-top:36px; padding-left:56px; display:flex; flex-direction:column; gap:26px; font-size:35px; line-height:1.45;">
-  <li><b>先用强模型离线把招式写进可读 Python 库</b>（<code>&lt;=500</code> 行，绝不作弊）：灵巧手 <b>100% / 83.3%</b>，宇树 G1 50Hz 全身控制跨越 <b>0.6840</b></li>
-  <li><b>1Hz 闭环能把离线库解决不了的长尾再救回来</b>：铁锤救回 <b>4.05 cm</b>，宇树 G1 在 1.25× 变速与未见 <code>walk3</code> 上双双打满 <b>200/200</b>（总步数 +90）</li>
-  <li><b>严格零泄题 Mini-SWE 让本地 DeepSeek 真能继承</b>（0% 报错、<code>&lt;=1.7%</code> 回退）：<code>600 ms</code> 极速保底，<code>think</code> 模式更在两项平台<b>反超强模型冻结库</b></li>
-  <li><b>下一步可选方向</b>：① 接入 RoboKit / GraspKit 验证重定向加速；② 迁往 LEAP 掌内转体 / WUJI 转笔；③ 深挖 G1 未见动作轴 (<code>0.451 → 0.60+</code>)</li>
-</ul>
-<p class="takeaway" style="margin-top:36px; font-size:30px;">完整 17 组实录视频、总览大片与可交互网页版已发布：https://freemty.github.io/policy2agent/</p>
 </section>
 </main>
-
 <div id="hud">
   <button id="btn-prev" title="上一页 (←)">◀</button>
-  <span id="counter">1 / 18</span>
+  <span id="counter">1 / 12</span>
   <button id="btn-next" title="下一页 (→ / Space)">▶</button>
   <button id="btn-grid" title="总览网格 (G)">总览</button>
   <button id="btn-fs" title="全屏 (F)">全屏</button>
 </div>
-
 <div id="grid-overlay">
   <div style="max-width:1400px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;">
     <h3 style="margin:0;font-size:20px;">幻灯片总览 (点击跳转，按 G 或 Esc 关闭)</h3>
@@ -521,7 +401,6 @@ code { font-family: 'Roboto Mono', monospace; background: #F2F2F2; padding: 2px 
   </div>
   <div id="grid-items"></div>
 </div>
-
 <script>
 (function() {
   const sections = Array.from(document.querySelectorAll('#deck > section'));
@@ -529,107 +408,44 @@ code { font-family: 'Roboto Mono', monospace; background: #F2F2F2; padding: 2px 
   const gridOverlay = document.getElementById('grid-overlay');
   const gridItems = document.getElementById('grid-items');
   let cur = 0;
-
   const params = new URLSearchParams(window.location.search);
-  const showAll = params.get('showAll') === '1';
   if (params.has('slide')) {
     const idx = parseInt(params.get('slide'), 10);
     if (!Number.isNaN(idx) && idx >= 1 && idx <= sections.length) cur = idx - 1;
   }
-
   function fitScale() {
     const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.985;
-    sections.forEach(sec => {
-      sec.style.transform = `translate(-50%, -50%) scale(${s})`;
-    });
+    sections.forEach(sec => { sec.style.transform = `translate(-50%, -50%) scale(${s})`; });
   }
-
-  function getFragments(sec) {
-    return Array.from(sec.querySelectorAll('.fragment'));
-  }
-
   function syncVideos() {
     sections.forEach((sec, i) => {
       sec.querySelectorAll('video').forEach(v => {
-        if (i === cur) {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
+        if (i === cur) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
       });
     });
   }
-
-  function renderSlide(idx, revealAllOnSlide) {
+  function renderSlide(idx) {
     cur = Math.max(0, Math.min(sections.length - 1, idx));
-    sections.forEach((s, i) => {
-      s.classList.toggle('active', i === cur);
-    });
-    if (showAll || revealAllOnSlide) {
-      getFragments(sections[cur]).forEach(f => f.classList.add('visible'));
-    }
+    sections.forEach((s, i) => s.classList.toggle('active', i === cur));
     counter.textContent = `${cur + 1} / ${sections.length}`;
     syncVideos();
   }
-
-  function next() {
-    const frags = getFragments(sections[cur]);
-    const hidden = frags.filter(f => !f.classList.contains('visible'));
-    if (hidden.length > 0) {
-      const nextIdx = hidden[0].getAttribute('data-fragment-index');
-      if (nextIdx !== null) {
-        hidden.filter(f => f.getAttribute('data-fragment-index') === nextIdx)
-              .forEach(f => f.classList.add('visible'));
-      } else {
-        hidden[0].classList.add('visible');
-      }
-      return;
-    }
-    if (cur < sections.length - 1) {
-      getFragments(sections[cur + 1]).forEach(f => f.classList.remove('visible'));
-      renderSlide(cur + 1, false);
-    }
-  }
-
-  function prev() {
-    const frags = getFragments(sections[cur]);
-    const shown = frags.filter(f => f.classList.contains('visible'));
-    if (shown.length > 0 && !showAll) {
-      const last = shown[shown.length - 1];
-      const lastIdx = last.getAttribute('data-fragment-index');
-      if (lastIdx !== null) {
-        shown.filter(f => f.getAttribute('data-fragment-index') === lastIdx)
-             .forEach(f => f.classList.remove('visible'));
-      } else {
-        last.classList.remove('visible');
-      }
-      return;
-    }
-    if (cur > 0) {
-      renderSlide(cur - 1, true);
-    }
-  }
-
+  function next() { if (cur < sections.length - 1) renderSlide(cur + 1); }
+  function prev() { if (cur > 0) renderSlide(cur - 1); }
   function toggleGrid() {
     const open = gridOverlay.classList.toggle('open');
     if (open) {
       gridItems.innerHTML = '';
       sections.forEach((sec, i) => {
         const titleEl = sec.querySelector('h1, h2');
-        const titleText = titleEl ? titleEl.textContent.trim() : sec.id;
         const card = document.createElement('div');
         card.className = 'g-card' + (i === cur ? ' curr' : '');
-        card.innerHTML = `<div class="g-num">第 ${i+1} 页</div><div class="g-title">${titleText}</div>`;
-        card.onclick = () => {
-          gridOverlay.classList.remove('open');
-          renderSlide(i, true);
-        };
+        card.innerHTML = `<div class="g-num">第 ${i+1} 页</div><div class="g-title">${titleEl ? titleEl.textContent.trim() : sec.id}</div>`;
+        card.onclick = () => { gridOverlay.classList.remove('open'); renderSlide(i); };
         gridItems.appendChild(card);
       });
     }
   }
-
   document.getElementById('btn-prev').onclick = prev;
   document.getElementById('btn-next').onclick = next;
   document.getElementById('btn-grid').onclick = toggleGrid;
@@ -638,24 +454,16 @@ code { font-family: 'Roboto Mono', monospace; background: #F2F2F2; padding: 2px 
     if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
     else document.exitFullscreen().catch(() => {});
   };
-
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-      e.preventDefault(); next();
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      e.preventDefault(); prev();
-    } else if (e.key === 'g' || e.key === 'G') {
-      toggleGrid();
-    } else if (e.key === 'f' || e.key === 'F') {
-      document.getElementById('btn-fs').click();
-    } else if (e.key === 'Escape') {
-      gridOverlay.classList.remove('open');
-    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('btn-fs').click();
+    else if (e.key === 'Escape') gridOverlay.classList.remove('open');
   });
-
   window.addEventListener('resize', fitScale);
   fitScale();
-  renderSlide(cur, showAll);
+  renderSlide(cur);
 })();
 </script>
 </body>
