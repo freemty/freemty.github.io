@@ -11,7 +11,7 @@
       --ink: #111111;
       --muted: #555555;
       --line: #e5e5e5;
-      --accent: #c6011f;
+      --accent: #1d4ed8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,7 +21,7 @@
       line-height: 1.6;
       padding: 32px 20px 64px;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
     header {
       border-bottom: 2px solid var(--ink);
       padding-bottom: 20px;
@@ -78,17 +78,6 @@
     }
     .card h2 { font-size: 17px; margin-bottom: 6px; }
     .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-    .hero-card {
-      background: var(--card);
-      border: 1.5px solid #1d4ed8;
-      border-top: 4px solid #1d4ed8;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 26px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
-    .hero-card .tag { color: #1d4ed8; }
-    .hero-card h2 { font-size: 20px; margin-bottom: 8px; }
     video {
       width: 100%;
       display: block;
@@ -116,304 +105,79 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Policy2Agent 实验视频与演示资料</h1>
-        <p class="sub">把老师策略逆向学成可读代码，在没见过的新物体、新位置和真机灵巧手上直接复用。</p>
+        <h1>Policy2Agent 核心实拍视频与演示文稿</h1>
+        <p class="sub">让大模型写成可读程序 + 每秒看图救场：涵盖 54 场抓物、5 项非抓取工具任务与 20 自由度转笔（L1→L3）。</p>
       </div>
       <div class="actions">
-        <a class="btn primary" href="../">打开新版 18 页在线 Slides（含 G1 Setting &amp; 总览）</a>
+        <a class="btn primary" href="../">打开精简 12 页在线 Slides</a>
         <a class="btn" href="policy2agent_distserve_slides.pptx" download>下载 PPTX 原文件</a>
       </div>
     </header>
 
-    <article class="hero-card">
-      <video controls playsinline preload="metadata" poster="policy2agent_master_showcase_poster.png">
-        <source src="policy2agent_master_showcase.mp4" type="video/mp4">
-      </video>
-      <div class="card-body">
-        <span class="tag">★ 全链路 16:9 HD 总览大片（32.7 秒 · 灵巧手 V3 + 宇树 G1 V13 三支柱通关实录）</span>
-        <h2>Policy2Agent 三支柱闭环全纪录：强模型离线练习 → 强模型 1Hz 临场救险 → DeepSeek 零泄题继承</h2>
-        <p>一镜到底串讲 22 自由度 Allegro 灵巧手 V3（5 物体 100% / 未见 3 物 83.3% / 铁锤 DeepSeek 66.7% 反超）与 29 自由度宇树 G1 人形 V13（4 维 OOD 0.6840 破线 / DeepSeek 0.6888 反超 / Pro 1Hz 变速+未见动作双 200/200 满分）。</p>
-        <div class="links">
-          <a href="policy2agent_master_showcase.mp4" download>下载总览大片 MP4 (4.0 MB)</a>
-          <a href="policy2agent_master_showcase_poster.png" target="_blank">查看高清总览海报</a>
-        </div>
-      </div>
-    </article>
-
     <div class="grid">
       <article class="card">
-        <video controls playsinline preload="metadata" poster="practice_climb_track1_B_vs_A1_poster.png">
-          <source src="practice_climb_track1_B_vs_A1.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" poster="hand_v4_15obj_unseen_wall_poster.png">
+          <source src="hand_v4_15obj_unseen_wall.mp4" type="video/mp4">
         </video>
         <div class="card-body">
-          <span class="tag">单物体练习爬坡对比 · MuJoCo 实录</span>
-          <h2>跟老师学（R0→R3） vs 瞎摸索（R0→R5）</h2>
-          <p>同一场景（train_L0 seed=3）：跟老师看示范练了 3 轮就从偏差 47 cm 一路追到 2.34 cm 稳稳抓起；不看老师纯靠自己试错 5 轮依然滑脱。</p>
+          <span class="tag">实拍 ① · 日常抓物盲考 (14/15 达标 · 全套 96.3%)</span>
+          <h2>只练 5 样基础形状，15 种没见过的日常物品同屏盲考</h2>
+          <p>代码里不写死物体名字，只根据相机量出的长宽高自动切换 4 种基础手势；在 30 场未见物体与 24 场极端干扰共 54 场盲考里稳过 96.3%，DeepSeek 零提示接棒达 77.8%。</p>
           <div class="links">
-            <a href="practice_climb_track1_B_vs_A1.mp4" download>下载 MP4</a>
-            <a href="practice_climb_track1_B_vs_A1_poster.png" target="_blank">查看对比图</a>
+            <a href="hand_v4_15obj_unseen_wall.mp4" download>下载 MP4</a>
+            <a href="hand_v4_15obj_unseen_wall_poster.png" target="_blank">查看海报</a>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <video controls playsinline preload="metadata" poster="practice_climb_5obj_library_poster.png">
-          <source src="practice_climb_5obj_library.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" poster="axis3_5task_showcase_poster.png">
+          <source src="axis3_5task_showcase.mp4" type="video/mp4">
         </video>
         <div class="card-body">
-          <span class="tag">5 物体技能库爬坡 · MuJoCo 实录</span>
-          <h2>学会捏细杆，也补齐包裹手电筒的新招式</h2>
-          <p>同一批技能库连续练 4 轮：第 0 轮小圆柱 11.34 cm 到第 3 轮精确捏住（1.00 cm），手电筒也靠新长出的包裹抓法从失败变成 2.59 cm 稳抓。</p>
+          <span class="tag">实拍 ② · 5 项非抓取灵巧任务 (纯 CPU 跑通)</span>
+          <h2>敲钉子、搬小球、单次转笔、开门救场、手内转方块</h2>
+          <p>同一套“写 ≤300 行代码 + 1 Hz 看图救场”方法横跨 5 种不同操作：敲钉/搬球/单次转笔 100%、拧门靠看图救场从 60% 拉升到 80%、转方块 40%（0 掉落）。</p>
           <div class="links">
-            <a href="practice_climb_5obj_library.mp4" download>下载 MP4</a>
-            <a href="practice_climb_5obj_library_poster.png" target="_blank">查看对比图</a>
+            <a href="axis3_5task_showcase.mp4" download>下载 MP4</a>
+            <a href="axis3_5task_showcase_poster.png" target="_blank">查看海报</a>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <video controls playsinline preload="metadata" poster="teacher_leap_inhand_3modes_strip.png">
-          <source src="teacher_leap_inhand_3modes.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" poster="penspin_single_axis_blind_showcase_poster.png">
+          <source src="penspin_single_axis_blind_showcase.mp4" type="video/mp4">
         </video>
         <div class="card-body">
-          <span class="tag">真机灵巧手验证 · LEAP Hand (16 自由度)</span>
-          <h2>掌内三模态连续转物体（平面 / 三维翻转 / 倒扣指尖转）</h2>
-          <p>基于已验证 Sim-to-Real 的真实手模型，包含平面旋转、SO(3) 任意姿态翻转，以及 22 种物体的手心朝下指尖搓转（方块 +237.6° 不掉落）。</p>
+          <span class="tag">实拍 ③ · WUJI 单轴转笔 L1 盲测 (60% 零过拟合)</span>
+          <h2>4 招精细化改进：126 行纯代码在盲测 clip_008 稳转 7.82s</h2>
+          <p>笔身动态坐标系 + 稳笔/转笔拆开两步学 + 倾斜 ≤35° 精准纠偏 + 放开手部发力幅度，L1 盲测稳在 60%（照抄示范仅 20%），零改动直接上 L2 连续单轴最长转完 20.34 秒。</p>
           <div class="links">
-            <a href="teacher_leap_inhand_3modes.mp4" download>下载 MP4</a>
-            <a href="teacher_leap_inhand_3modes_strip.png" target="_blank">查看关键帧长图</a>
+            <a href="penspin_single_axis_blind_showcase.mp4" download>下载 MP4</a>
+            <a href="penspin_single_axis_blind_showcase_poster.png" target="_blank">查看海报</a>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <video controls playsinline preload="metadata" poster="teacher_wuji_penspin_reorient_strip.png">
-          <source src="teacher_wuji_penspin_reorient.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" poster="penspin_wuji_phase3_online_blind_showcase_poster.png">
+          <source src="penspin_wuji_phase3_online_blind_showcase.mp4" type="video/mp4">
         </video>
         <div class="card-body">
-          <span class="tag">高动态真机灵巧手 · WUJI Hand 2 (20 自由度)</span>
-          <h2>真手级连续转笔 & 手内重定位</h2>
-          <p>官方 Sim-to-Real 策略实录：五指连续绕指旋转转笔（Pen Spin）与掌内多轴方块重定位。</p>
+          <span class="tag">实拍 ④ · WUJI 多轴花式转笔 L3 盲测 (摸清 1 Hz 物理天花板)</span>
+          <h2>离线库 vs Pro 1Hz vs DeepSeek 1Hz vs 50Hz 强化学习老师</h2>
+          <p>Pro（30 轮）和 DeepSeek（21 轮）代码 100% 合法、0 崩溃、0 泄题，但多轴打滑到掉落不到 0.3 秒，1 Hz 救场来不及（盲测净转 0.27/0.26 圈 vs 老师 2.02 圈），明确必须“1 Hz 慢脑 + 50 Hz 小脑”。</p>
           <div class="links">
-            <a href="teacher_wuji_penspin_reorient.mp4" download>下载 MP4</a>
-            <a href="teacher_wuji_penspin_reorient_strip.png" target="_blank">查看关键帧长图</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="deepseek_online_cube_vs_hammer_poster.png">
-          <source src="deepseek_online_cube_vs_hammer.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">DeepSeek-V4.1 在线 1Hz 闭环实测 · 继承 Hydrogen 5 物体库</span>
-          <h2>在线每秒看图写码：未见方块 vs 未见铁锤（含攻略对比）</h2>
-          <p>视频展示加了铁锤改写攻略后的 0.84 cm 方块与 1.40 cm 铁锤（42.9% 抓起）。补充严格去攻略的干净对照（仅给 <code>gemini-4-hydrogen-tiered-xhigh</code> 5 物体源码）：未见方块仍达 66.7% 送达 / 100% 抓起（开思考 100% 送达），未见铁锤则回落到 0% 送达 / 14.3% 抓起。</p>
-          <div class="links">
-            <a href="deepseek_online_cube_vs_hammer.mp4" download>下载 MP4</a>
-            <a href="deepseek_online_cube_vs_hammer_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="deepseek_offline_vs_neon_climb_poster.png">
-          <source src="deepseek_offline_vs_neon_climb.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">离线学习对照（无工具裸 API） · 同条件 5 轮 PK</span>
-          <h2>Hydrogen+Antigravity (100%) vs DeepSeek 裸 5-Shot API (16.7%)</h2>
-          <p><code>gemini-4-hydrogen-tiered-xhigh</code> 在 Antigravity 里用 65 步工具交互到 R2/R3 冲上 100%（1.56 cm）；而 DeepSeek-V4.1 在无工具、单轮吐全量 JSON 的裸 API 下烧掉 28.2 万思考 token，5 轮仅达 16.7%。</p>
-          <div class="links">
-            <a href="deepseek_offline_vs_neon_climb.mp4" download>下载 MP4</a>
-            <a href="deepseek_offline_vs_neon_climb_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="deepseek_miniswe_vs_bare_vs_hydrogen_poster.png">
-          <source src="deepseek_miniswe_vs_bare_vs_hydrogen.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">三方公平对照 · 极简 2 工具 Mini-SWE Harness</span>
-          <h2>同一模型+同一隔离条件，加上 <code>bash + view_image</code> 直接逆袭</h2>
-          <p>仅给 <code>bash</code> 与 <code>view_image</code> 两个极简工具（严格零泄题审计通过）：DeepSeek-V4.1 只用 25 轮、5.47 万思考 token（仅为裸 API 的 1/5），<code>train_L0</code> 冲上 83.3%，零样本新场景 <code>L1</code> 达 100%（2.87 cm），视频为 seed=3 实录。</p>
-          <div class="links">
-            <a href="deepseek_miniswe_vs_bare_vs_hydrogen.mp4" download>下载 MP4</a>
-            <a href="deepseek_miniswe_vs_bare_vs_hydrogen_poster.png" target="_blank">查看三方对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_recipe_climb_a0_vs_b5_poster.png">
-          <source src="motion_recipe_climb_a0_vs_b5.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">人形全身控制 · 宇树 Unitree G1 (29 自由度)</span>
-          <h2>5 动作技能库练习爬坡（走 / 跑 / 跳 / 舞 / 瞄准）</h2>
-          <p>同一套练习配方直接迁移到 29 自由度宇树 G1：死板跟踪全倒地（生存率 0.231），学成 5 动作技能库后 R0→R5 一路爬到 0.645（走/舞/瞄准多条打满 200 步）。</p>
-          <div class="links">
-            <a href="motion_recipe_climb_a0_vs_b5.mp4" download>下载 MP4</a>
-            <a href="motion_recipe_climb_a0_vs_b5_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_4axis_generalization_poster.png">
-          <source src="motion_4axis_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">人形四维泛化测试 · 宇树 G1</span>
-          <h2>1.25×变速 / 动作切换 / 未见动作 / 90N 侧推抗干扰</h2>
-          <p>严格零动作名硬编码的 5 动作库，在 4 个全新难度维度均大幅超越基线与 1 动作库（4 维均分 0.529 vs 基线 0.264、无老师 0.320、单老师 0.389）。</p>
-          <div class="links">
-            <a href="motion_4axis_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_4axis_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="hand_v2_90pct_stability_poster.png">
-          <source src="hand_v2_90pct_stability.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">灵巧手 V2→V3 闭环稳定性 · 零泄题继承</span>
-          <h2>强模型技能库升级：90%→100% 训练，DeepSeek 零泄题继承翻倍（41.7%→83.3%）</h2>
-          <p>Pro 强模型 5 物体技能库升级至 V2（90%，盲测 72.2%）与 V3（100% / 1.84cm，盲测 83.3%）；配合严格零泄题 Mini-SWE 加固底座（97.2% 首遍 AST / 0% 回退），DeepSeek 在未见物体上达到 83.3% / 5.85cm，V3 上未见铁锤更达 66.7%。</p>
-          <div class="links">
-            <a href="hand_v2_90pct_stability.mp4" download>下载 MP4</a>
-            <a href="hand_v2_90pct_stability_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_v4_generalization_poster.png">
-          <source src="motion_g1_v4_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 V4 域随机化 · 三方闭环对照</span>
-          <h2>V4 冻结库 vs DeepSeek 零泄题 Mini-SWE vs Pro 1Hz 残差救回</h2>
-          <p>G1 V4 训练 5 动作达 0.993（全程 90%），4 维泛化均分升至 0.5423（90N 侧推 0.7413）；DeepSeek 零泄题实现 100% 终版 AST / 0% 回退并局部反超；Pro 1Hz 包裹 WBC 残差（<=0.15 rad）4 局净救回 +41 步（动作衔接 +29 步、抗侧推 +11 步）。</p>
-          <div class="links">
-            <a href="motion_g1_v4_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_g1_v4_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_v6_generalization_poster.png">
-          <source src="motion_g1_v6_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 V6 伸缩支撑重构 · 0.6423 零泄题反超</span>
-          <h2>G1 V6 冻结库 vs DeepSeek nothink (0.66s) vs Pro 1Hz</h2>
-          <p>G1 V6 凭借零俯仰伸缩高度保护把 4 维泛化单版拉高至 0.6115（动作切换 0.6883、未见动作 0.4680）；严格零泄题 DeepSeek nothink 仅用 661ms 即全量反超冻结库（0.5832 > 0.5665，4 维均分 0.6423 逼近 0.65！）。</p>
-          <div class="links">
-            <a href="motion_g1_v6_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_g1_v6_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_v7_generalization_poster.png">
-          <source src="motion_g1_v7_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 V7 冷启动斜坡 · 首次满分突破</span>
-          <h2>G1 V7 离线突破 + DeepSeek 零泄题反超 + Pro 1Hz 救险</h2>
-          <p>G1 V7 通过冷启动速度斜坡与全 9 预设伸缩支撑，将 4 维泛化均分提至 0.6179 并首次打通高速未见场景（gen_speed ep0 200/200 满分）；严格零泄题 DeepSeek nothink（655ms）再次全量反超冻结库（0.5685 > 0.5620，4 维均分 0.6334），Pro 1Hz 在线性控制上实现 +39 步（110→149）与动作切换 198/200 准满分救险。</p>
-          <div class="links">
-            <a href="motion_g1_v7_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_g1_v7_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_v10_generalization_poster.png">
-          <source src="motion_g1_v10_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 V10 三维FK+捕获点 · 抗推力 50% 满分</span>
-          <h2>G1 V10 离线新高 (0.6188) + DeepSeek (0.60s) + Pro 1Hz (+48步)</h2>
-          <p>引入精确解析三维腿部正运动学（着地判定 72.6%→100%）与解耦捕获点反馈，V10 将 90N 横向推力轴拉至 0.8250（50% 满分走完 200 步）；严格零泄题 DeepSeek nothink（596ms）再度超越冻结库（0.5683 > 0.5665，gen_push 0.8300），Pro 1Hz 实操未见动作 walk3 +34 步、推力扰动 +22 步。</p>
-          <div class="links">
-            <a href="motion_g1_v10_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_g1_v10_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_v11_generalization_poster.png">
-          <source src="motion_g1_v11_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 V11 双轴满分突破 · Pro 1Hz 未见动作 200/200</span>
-          <h2>G1 V11 (0.6300) + DeepSeek (0.61s 反超) + Pro 1Hz walk3 满分完赛</h2>
-          <p>V11 将 4 维 OOD 推至 0.6300 并首次实现双轴满分完赛（1.25× 变速 33.3% 满分 + 90N 侧推 50.0% 满分）；严格零泄题 DeepSeek nothink（608ms，100% 首遍 AST / 0% 回退）总存活 0.5710 反超冻结库（think 达 96.4% 首遍 AST）；Pro 1Hz 凭借防剪刀腿与倒滑回拉在未见 walk3_subject1 上从 117/200 直冲 200/200 满分完赛（+83 步）！</p>
-          <div class="links">
-            <a href="motion_g1_v11_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_g1_v11_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_v13_generalization_poster.png">
-          <source src="motion_g1_v13_generalization.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 V13 · 24h 目标全三支柱收官 (0.6840 / 0.6888 / 0.9087)</span>
-          <h2>G1 V13 (4 维 OOD 0.6840 破线) + DeepSeek 反超 (0.6888) + Pro 1Hz 双满分</h2>
-          <p>V13（487/500 行，0 AST 错）在严格零泄题下将 4 维 OOD 拉升至 0.6840（大幅超越 0.65 目标！gen_speed 0.7283 / gen_push 0.8600 / gen_unseen 0.4510）；零泄题 DeepSeek nothink（595ms，100% 首遍 AST / 0% 回退）与 think（1.7% 回退）双双将 1.25× 变速满分率推至 66.7%（200/200），且 think 总存活 0.6128 / 4 维 0.6888 全面反超冻结库；Pro 1Hz 实操 4 局狂增 +90 步至 727/800 (0.9087)，同时拿下变速 200/200 与未见动作 walk3 200/200 双满分！</p>
-          <div class="links">
-            <a href="motion_g1_v13_generalization.mp4" download>下载 MP4</a>
-            <a href="motion_g1_v13_generalization_poster.png" target="_blank">查看对比海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="motion_g1_long_horizon_showcase_poster.png">
-          <source src="motion_g1_long_horizon_showcase.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">宇树 G1 12 秒长程 4 列同屏对比 · Teacher vs Direct vs V13 vs V14</span>
-          <h2>12 秒完整长程动作对比：连续转弯 / 双 90N 推扰 / 4 技能串联</h2>
-          <p>同一 12.0 秒（600 步）参考动作下 4 列同步实拍：Direct 跟踪在 0.84–1.18 秒即刻扑街，4 秒调优的 V13 在 3.56–5.92 秒中途自旋跌倒；12 秒升级版 V14（&lt;500 行、零 RL 权重）将连续行走推至 9.06 秒、双 90N 侧推推至 6.62 秒、4 技能串联推至 6.96 秒（盲考未见 walk3 更从 2.38 秒跃升至 9.04 秒），同时也如实呈现了纯对角 PD 相比 BeyondMimic RL Teacher（12.00 秒全程）在 5–9 秒处的物理上限。</p>
-          <div class="links">
-            <a href="motion_g1_long_horizon_showcase.mp4" download>下载 12 秒对比大片 MP4 (8.4 MB)</a>
-            <a href="motion_g1_long_horizon_showcase_poster.png" target="_blank">查看高清 4 列海报</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <video controls playsinline preload="metadata" poster="hand_v3_p23_hammer_poster.png">
-          <source src="hand_v3_p23_hammer.mp4" type="video/mp4">
-        </video>
-        <div class="card-body">
-          <span class="tag">灵巧手 V3 三支柱实拍 · 未见重铁锤 s203</span>
-          <h2>V3 冻结 (23.44cm 掉桌) vs Pro 1Hz (4.05cm) vs DeepSeek 零泄题 (3.96cm)</h2>
-          <p>面对从未见过的悬臂 T 型重铁锤，V3 冻结库走入陡俯仰区滑脱；Pro 1Hz 临场切换侧兜并回拉救回至 4.05cm（抬起 50%→66.7%）；严格零泄题 DeepSeek（97.2% 首遍 AST / 0% 回退）更把铁锤 6 局盲考拉到 66.7%（83.3% 抬起），直接反超冻结库 50%！</p>
-          <div class="links">
-            <a href="hand_v3_p23_hammer.mp4" download>下载 MP4</a>
-            <a href="hand_v3_p23_hammer_poster.png" target="_blank">查看对比海报</a>
+            <a href="penspin_wuji_phase3_online_blind_showcase.mp4" download>下载 MP4</a>
+            <a href="penspin_wuji_phase3_online_blind_showcase_poster.png" target="_blank">查看海报</a>
           </div>
         </div>
       </article>
     </div>
 
     <footer>
-      全部 18 组分组对照视频 + 1 部统一 16:9 总览大片（含最新宇树 G1 12 秒长程 4 列同屏对比、灵巧手 V1→V3、真机三模态/转笔、DeepSeek 零泄题 Mini-SWE、宇树 G1 V4→V14 全程进化）已同步归档，并配套 18 页 DistServe 风格 Slides。
+      精简同步版（2026-12）：仅保留当前 12 页核心 Slides 与 4 部关键实拍视频，已清理早期被取代的旧视频与重复页。
     </footer>
   </div>
 </body>
