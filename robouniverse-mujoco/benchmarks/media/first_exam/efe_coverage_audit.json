@@ -35,12 +35,12 @@
     "suites_b200_nvl72_compatible": 25,
     "suites_blocked_without_rt_or_non_mujoco": 11,
     "suites_already_in_unified_summary": 13,
-    "repo_unified_total_envs": 4599,
-    "repo_unified_gold_total": 1929,
+    "repo_unified_total_envs": 5272,
+    "repo_unified_gold_total": 2602,
     "repo_only_suites_not_in_efe": {
       "robouniverse": {
-        "total_envs": 3905,
-        "gold_envs": 1437
+        "total_envs": 4578,
+        "gold_envs": 2110
       },
       "robowild": {
         "total_envs": 20,
