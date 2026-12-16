@@ -22,7 +22,7 @@
           <div class="flex items-center gap-2.5">
             <h1 class="text-base sm:text-lg font-semibold tracking-tight text-gray-900 truncate">RoboUniverse × MuJoCo</h1>
             <span class="hidden md:inline-block text-xs text-gray-500 font-mono truncate">
-              4,474 MuJoCo Envs · 1,805 Gold · 13 Suites · 10 RStack Profiles
+              4,474 Gate-1 Envs · 1,805 Gold (13 Suites) · 1,739 RStack Ready · 10 Profiles
             </span>
           </div>
         </div>
@@ -46,7 +46,7 @@
       <div class="bg-white rounded-xl border border-gray-200 p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-2.5">
           <select id="f-suite" class="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-900 outline-none focus:border-gray-400">
-            <option value="all">All Suites (1,361)</option>
+            <option id="opt-all-suites" value="all">All Suites (1,805 Gold + 2 Newton)</option>
           </select>
           <select id="f-robot" class="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-900 outline-none focus:border-gray-400">
             <option value="all">All Robots</option>
@@ -58,6 +58,10 @@
           <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-200 cursor-pointer select-none hover:bg-gray-50">
             <input id="f-video" type="checkbox" class="rounded accent-gray-900" />
             <span class="text-gray-700">Videos only</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-200 cursor-pointer select-none hover:bg-gray-50">
+            <input id="f-rstack" type="checkbox" class="rounded accent-emerald-700" />
+            <span class="text-gray-700">RStack Ready only</span>
           </label>
         </div>
         <div class="flex items-center gap-2.5 w-full sm:w-auto">
@@ -323,7 +327,8 @@
       document.getElementById("m-tag").textContent = it.tag;
       document.getElementById("m-title").textContent = it.title;
       document.getElementById("m-instr").textContent = it.instr || "";
-      document.getElementById("m-pred").textContent = `${it.id} · ${it.meta} · ${it.predicate}`;
+      const tierTxt = it.rstack_ready ? "RStack Ready" : (it.suite === "newton" ? "B200 Coupled Cloth" : "Gold Only");
+      document.getElementById("m-pred").textContent = `${it.id} · ${tierTxt} · ${it.meta} · ${it.predicate}`;
       mMedia.innerHTML = it.mp4
         ? `<video controls autoplay loop muted playsinline class="max-h-[62vh] w-full object-contain"><source src="${esc(it.mp4)}" type="video/mp4" /></video>`
         : `<img src="${esc(it.poster)}" alt="${esc(it.title)}" class="max-h-[62vh] w-auto object-contain" />`;
@@ -346,16 +351,18 @@
     const fRobot = document.getElementById("f-robot");
     const fOrder = document.getElementById("f-order");
     const fVideo = document.getElementById("f-video");
+    const fRstack = document.getElementById("f-rstack");
     const fSearch = document.getElementById("f-search");
     const grid = document.getElementById("task-grid");
 
     function applyTaskFilters(resetPage = true) {
-      const sVal = fSuite.value, rVal = fRobot.value, ord = fOrder.value, vidOnly = fVideo.checked;
+      const sVal = fSuite.value, rVal = fRobot.value, ord = fOrder.value, vidOnly = fVideo.checked, rstackOnly = fRstack.checked;
       const q = (fSearch.value || "").toLowerCase().trim();
       let list = ALL_ITEMS.filter(it => {
         if (sVal !== "all" && it.suite !== sVal) return false;
         if (rVal !== "all" && it.robot !== rVal) return false;
         if (vidOnly && !it.mp4) return false;
+        if (rstackOnly && !it.rstack_ready) return false;
         if (q && !`${it.id} ${it.title} ${it.suite} ${it.robot} ${it.instr}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -385,9 +392,16 @@
             <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-gray-900/75 text-white text-[10px] font-mono tracking-wide">${esc(it.tag)}</span>
             ${it.mp4 ? '<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-gray-900/75 text-white text-[10px] font-medium">▶ video</span>' : ""}
           </div>
-          <div class="p-3 space-y-0.5">
+          <div class="p-3 space-y-1">
             <div class="text-sm font-medium text-gray-900 truncate">${esc(it.title)}</div>
-            <div class="text-xs text-gray-500 truncate">${esc(it.meta)}</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs text-gray-500 truncate">${esc(it.meta)}</div>
+              ${it.rstack_ready
+                ? '<span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-medium">RStack</span>'
+                : (it.suite === "newton"
+                  ? '<span class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-medium">Newton</span>'
+                  : '<span class="shrink-0 px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] font-medium">Gold</span>')}
+            </div>
           </div>
         </article>
       `).join("");
@@ -396,7 +410,7 @@
 
     document.getElementById("p-prev").addEventListener("click", () => { curPage--; applyTaskFilters(false); window.scrollTo({top:0,behavior:"smooth"}); });
     document.getElementById("p-next").addEventListener("click", () => { curPage++; applyTaskFilters(false); window.scrollTo({top:0,behavior:"smooth"}); });
-    [fSuite, fRobot, fOrder, fVideo].forEach(el => el.addEventListener("change", () => applyTaskFilters(true)));
+    [fSuite, fRobot, fOrder, fVideo, fRstack].forEach(el => el.addEventListener("change", () => applyTaskFilters(true)));
     fSearch.addEventListener("input", () => applyTaskFilters(true));
 
     // Suites Tab (36 EFE table)
@@ -459,8 +473,8 @@
     (async function init() {
       const [data, efeData, benchData] = await Promise.all([
         fetch("catalog.json").then(r => r.json()),
-        fetch("media/first_exam/efe_coverage_audit.json").then(r => r.json()),
-        fetch("media/first_exam/studio_render_bench.json").then(r => r.json()),
+        fetch("media/first_exam/efe_coverage_audit.json").then(r => r.json()).catch(() => ({})),
+        fetch("media/first_exam/studio_render_bench.json").then(r => r.json()).catch(() => ({})),
       ]);
       SUITES_AUDIT = efeData.suites || [];
       BENCH_ROWS = benchData.per_scene_benchmarks || [];
@@ -469,6 +483,11 @@
 
       ALL_ITEMS = data.items;
       const counts = data.counts || {};
+      const goldTot = data.gold_total || 1805;
+      const newtTot = counts.newton || 0;
+      document.getElementById("opt-all-suites").textContent = newtTot
+        ? `All Suites (${goldTot.toLocaleString()} Gold + ${newtTot} Newton)`
+        : `All Suites (${goldTot.toLocaleString()} Gold)`;
       Object.entries(counts).sort((a,b) => b[1] - a[1]).forEach(([s, n]) => {
         const opt = document.createElement("option");
         opt.value = s;
